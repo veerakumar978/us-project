@@ -11,7 +11,9 @@ export function createQueryClient(): QueryClient {
       queries: {
         // One retry for connection problems only. Repeating a refused request does not help.
         retry: (count, error) => count < 1 && error instanceof ApiError && error.kind === 'network',
-        staleTime: 30_000,
+        staleTime: 60_000,
+        gcTime: 10 * 60_000,
+        refetchOnWindowFocus: false,
       },
       mutations: { retry: false },
     },
