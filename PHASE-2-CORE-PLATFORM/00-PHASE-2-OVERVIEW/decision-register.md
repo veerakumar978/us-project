@@ -4,7 +4,7 @@ This continues the Phase 1 registers. Classes are the same: CONFIRMED, ASSUMPTIO
 
 | ID | Decision | Class | Reason or effect |
 |---|---|---|---|
-| P2-01 | Backend is Spring Boot (settles TDR-04) | CONFIRMED by Nova5, provided the team can maintain Java | Named in the brief. Java skill is **not yet verified**: the team's other two projects use JavaScript. |
+| P2-01 | Backend is Spring Boot (settles TDR-04) | CONFIRMED by Nova5, provided the team can maintain Java | Named in the brief. Java skill is **not yet verified**. See the [comparison](backend-technology-comparison.md). Must be settled before Step 8. |
 | P2-02 | No separate clickable prototype | CONFIRMED by Nova5 | Saves a stage; screens may need rework after client review |
 | P2-03 | Provisional name, colours and type | ASSUMPTION (Q-11) | Changed in one file, `frontend/src/design-system/tokens.css` |
 | P2-04 | Java 21, Spring Boot 4.2 | RECOMMENDATION | Spring Boot 4.2 supports Java 17 to 27; 21 is a long-term release and was available |
@@ -18,6 +18,8 @@ This continues the Phase 1 registers. Classes are the same: CONFIRMED, ASSUMPTIO
 | P2-12 | `GET /api/v1/health` added to the API list | RECOMMENDATION | Needed to check the system; reveals no versions |
 | P2-13 | `main` and short feature branches, no `develop` | RECOMMENDATION | Enough for a small team |
 | P2-14 | Development database runs from `.local/` on port 5440 | RECOMMENDATION | Leaves existing PostgreSQL servers unchanged; no administrator password needed |
+| P2-15 | Step 7 accepted | CONFIRMED by Nova5 | Based on the reported test results |
+| P2-16 | Step 8 design | RECOMMENDATION, awaiting Nova5 approval | [Step 8 plan](../02-STEP-8-IDENTITY-AND-PROFILE/step-8-plan.md) |
 
 ## Possible rework
 
