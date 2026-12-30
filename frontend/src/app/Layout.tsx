@@ -19,7 +19,7 @@ import { NotificationsPopover } from '../modules/shell';
 import styles from './Layout.module.css';
 
 const TOP_NAV = [
-  { id: 'home', label: 'Home', ariaLabel: 'Home', to: '/', end: true, icon: Home },
+  { id: 'home', label: 'Home', ariaLabel: 'Home', to: '/dashboard', end: true, icon: Home },
   { id: 'connect', label: 'Connect', ariaLabel: 'U Connect', to: '/connect', icon: Users },
   {
     id: 'freelancing',
@@ -50,7 +50,7 @@ export function Layout() {
   const active = user?.status === 'ACTIVE';
   const signOut = useSignOut();
   const { pathname } = useLocation();
-  const isHome = pathname === '/';
+  const isHome = pathname === '/' && !active;
   const main = useRef<HTMLElement>(null);
   const shown = useRef(pathname);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -92,16 +92,17 @@ export function Layout() {
             colors={['#5227FF', '#FF9FFC']}
             coreColor="#FFFFFF"
             threadCount={6}
-            spread={0.18}
-            glow={0.02}
-            falloff={0.68}
-            thickness={1.05}
-            brightness={0.62}
-            opacity={0.9}
+            spread={0.22}
+            glow={0.026}
+            falloff={0.62}
+            thickness={1.2}
+            brightness={0.82}
+            opacity={0.95}
             depth={0.35}
-            pulses={0.35}
-            fade={0.08}
-            grain={0.04}
+            pulses={0.45}
+            fade={0.06}
+            grain={0.03}
+            intro={false}
           />
         </div>
       )}
@@ -114,7 +115,7 @@ export function Layout() {
         </p>
         <div className={styles.barWrap}>
           <div className={styles.bar}>
-            <Link to={active ? '/' : '/'} className={styles.brand}>
+            <Link to={active ? '/dashboard' : '/'} className={styles.brand}>
               <BrandMark className={styles.logo} />
               <span className={styles.brandText}>
                 <span className={styles.name}>Unified Platform</span>

@@ -37,16 +37,17 @@ export function SignInPage() {
     },
   });
   return (
-    <Page
-      title="Sign in"
-      narrow
-      eyebrow={
-        <>
-          <ShieldIcon width={16} height={16} />
-          Unified identity
-        </>
-      }
-    >
+    <div className={form.signInReveal}>
+      <Page
+        title="Sign in"
+        narrow
+        eyebrow={
+          <>
+            <ShieldIcon width={16} height={16} />
+            Unified identity
+          </>
+        }
+      >
       {ended && (
         <Message tone="info" title="Your session has ended">
           <p>Sign in again to continue.</p>
@@ -80,6 +81,7 @@ export function SignInPage() {
           </ul>
         </aside>
       )}
-    </Page>
+      </Page>
+    </div>
   );
 }

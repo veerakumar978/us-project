@@ -11,7 +11,7 @@ import {
   Users,
   Zap,
 } from 'lucide-react';
-import { Link } from 'react-router';
+import { Link, Navigate, useLocation } from 'react-router';
 import { Actions } from '../../design-system/Page';
 import { useSession } from '../identity';
 import styles from './LandingPage.module.css';
@@ -73,12 +73,16 @@ function initialsOf(name: string): string {
 /** PG-PUB-01 — Full-bleed WebThreads backdrop with dark-transparent frosted glass UI. */
 export function LandingPage() {
   const user = useSession().data?.user;
-  const active = user?.status === 'ACTIVE';
+  const { state } = useLocation() as { state: { leave?: boolean } | null };
 
-  const hubName = active ? user.displayName : 'Maya Torres';
-  const hubRoles = active
-    ? user.roles.map((r) => r.name).join(' · ')
-    : 'Demo Preview · Freelancer & Pro';
+  // Signed-in users go straight to their clean light dashboard — no duplicate landing screen.
+  // Skip redirecting while sign-out is navigating away from a private route.
+  if (user?.status === 'ACTIVE' && !state?.leave) {
+    return <Navigate to="/dashboard" replace />;
+  }
+
+  const hubName = 'Maya Torres';
+  const hubRoles = 'Demo Preview · Freelancer & Pro';
 
   return (
     <div className={styles.page}>
@@ -99,24 +103,14 @@ export function LandingPage() {
           </p>
 
           <Actions>
-            {active ? (
-              <Link to="/dashboard" className={styles.primaryGlowBtn}>
-                <Rocket size={16} strokeWidth={2} aria-hidden="true" />
-                <span>Go to dashboard</span>
-                <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
-              </Link>
-            ) : (
-              <>
-                <Link to="/register" className={styles.primaryGlowBtn}>
-                  <Rocket size={16} strokeWidth={2} aria-hidden="true" />
-                  <span>Create account</span>
-                  <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
-                </Link>
-                <Link to="/sign-in" className={styles.ghostBtn}>
-                  Sign in
-                </Link>
-              </>
-            )}
+            <Link to="/register" className={styles.primaryGlowBtn}>
+              <Rocket size={16} strokeWidth={2} aria-hidden="true" />
+              <span>Create account</span>
+              <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+            </Link>
+            <Link to="/sign-in" className={styles.ghostBtn}>
+              Sign in
+            </Link>
           </Actions>
 
           <ul className={styles.facts} aria-label="Platform highlights">
@@ -152,7 +146,7 @@ export function LandingPage() {
                 <Users size={16} strokeWidth={2} aria-hidden="true" />
                 <span>Your Identity Hub</span>
               </span>
-              <Link to={active ? '/profile' : '/sign-in'} className={styles.viewProfileBtn}>
+              <Link to="/sign-in" className={styles.viewProfileBtn}>
                 <span>View Profile</span>
                 <ArrowRight size={13} strokeWidth={2.2} aria-hidden="true" />
               </Link>
@@ -168,13 +162,13 @@ export function LandingPage() {
               </div>
               <span className={styles.activePill}>
                 <span className={styles.activeDot} aria-hidden="true" />
-                {active ? 'Active' : 'Preview'}
+                Preview
               </span>
             </div>
 
             <div className={styles.tileGrid}>
-              {QUICK_TILES.map(({ label, to, icon: Icon }) => (
-                <Link key={label} to={active ? to : '/sign-in'} className={styles.quickTile}>
+              {QUICK_TILES.map(({ label, icon: Icon }) => (
+                <Link key={label} to="/sign-in" className={styles.quickTile}>
                   <span className={styles.tileLeft}>
                     <Icon
                       size={16}
@@ -194,7 +188,7 @@ export function LandingPage() {
               ))}
             </div>
 
-            <Link to={active ? '/chat' : '/sign-in'} className={styles.hubChatBar}>
+            <Link to="/sign-in" className={styles.hubChatBar}>
               <MessageCircle size={16} strokeWidth={1.9} aria-hidden="true" />
               <span>Context-aware chat links every opportunity</span>
             </Link>
@@ -210,16 +204,16 @@ export function LandingPage() {
               Accounts, U Connect, and U Freelancing work today. Learn, Jobs, and Chat arrive next.
             </p>
           </div>
-          <Link to={active ? '/dashboard' : '/register'} className={styles.exploreBtn}>
+          <Link to="/register" className={styles.exploreBtn}>
             <span>Explore all modules</span>
             <ArrowRight size={14} strokeWidth={2.2} aria-hidden="true" />
           </Link>
         </div>
 
         <ul className={styles.moduleRow}>
-          {MODULE_CARDS.map(({ name, meaning, to, icon: Icon, status }) => (
+          {MODULE_CARDS.map(({ name, meaning, icon: Icon, status }) => (
             <li key={name} className={styles.moduleItem}>
-              <Link to={active ? to : '/sign-in'} className={styles.moduleCard}>
+              <Link to="/sign-in" className={styles.moduleCard}>
                 <div className={styles.moduleMain}>
                   <span className={styles.moduleIconBox} aria-hidden="true">
                     <Icon size={18} strokeWidth={1.9} />

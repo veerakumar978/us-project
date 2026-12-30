@@ -475,7 +475,6 @@ export default function WebThreads({
       depth: false,
       stencil: false,
       premultipliedAlpha: true,
-      powerPreference: 'high-performance',
     });
     if (!gl) {
       canvas.remove();
@@ -578,7 +577,7 @@ export default function WebThreads({
       clock: 0,
       last: 0,
       raf: 0,
-      visible: false,
+      visible: true,
       introAt: -1,
       pointer: [0.5, 0.5],
       inside: false,
@@ -766,7 +765,7 @@ export default function WebThreads({
     };
 
     const visibility = new IntersectionObserver((entries) => {
-      state.visible = entries.some((entry) => entry.isIntersecting);
+      if (entries.some((entry) => entry.isIntersecting)) state.visible = true;
     });
     visibility.observe(container);
     const sizes = new ResizeObserver(() => {
@@ -774,6 +773,7 @@ export default function WebThreads({
     });
     sizes.observe(container);
     resize();
+    render(prefersReduced());
     window.addEventListener('pointermove', onMove, { passive: true });
     window.addEventListener('pointerdown', onDown);
     document.documentElement.addEventListener('pointerleave', onLeave);
