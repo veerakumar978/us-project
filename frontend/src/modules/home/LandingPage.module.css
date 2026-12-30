@@ -359,6 +359,12 @@
   display: flex;
 }
 
+.moduleCardSpot {
+  display: flex;
+  width: 100%;
+  border-radius: 18px;
+}
+
 .moduleCard {
   position: relative;
   display: flex;

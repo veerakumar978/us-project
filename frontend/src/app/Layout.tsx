@@ -14,7 +14,7 @@ import {
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router';
 import { BrandMark } from '../design-system/Icons';
 import { useSession, useSignOut, WorkspaceSwitcher } from '../modules/identity';
-import { NotificationsPopover } from '../modules/shell';
+import { CommandPalette, NotificationsPopover } from '../modules/shell';
 import styles from './Layout.module.css';
 
 const TOP_NAV = [
@@ -52,8 +52,20 @@ export function Layout() {
   const main = useRef<HTMLElement>(null);
   const shown = useRef(pathname);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const menuId = useId();
+
+  useEffect(() => {
+    const onShortcut = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setPaletteOpen((prev) => !prev);
+      }
+    };
+    document.addEventListener('keydown', onShortcut);
+    return () => document.removeEventListener('keydown', onShortcut);
+  }, []);
 
   useEffect(() => {
     if (shown.current === pathname) return;
@@ -139,6 +151,16 @@ export function Layout() {
               )}
               {active && (
                 <>
+                  <button
+                    type="button"
+                    className={styles.navButton}
+                    onClick={() => setPaletteOpen(true)}
+                    aria-label="Quick search (Ctrl K)"
+                    title="Quick search (Ctrl/Cmd + K)"
+                  >
+                    <Search size={15} aria-hidden="true" />
+                    <span className={styles.greeting}>⌘K</span>
+                  </button>
                   <NotificationsPopover />
                   <div ref={menuRef} className={styles.profileMenuWrap}>
                     <button
@@ -256,6 +278,10 @@ export function Layout() {
           </p>
           <div className={styles.footerLinks}>
             {active && <Link to="/dashboard">Dashboard</Link>}
+            <Link to="/terms">Terms</Link>
+            <Link to="/privacy">Privacy &amp; CCPA</Link>
+            <Link to="/cookies">Cookies</Link>
+            <Link to="/legal">Do Not Sell or Share</Link>
             <Link to="/status">System status</Link>
             <Link to="/">Home</Link>
           </div>
@@ -281,6 +307,7 @@ export function Layout() {
         </nav>
       )}
 
+      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
       <ScrollRestoration />
     </>
   );

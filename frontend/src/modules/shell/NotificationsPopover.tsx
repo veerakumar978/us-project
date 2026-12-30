@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { BellIcon } from '../../design-system/Icons';
+import { AnimatedListItem } from '../../design-system/motion';
 import { SimulatedLabel } from '../../design-system/Tag';
 import styles from './NotificationsPopover.module.css';
 
@@ -53,11 +54,15 @@ export function NotificationsPopover() {
             <strong>Notifications</strong>
             <SimulatedLabel>Simulated</SimulatedLabel>
           </div>
-          <p className={styles.empty}>No updates yet.</p>
-          <p className={styles.note}>
-            Sample events for connections, proposals, applications, and messages will appear here as
-            each module is built.
-          </p>
+          <AnimatedListItem index={0}>
+            <p className={styles.empty}>No updates yet.</p>
+          </AnimatedListItem>
+          <AnimatedListItem index={1}>
+            <p className={styles.note}>
+              Sample events for connections, proposals, applications, and messages will appear here
+              as each module emits them.
+            </p>
+          </AnimatedListItem>
         </div>
       )}
     </div>

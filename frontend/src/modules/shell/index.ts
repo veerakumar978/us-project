@@ -8,4 +8,5 @@ export {
 } from './moduleConfig';
 export { ModulePreviewPage } from './ModulePreviewPage';
 export { ModuleShell } from './ModuleShell';
+export { CommandPalette } from './CommandPalette';
 export { NotificationsPopover } from './NotificationsPopover';

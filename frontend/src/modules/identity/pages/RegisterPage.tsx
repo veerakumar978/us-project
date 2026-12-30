@@ -84,8 +84,9 @@ export function RegisterPage() {
             {...field('password')}
           />
           <p className={form.note}>
-            For people 18 or older. This is a demonstration, so please do not enter real personal
-            information. Your profile is visible to other signed-in users.
+            For people 18 or older (COPPA-safe). This is a demonstration, so please do not enter
+            real personal information. By continuing, you review our <Link to="/terms">Terms</Link>{' '}
+            and <Link to="/privacy">Privacy Policy</Link> (Draft).
           </p>
           <div>
             <Button type="submit" busy={busy}>

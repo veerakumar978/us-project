@@ -99,6 +99,7 @@ import {
   OrganisationWorkspacePage,
   PublicCertificateVerifyPage,
 } from '../modules/learn';
+import { LegalCompliancePage } from '../modules/legal/LegalCompliancePage';
 import { LandingPage } from '../modules/home/LandingPage';
 import { SystemStatusPage } from '../modules/home/SystemStatusPage';
 import { ForSignedIn, ForVisitors } from '../modules/identity';
@@ -120,6 +121,10 @@ export const routes: RouteObject[] = [
     children: [
       { index: true, element: <LandingPage /> },
       { path: 'status', element: <SystemStatusPage /> },
+      { path: 'legal', element: <LegalCompliancePage initialTab="terms" /> },
+      { path: 'terms', element: <LegalCompliancePage initialTab="terms" /> },
+      { path: 'privacy', element: <LegalCompliancePage initialTab="privacy" /> },
+      { path: 'cookies', element: <LegalCompliancePage initialTab="cookies" /> },
       { path: 'learn/verify/:code', element: <PublicCertificateVerifyPage /> },
       {
         element: <ForVisitors />,

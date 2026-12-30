@@ -13,6 +13,13 @@ import {
 } from 'lucide-react';
 import { Link, Navigate, useLocation } from 'react-router';
 import { ButtonLink } from '../../design-system/ButtonLink';
+import {
+  AuroraWash,
+  BlurText,
+  LogoLoop,
+  SpotlightCard,
+  StarBorder,
+} from '../../design-system/motion';
 import { Actions } from '../../design-system/Page';
 import { useSession } from '../identity';
 import styles from './LandingPage.module.css';
@@ -90,6 +97,7 @@ export function LandingPage() {
       <title>Welcome – Unified Platform</title>
 
       <section className={styles.hero} aria-label="Unified Platform overview">
+        <AuroraWash />
         <div className={styles.heroCopy}>
           <span className={styles.eyebrow}>
             <Sparkles size={14} strokeWidth={2} className={styles.eyebrowIcon} aria-hidden="true" />
@@ -97,18 +105,22 @@ export function LandingPage() {
             <span className={styles.eyebrowDot} aria-hidden="true" />
           </span>
 
-          <h1 className={styles.headline}>One account for your whole working life</h1>
+          <h1 className={styles.headline}>
+            <BlurText text="One account for your whole working life" />
+          </h1>
 
           <p className={styles.lead}>
             Connect, find work, learn, apply and talk, with one profile that you fill in once.
           </p>
 
           <Actions>
-            <ButtonLink to="/register">
-              <Rocket size={16} strokeWidth={2} aria-hidden="true" />
-              <span>Create account</span>
-              <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
-            </ButtonLink>
+            <StarBorder>
+              <ButtonLink to="/register">
+                <Rocket size={16} strokeWidth={2} aria-hidden="true" />
+                <span>Create account</span>
+                <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+              </ButtonLink>
+            </StarBorder>
             <ButtonLink variant="secondary" to="/sign-in">
               Sign in
             </ButtonLink>
@@ -197,6 +209,21 @@ export function LandingPage() {
         </div>
       </section>
 
+      <LogoLoop
+        label="Connected modules and platform standards"
+        items={[
+          'U Connect',
+          'U Freelancing',
+          'U Learn (EN · TE · HI)',
+          'U Career & Jobs',
+          'U Chat (Live SSE)',
+          'Single Identity & Roles',
+          'WCAG 2.2 AA Focus',
+          'CCPA / CPRA Controls',
+          'PostgreSQL Sessions',
+        ]}
+      />
+
       <section className={styles.section} aria-labelledby="modules-heading">
         <div className={styles.sectionHead}>
           <div>
@@ -214,23 +241,25 @@ export function LandingPage() {
         <ul className={styles.moduleRow}>
           {MODULE_CARDS.map(({ name, meaning, icon: Icon, status }) => (
             <li key={name} className={styles.moduleItem}>
-              <Link to="/sign-in" className={styles.moduleCard}>
-                <div className={styles.moduleMain}>
-                  <span className={styles.moduleIconBox} aria-hidden="true">
-                    <Icon size={18} strokeWidth={1.9} />
-                  </span>
-                  <div className={styles.moduleCopy}>
-                    <div className={styles.moduleTitleRow}>
-                      <h3>{name}</h3>
-                      {status === 'Live' && <span className={styles.liveChip}>Live</span>}
+              <SpotlightCard className={styles.moduleCardSpot}>
+                <Link to="/sign-in" className={styles.moduleCard}>
+                  <div className={styles.moduleMain}>
+                    <span className={styles.moduleIconBox} aria-hidden="true">
+                      <Icon size={18} strokeWidth={1.9} />
+                    </span>
+                    <div className={styles.moduleCopy}>
+                      <div className={styles.moduleTitleRow}>
+                        <h3>{name}</h3>
+                        {status === 'Live' && <span className={styles.liveChip}>Live</span>}
+                      </div>
+                      <p>{meaning}</p>
                     </div>
-                    <p>{meaning}</p>
                   </div>
-                </div>
-                <span className={styles.circleArrow} aria-hidden="true">
-                  <ArrowRight size={14} strokeWidth={2.2} />
-                </span>
-              </Link>
+                  <span className={styles.circleArrow} aria-hidden="true">
+                    <ArrowRight size={14} strokeWidth={2.2} />
+                  </span>
+                </Link>
+              </SpotlightCard>
             </li>
           ))}
         </ul>
