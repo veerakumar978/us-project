@@ -7,6 +7,8 @@ export const PERMISSIONS = [
   'WORKSPACE_FREELANCER',
   'WORKSPACE_CLIENT',
   'WORKSPACE_RECRUITER',
+  'CONNECT_USE',
+  'CONNECT_POST_WRITE',
 ] as const;
 export type Permission = (typeof PERMISSIONS)[number];
 
@@ -21,7 +23,14 @@ export const ROLES = [
 export type RoleCode = (typeof ROLES)[number];
 
 const ROLE_PERMISSIONS: Record<RoleCode, readonly Permission[]> = {
-  PROFESSIONAL: ['PROFILE_VIEW', 'PROFILE_EDIT_OWN', 'ROLE_ADD_SELF', 'WORKSPACE_PROFESSIONAL'],
+  PROFESSIONAL: [
+    'PROFILE_VIEW',
+    'PROFILE_EDIT_OWN',
+    'ROLE_ADD_SELF',
+    'WORKSPACE_PROFESSIONAL',
+    'CONNECT_USE',
+    'CONNECT_POST_WRITE',
+  ],
   FREELANCER: ['WORKSPACE_FREELANCER'],
   CLIENT: ['WORKSPACE_CLIENT'],
   LEARNER: [], // personalises the experience only

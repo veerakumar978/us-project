@@ -16,7 +16,7 @@ test('signed-in user navigates all five module shells and checks notifications',
   const nav = page.getByRole('navigation', { name: 'Modules' });
   await nav.getByRole('link', { name: 'U Connect' }).click();
   await expect(page).toHaveURL('/connect');
-  await expect(page.getByRole('heading', { level: 1, name: 'Feed' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Home Feed' })).toBeVisible();
   await expectGoodPage(page);
 
   await nav.getByRole('link', { name: 'U Freelancing' }).click();

@@ -20,6 +20,7 @@
   top: 0;
   z-index: 30;
   display: grid;
+  transform: translateZ(0);
 }
 
 .notice {
@@ -235,7 +236,6 @@
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-panel);
   background: var(--glass-bg-subtle);
-  backdrop-filter: var(--glass-blur-soft);
   color: var(--color-text-secondary);
   font: var(--text-small);
 }
@@ -282,8 +282,9 @@
     padding: 0.3rem;
     border: 1px solid var(--glass-border);
     border-radius: 22px;
-    background: rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.92);
     backdrop-filter: var(--glass-blur);
+    transform: translateZ(0);
     box-shadow:
       0 18px 40px -14px rgba(16, 33, 58, 0.35),
       inset 0 1px 0 rgba(255, 255, 255, 1);

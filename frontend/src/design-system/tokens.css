@@ -21,14 +21,14 @@
   /* Surfaces & glass layers */
   --color-background: #edf3f7;
   --color-surface: #ffffff;
-  --glass-bg: rgba(255, 255, 255, 0.78);
-  --glass-bg-strong: rgba(255, 255, 255, 0.88);
-  --glass-bg-subtle: rgba(255, 255, 255, 0.56);
+  --glass-bg: rgba(255, 255, 255, 0.88);
+  --glass-bg-strong: rgba(255, 255, 255, 0.96);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.78);
   --glass-bg-dark: rgba(16, 33, 58, 0.84);
-  --glass-border: rgba(255, 255, 255, 0.82);
+  --glass-border: rgba(255, 255, 255, 0.88);
   --glass-border-outer: rgba(18, 35, 61, 0.1);
-  --glass-blur: blur(22px) saturate(160%);
-  --glass-blur-soft: blur(14px) saturate(140%);
+  --glass-blur: blur(12px) saturate(135%);
+  --glass-blur-soft: blur(8px) saturate(120%);
 
   /* Elevation & specular highlights */
   --shadow-glass:

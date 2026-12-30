@@ -12,7 +12,6 @@
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-hero);
   background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
   box-shadow: var(--shadow-glass);
   outline: 1px solid var(--glass-border-outer);
   outline-offset: -1px;
