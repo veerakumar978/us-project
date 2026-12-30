@@ -1,7 +1,7 @@
 # Step 8 Plan: Registration, Sign-in, Profile and Roles
 
-**Status:** Proposed. No Step 8 code exists. Implementation starts only after Nova5 approves this plan and P2-01.
-Class names and libraries below are for Spring Boot. The design, tables and API would stay the same with NestJS.
+**Status:** Approved in principle by Nova5, with the added requirements included below. No Step 8 code exists. Coding starts only after the backend choice (P2-01) is confirmed.
+The design, tables and API are the same for Spring Boot and NestJS.
 
 ## 1. Authentication
 
@@ -18,8 +18,9 @@ flowchart TD
 
 | Topic | Design |
 |---|---|
-| Session | Stored in PostgreSQL; the browser holds only a random ID in an HttpOnly, SameSite=Lax cookie. Secure is on everywhere except local development without HTTPS. |
-| Length | 30 minutes idle, 8 hours maximum |
+| Session | Stored in PostgreSQL; the browser holds only a random ID in a cookie marked HttpOnly, Secure and SameSite=Lax. Secure is never switched off: development uses `http://localhost`, which main browsers treat as safe. Safari testing may need local HTTPS. |
+| Length | 30 minutes idle, 8 hours maximum, both enforced on the server |
+| Sign-out | Deletes the session on the server. A copied cookie stops working at once. |
 | Cross-site protection | Anti-forgery token in a header for every change, including sign-in |
 | Passwords | Argon2id hash; 12 to 128 characters; common passwords refused; paste allowed |
 | Attempts | Limited by account and by network address; counts kept in the database |
@@ -62,8 +63,17 @@ flowchart TD
 | Recruiter | Demo data only | Workspace available |
 | Administrator | Defined, not assigned | None |
 
-- **Permissions, not role names, are checked.** One class maps roles to permissions, so a rule changes in one place.
-- **Switching changes the view only.** The server stores the last workspace and refuses one the user does not hold.
+Three things are kept separate:
+
+| Concept | Meaning | Stored in | Used for access decisions |
+|---|---|---|---|
+| Assigned roles | What the account holds | `user_role` | Yes, to work out permissions |
+| Active role | The workspace being viewed | `user_preference` | **Never** |
+| Permissions | What the account may do | One role-to-permission map in the code | Yes, on every protected operation |
+
+- Every protected operation checks permission **and** ownership on the server. The request cannot state an active role to gain access.
+- A test signs in with several roles, changes the active role and confirms that permissions are identical before and after.
+- A role change takes effect without a new account, and is recorded in the audit events.
 - Roles and account status are read on each request, so a change applies at once.
 - Users cannot remove roles in Step 8. The effect on future projects and proposals must be agreed first.
 
@@ -113,13 +123,13 @@ Landing, Register, Demo Verification, Sign in, Onboarding (three steps), My Prof
 | 8E | Screens | Component, keyboard and accessibility tests |
 | 8F | Full journey in a browser, documents | All 16 criteria and every Step 7 test |
 
-Work happens on `feature/step-8-identity`, with local commits only. The 20 existing tests must keep passing. One deliberate change is needed: the temporary "no sign-in yet" component from Step 7 is replaced.
+Work happens on `feature/step-8-identity`, with local commits only. The 20 existing tests must keep passing. If the backend changes, its 10 tests are first rewritten to check the same behaviour, and all 20 must pass before part 8A begins.
 
 Main tests: registration (valid, duplicate, different letter case, double submission), sign-in (wrong password, unknown email, suspended, limited), session (expired, ended, fixed), profile (validation, simultaneous edits, another user's data), roles (add, duplicate, restricted, unheld workspace), and the complete journey in a browser.
 
 ## 9. New libraries
 
-Spring Session JDBC (sessions), Bouncy Castle (required for Argon2id), React Hook Form and Zod (forms), React Aria Components (accessible skill picker and menu), Playwright (browser tests using the installed Edge). Versions and vulnerabilities are checked before use.
+Backend libraries depend on P2-01. For Spring Boot they are Spring Session JDBC and Bouncy Castle; for NestJS see the [comparison](../00-PHASE-2-OVERVIEW/backend-technology-comparison.md). Frontend: React Hook Form and Zod (forms), React Aria Components (accessible skill picker and menu), Playwright (browser tests using the installed Edge). Versions and vulnerabilities are checked before use.
 
 ## 10. Provisional defaults
 
@@ -136,4 +146,17 @@ None of these is approved by the client.
 | Demo privacy notice instead of legal terms | Q-09 | Client supplies text; add a consent record |
 | Session lengths and password rules | Q-20 | Settings only |
 
-Not included: photo upload, phone, experience, education, password reset, account deletion, data export, multi-factor sign-in and administration screens.
+## 11. Future requirements
+
+These are outside the POC and must not appear as working features.
+
+| Requirement | Needed first |
+|---|---|
+| Password reset | Approved email provider, safe reset links |
+| Phone verification | Approved SMS provider, consent wording, reason for collecting numbers |
+| Profile photos | File storage, scanning, size limits, moderation |
+| Account deletion | Retention rules and legal advice (Q-18) |
+| Administration screens | Client decision (Q-17), audited access, restricted accounts |
+| Role removal | Agreed effect on existing projects and proposals |
+| Neutral message for duplicate registration | Approved email provider |
+| Multi-factor sign-in, data export, experience and education fields | Client decision |

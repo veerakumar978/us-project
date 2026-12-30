@@ -4,7 +4,7 @@ This continues the Phase 1 registers. Classes are the same: CONFIRMED, ASSUMPTIO
 
 | ID | Decision | Class | Reason or effect |
 |---|---|---|---|
-| P2-01 | Backend is Spring Boot (settles TDR-04) | CONFIRMED by Nova5, provided the team can maintain Java | Named in the brief. Java skill is **not yet verified**. See the [comparison](backend-technology-comparison.md). Must be settled before Step 8. |
+| P2-01 | Backend technology (TDR-04) | Awaiting Nova5 confirmation | Nova5's rule: Spring Boot if an owner and a reviewer are identified, otherwise NestJS. Neither was identified. See the [assessment](backend-technology-comparison.md). |
 | P2-02 | No separate clickable prototype | CONFIRMED by Nova5 | Saves a stage; screens may need rework after client review |
 | P2-03 | Provisional name, colours and type | ASSUMPTION (Q-11) | Changed in one file, `frontend/src/design-system/tokens.css` |
 | P2-04 | Java 21, Spring Boot 4.2 | RECOMMENDATION | Spring Boot 4.2 supports Java 17 to 27; 21 is a long-term release and was available |
@@ -19,7 +19,10 @@ This continues the Phase 1 registers. Classes are the same: CONFIRMED, ASSUMPTIO
 | P2-13 | `main` and short feature branches, no `develop` | RECOMMENDATION | Enough for a small team |
 | P2-14 | Development database runs from `.local/` on port 5440 | RECOMMENDATION | Leaves existing PostgreSQL servers unchanged; no administrator password needed |
 | P2-15 | Step 7 accepted | CONFIRMED by Nova5 | Based on the reported test results |
-| P2-16 | Step 8 design | RECOMMENDATION, awaiting Nova5 approval | [Step 8 plan](../02-STEP-8-IDENTITY-AND-PROFILE/step-8-plan.md) |
+| P2-16 | Step 8 scope and order | CONFIRMED in principle by Nova5, with added requirements | [Step 8 plan](../02-STEP-8-IDENTITY-AND-PROFILE/step-8-plan.md). Coding waits for P2-01. |
+| P2-17 | Session cookie is always Secure, including development | CONFIRMED by Nova5 | Development uses `http://localhost`, which main browsers treat as safe; to be tested |
+| P2-18 | Assigned roles, active role and permissions are separate | CONFIRMED by Nova5 | The active role never affects an access decision |
+| P2-19 | Password reset, phone verification, photos, account deletion and admin screens come later | CONFIRMED by Nova5 | Listed as future requirements in the Step 8 plan |
 
 ## Possible rework
 
@@ -28,4 +31,4 @@ This continues the Phase 1 registers. Classes are the same: CONFIRMED, ASSUMPTIO
 | Colours, logo, name | Q-11 | Small: tokens and header |
 | Role choices and switcher | Q-02, Q-05 | Medium: Step 8 and 9 screens |
 | Profile fields and visibility | Q-23 | Medium: profile API and screens |
-| Whole backend | Java cannot be maintained | Large, and growing with each step. Confirm before Step 8. The database design, API contract and frontend would remain usable with NestJS. |
+| Whole backend | P2-01 | Small now, large after Step 8. The database design, API contract and frontend remain usable with either choice. |

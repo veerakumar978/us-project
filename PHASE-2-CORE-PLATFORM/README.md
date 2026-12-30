@@ -5,7 +5,7 @@ Phase 2 builds the shared foundation for all five modules. The application is a 
 | Step | Content | Status |
 |---|---|---|
 | 7 | Project setup, database, API communication | Complete; approved by Nova5 on December 30, 2026 |
-| 8 | Registration, sign-in, profile, roles | Planned; awaiting approval |
+| 8 | Registration, sign-in, profile, roles | Plan approved in principle; waiting for the backend choice |
 | 9 | Dashboard and module navigation | Not started |
 
 | Document | Use it to |
