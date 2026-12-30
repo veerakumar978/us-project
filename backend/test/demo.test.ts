@@ -32,14 +32,15 @@ describe('demo accounts', () => {
     expect(body.user).toMatchObject({ demoAccount: true, onboardingStep: null, workspaces });
   });
 
-  it('have no shortcut: a wrong password is refused, and nobody is an administrator', async () => {
+  it('have no shortcut: a wrong password is refused, and only the demo admin holds ADMINISTRATOR', async () => {
     expect((await signIn(server, 'sam.okafor@example.com', 'demo')).status).toBe(401);
     const administrators = await database
-      .selectFrom('identity.user_role')
-      .select('user_id')
-      .where('role_code', '=', 'ADMINISTRATOR')
+      .selectFrom('identity.user_role as ur')
+      .innerJoin('identity.users as u', 'u.id', 'ur.user_id')
+      .select(['u.email', 'u.is_demo'])
+      .where('ur.role_code', '=', 'ADMINISTRATOR')
       .execute();
-    expect(administrators).toEqual([]);
+    expect(administrators).toEqual([{ email: 'alex.chen.admin@example.com', is_demo: true }]);
   });
 
   it('are refused when demo mode is off, even with the right password', async () => {
@@ -66,7 +67,7 @@ describe('demo accounts', () => {
       .selectFrom('identity.user_profile')
       .select(['user_id', 'headline'])
       .execute();
-    expect(profiles).toHaveLength(6);
+    expect(profiles).toHaveLength(10);
     expect(profiles.map(({ user_id }) => user_id)).toContain(other.id);
     expect(profiles.map(({ headline }) => headline)).not.toContain('Changed');
   });

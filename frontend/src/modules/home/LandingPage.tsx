@@ -37,21 +37,21 @@ const MODULE_CARDS = [
     meaning: 'Grow your skills.',
     to: '/learn',
     icon: BookOpen,
-    status: 'Planned',
+    status: 'Live',
   },
   {
     name: 'Jobs',
     meaning: 'Discover opportunities.',
     to: '/jobs',
     icon: Search,
-    status: 'Planned',
+    status: 'Live',
   },
   {
     name: 'Chat',
     meaning: 'Talk and collaborate.',
     to: '/chat',
     icon: MessageCircle,
-    status: 'Planned',
+    status: 'Live',
   },
 ] as const;
 
@@ -200,9 +200,9 @@ export function LandingPage() {
       <section className={styles.section} aria-labelledby="modules-heading">
         <div className={styles.sectionHead}>
           <div>
-            <h2 id="modules-heading">What’s planned &amp; live</h2>
+            <h2 id="modules-heading">All five workspaces</h2>
             <p className={styles.sectionSub}>
-              Accounts, U Connect, and U Freelancing work today. Learn, Jobs, and Chat arrive next.
+              Connect, Freelancing, Learn, Jobs, and Chat share one account and profile.
             </p>
           </div>
           <Link to="/register" className={styles.exploreBtn}>

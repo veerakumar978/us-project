@@ -1,0 +1,209 @@
+.shell {
+  display: grid;
+  grid-template-columns: 15.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-6);
+  width: 100%;
+  animation: glassRise 260ms var(--ease-glass);
+}
+
+.rail {
+  position: sticky;
+  top: 9.75rem;
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-panel);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow-glass);
+  outline: 1px solid var(--glass-border-outer);
+  outline-offset: -1px;
+}
+
+.railHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.iconBadge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 12px;
+  color: var(--color-primary);
+  background: var(--color-primary-tint);
+}
+
+.railTitle {
+  display: grid;
+  min-width: 0;
+}
+
+.moduleName {
+  color: var(--color-secondary);
+  font: 700 0.96875rem/1.25 var(--font-family);
+}
+
+.moduleCat {
+  color: var(--color-text-secondary);
+  font: 600 0.75rem/1.25 var(--font-family);
+}
+
+.switcherLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.switchLink {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(20, 36, 72, 0.12);
+  border-radius: var(--radius-pill);
+  padding: 0.28rem 0.68rem;
+  text-decoration: none;
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.switchLink:hover {
+  background: var(--color-primary-tint);
+  border-color: var(--color-primary);
+  color: var(--color-primary-strong);
+}
+
+.nav {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  min-height: 2.45rem;
+  padding: 0 var(--space-3);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: var(--color-secondary);
+  font: 600 0.9rem/1.25 var(--font-family);
+  text-decoration: none;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.navLink:hover {
+  background: rgba(23, 101, 232, 0.08);
+  color: var(--color-primary-strong);
+}
+
+.navLinkActive {
+  background: var(--color-primary-tint-strong);
+  border-color: rgba(23, 101, 232, 0.22);
+  color: var(--color-primary-strong);
+  font-weight: 700;
+}
+
+.employerActive {
+  background: rgba(20, 36, 72, 0.1);
+  border-color: rgba(20, 36, 72, 0.2);
+  color: var(--color-secondary);
+  font-weight: 700;
+}
+
+.adminActive {
+  background: rgba(185, 28, 28, 0.1);
+  border-color: rgba(185, 28, 28, 0.22);
+  color: #991b1b;
+  font-weight: 700;
+}
+
+.content {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.pageHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+}
+
+.headingText {
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  font: var(--text-heading-1);
+  color: var(--color-secondary);
+}
+
+.tagline {
+  margin: 0.2rem 0 0;
+  color: var(--color-text-secondary);
+  font-size: 0.94rem;
+}
+
+.action {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.mobileTabs {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+
+  .rail {
+    display: none;
+  }
+
+  .mobileTabs {
+    display: flex;
+    gap: var(--space-2);
+    padding: var(--space-1) 0 var(--space-2);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .mobileTabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mobileTab {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: 0 var(--space-4);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-pill);
+    background: var(--glass-bg);
+    color: var(--color-secondary);
+    font: var(--text-label);
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: var(--shadow-control);
+  }
+}

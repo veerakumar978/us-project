@@ -1,8 +1,11 @@
 import { type DynamicModule, Module } from '@nestjs/common';
 import { APP_FILTER, APP_GUARD } from '@nestjs/core';
+import { CareerModule } from './career/index.js';
+import { ChatModule } from './chat/index.js';
 import { ConnectModule } from './connect/index.js';
 import { FreelanceModule } from './freelance/index.js';
 import { IdentityModule, SessionActorResolver } from './identity/index.js';
+import { LearnModule } from './learn/index.js';
 import {
   AccessGuard,
   ACTOR_RESOLVER,
@@ -22,6 +25,9 @@ export class AppModule {
         IdentityModule,
         ConnectModule,
         FreelanceModule,
+        CareerModule,
+        LearnModule,
+        ChatModule,
         FallbackModule,
       ],
       providers: [

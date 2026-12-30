@@ -162,6 +162,28 @@ export function Layout() {
                           <strong>{user.displayName}</strong>
                           <span>{user.email}</span>
                         </div>
+                        {user.permissions.includes('CAREER_EMPLOYER_ACCESS') && (
+                          <NavLink
+                            to="/employer"
+                            className={styles.dropdownItem}
+                            role="menuitem"
+                            onClick={() => setMenuOpen(false)}
+                          >
+                            <Briefcase size={15} aria-hidden="true" />
+                            <span>Employer workspace</span>
+                          </NavLink>
+                        )}
+                        {user.permissions.includes('ADMIN_AUDIT_VIEW') && (
+                          <NavLink
+                            to="/admin/career"
+                            className={styles.dropdownItem}
+                            role="menuitem"
+                            onClick={() => setMenuOpen(false)}
+                          >
+                            <Settings size={15} aria-hidden="true" />
+                            <span>Admin</span>
+                          </NavLink>
+                        )}
                         <NavLink
                           to="/profile"
                           className={styles.dropdownItem}
