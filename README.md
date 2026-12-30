@@ -39,7 +39,7 @@ us-project/
 
 ## Running the Application
 
-Phase 2 is in progress. The project foundation (Step 7) and accounts, sign-in, profiles and roles (Step 8) are built. You need Node 22.13+ and PostgreSQL 17+ programs. From the repository folder:
+Phase 2 is in progress. The project foundation (Step 7) and accounts, sign-in, profiles and roles (Step 8) are built. You need Node 22.22+ and PostgreSQL 17+ programs. From the repository folder:
 
 ```bash
 npm --prefix backend ci    # first time, and after library changes

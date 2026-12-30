@@ -63,4 +63,5 @@ Automated checks (axe) found no problems on the pages of the journeys, and nothi
 - Tested on one computer and in Edge only. Firefox and Safari are not tested. Safari may need local HTTPS for the secure cookie.
 - When a session ends while somebody edits a profile, unsaved text is lost.
 - The main script is about 160 kB compressed. Splitting it by module is planned with the module pages.
+- This computer has Node 22.17.1. `react-router` officially needs 22.22 or newer. Everything passed, but Node should be updated.
 - Automated checks on GitHub are not configured, because nothing has been pushed.

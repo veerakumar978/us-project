@@ -4,7 +4,7 @@
 
 | Tool | Version | Note |
 |---|---|---|
-| Node.js | 22.13 or newer | Runs the backend, frontend and scripts |
+| Node.js | 22.22 or newer in version 22 | Required by `react-router`. All tests also pass on 22.17.1, but with installation warnings. |
 | PostgreSQL programs | 17 or newer | Set `PG_BIN` if they are not in `C:\Program Files\PostgreSQL` or on `PATH` |
 | Microsoft Edge | Current | Only for browser tests. Set `E2E_BROWSER=chrome` to use Chrome. |
 
