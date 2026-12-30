@@ -8,19 +8,27 @@
 }
 
 .tag {
-  padding: var(--space-1) var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
-  background: var(--color-primary-tint);
-  font: var(--text-small);
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem var(--space-3);
+  border: 1px solid rgba(6, 98, 110, 0.2);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(8px);
+  color: var(--color-secondary);
+  font: 600 0.84375rem/1.25rem var(--font-family);
+  box-shadow: 0 2px 6px -3px rgba(16, 33, 58, 0.1);
 }
 
 .simulated {
-  display: inline-block;
-  padding: 0 var(--space-2);
-  border: 1px solid var(--color-accent);
-  border-radius: var(--radius-control);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.65rem;
+  border: 1px solid var(--color-accent-border);
+  border-radius: var(--radius-pill);
   background: var(--color-accent-tint);
   color: var(--color-accent);
-  font: var(--text-label);
+  font: 600 0.78rem/1.25rem var(--font-family);
+  letter-spacing: 0.01em;
 }

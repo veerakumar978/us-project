@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { Button } from '../../../design-system/Button';
 import { ErrorSummary } from '../../../design-system/ErrorSummary';
 import { PasswordField, TextField } from '../../../design-system/Field';
+import { UserIcon } from '../../../design-system/Icons';
 import { Message } from '../../../design-system/Message';
 import { Page, Panel } from '../../../design-system/Page';
 import form from '../components/Form.module.css';
@@ -52,7 +53,16 @@ export function RegisterPage() {
   const duplicate =
     register.error && 'code' in register.error && register.error.code === 'EMAIL_IN_USE';
   return (
-    <Page title="Create an account" narrow>
+    <Page
+      title="Create an account"
+      narrow
+      eyebrow={
+        <>
+          <UserIcon width={16} height={16} />
+          Get started
+        </>
+      }
+    >
       <p>One account works across the whole platform.</p>
       {problems.length > 0 && (
         <ErrorSummary title="Your account was not created" problems={problems} />
@@ -84,7 +94,7 @@ export function RegisterPage() {
           </div>
         </form>
       </Panel>
-      <p>
+      <p className={form.switchLink}>
         {duplicate ? 'Is this your account? ' : 'Already have an account? '}
         <Link to="/sign-in">Sign in</Link>
       </p>

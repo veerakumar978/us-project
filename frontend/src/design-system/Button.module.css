@@ -1,40 +1,69 @@
 .button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
   min-height: var(--control-height);
-  padding: var(--space-2) var(--space-4);
+  padding: var(--space-2) var(--space-5);
   border: 1px solid transparent;
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-pill);
   font: var(--text-button);
+  letter-spacing: -0.005em;
   cursor: pointer;
-  transition: background-color 150ms;
+  transition:
+    transform var(--transition-fast),
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
 .primary {
-  background: var(--color-primary);
+  background: linear-gradient(135deg, #0a8393 0%, var(--color-primary) 55%, #054d58 100%);
   color: var(--color-on-dark);
+  box-shadow: var(--shadow-primary);
 }
 
 .primary:hover {
-  background: var(--color-primary-strong);
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, #0c94a6 0%, var(--color-primary-strong) 100%);
+  box-shadow:
+    0 14px 28px -10px rgba(6, 98, 110, 0.62),
+    0 4px 10px -4px rgba(6, 98, 110, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.primary:active {
+  transform: translateY(0);
 }
 
 .secondary {
   border-color: var(--color-control-border);
-  background: var(--color-surface);
+  background: var(--glass-bg-strong);
+  backdrop-filter: var(--glass-blur-soft);
   color: var(--color-primary);
+  box-shadow: var(--shadow-control);
 }
 
 .secondary:hover {
-  background: var(--color-primary-tint);
+  transform: translateY(-1px);
+  border-color: var(--color-primary);
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--color-primary-strong);
+  box-shadow: 0 8px 18px -10px rgba(6, 98, 110, 0.28);
+}
+
+.secondary:active {
+  transform: translateY(0);
 }
 
 .button:disabled,
 .button[aria-disabled='true'] {
-  opacity: 0.65;
+  opacity: 0.62;
   cursor: default;
+  transform: none;
 }
 
 .link {
-  display: inline-flex;
-  align-items: center;
   text-decoration: none;
 }

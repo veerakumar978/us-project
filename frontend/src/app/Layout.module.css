@@ -1,30 +1,185 @@
 .skip {
   position: absolute;
   left: -100vw;
+  top: var(--space-2);
   padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
   background: var(--color-surface);
+  color: var(--color-primary);
+  font: var(--text-label);
+  box-shadow: var(--shadow-glass);
 }
 
 .skip:focus {
   left: var(--space-4);
-  z-index: 1;
+  z-index: 40;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: grid;
+  gap: 0;
 }
 
 .notice {
-  padding: var(--space-1) var(--space-4);
-  background: var(--color-accent);
+  padding: 0.35rem var(--space-4);
+  background: linear-gradient(90deg, #4c1d95 0%, var(--color-accent) 50%, #5b21b6 100%);
   color: var(--color-on-dark);
-  font: var(--text-small);
+  font: 600 0.8125rem/1.3 var(--font-family);
+  letter-spacing: 0.01em;
   text-align: center;
 }
 
-.bar {
-  padding: var(--space-2) 0;
-  background: var(--color-secondary);
-  color: var(--color-on-dark);
+.barWrap {
+  max-width: var(--width-page);
+  width: 100%;
+  margin: var(--space-3) auto 0;
+  padding: 0 var(--space-4);
 }
 
-.inner {
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-6);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: var(--glass-blur);
+  box-shadow:
+    0 14px 32px -20px rgba(16, 33, 58, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94);
+  outline: 1px solid var(--glass-border-outer);
+  outline-offset: -1px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  color: var(--color-secondary);
+  text-decoration: none;
+}
+
+.brand:hover {
+  color: var(--color-primary);
+}
+
+.logo {
+  flex: none;
+  filter: drop-shadow(0 4px 10px rgba(6, 98, 110, 0.25));
+}
+
+.brandText {
+  display: grid;
+  min-width: 0;
+}
+
+.name {
+  font: 700 0.9375rem/1.2 var(--font-family);
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+
+.sub {
+  color: var(--color-text-secondary);
+  font: 600 0.75rem/1.2 var(--font-family);
+  letter-spacing: 0.02em;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+}
+
+.navLink,
+.navButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0 var(--space-4);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-secondary);
+  font: var(--text-button);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.navLink:hover,
+.navButton:hover {
+  background: rgba(14, 141, 158, 0.1);
+  color: var(--color-primary-strong);
+}
+
+.navLink[aria-current='page'] {
+  background: rgba(14, 141, 158, 0.14);
+  border-color: rgba(6, 98, 110, 0.22);
+  color: var(--color-primary-strong);
+}
+
+.navCta {
+  background: linear-gradient(135deg, #0a8393 0%, var(--color-primary) 100%);
+  color: var(--color-on-dark);
+  box-shadow: 0 8px 18px -10px rgba(6, 98, 110, 0.65);
+}
+
+.navCta:hover,
+.navCta[aria-current='page'] {
+  background: linear-gradient(135deg, #0c94a6 0%, var(--color-primary-strong) 100%);
+  color: var(--color-on-dark);
+  border-color: transparent;
+}
+
+.navButton {
+  border-color: rgba(18, 35, 61, 0.18);
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.problem {
+  max-width: var(--width-page);
+  margin: var(--space-2) auto 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--color-error-tint);
+  color: var(--color-error);
+  font: var(--text-label);
+  text-align: center;
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--width-page);
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-4) var(--space-12);
+  scroll-margin-top: 10.5rem;
+}
+
+.main:focus {
+  outline: none;
+}
+
+.footer {
+  margin-top: auto;
+  padding: 0 var(--space-4) var(--space-6);
+}
+
+.footerInner {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -32,59 +187,59 @@
   gap: var(--space-2) var(--space-6);
   max-width: var(--width-page);
   margin: 0 auto;
-  padding: 0 var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-panel);
+  background: var(--glass-bg-subtle);
+  backdrop-filter: var(--glass-blur-soft);
+  color: var(--color-text-secondary);
+  font: var(--text-small);
 }
 
-.name {
-  color: inherit;
-  font: var(--text-button);
-  text-decoration: none;
+.footerNote {
+  overflow-wrap: anywhere;
 }
 
-.links {
+.footerLinks {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 var(--space-6);
+  gap: var(--space-2) var(--space-5);
 }
 
-.links a,
-.links button {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--control-height);
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: var(--text-body);
+.footerLinks a {
+  color: var(--color-primary);
+  font: var(--text-label);
   text-decoration: none;
-  cursor: pointer;
 }
 
-.links a:hover,
-.links button:hover,
-.links a[aria-current] {
+.footerLinks a:hover {
   text-decoration: underline;
-  text-underline-offset: 0.3em;
 }
 
-.bar :focus-visible {
-  outline-color: var(--color-on-dark);
-}
+@media (max-width: 639px) {
+  .barWrap {
+    margin-top: var(--space-2);
+    padding: 0 var(--space-3);
+  }
 
-.problem {
-  padding: var(--space-3) var(--space-4);
-  background: var(--color-error-tint);
-  color: var(--color-error);
-  text-align: center;
-}
+  .bar {
+    border-radius: var(--radius-panel);
+    padding: var(--space-3);
+    gap: var(--space-2);
+  }
 
-.main {
-  max-width: var(--width-page);
-  margin: 0 auto;
-  padding: var(--space-8) var(--space-4);
-}
+  .sub {
+    display: none;
+  }
 
-.main:focus {
-  outline: none;
+  .navLink,
+  .navButton {
+    min-height: 2.75rem;
+    padding: 0 var(--space-3);
+    font-size: 0.875rem;
+  }
+
+  .main {
+    padding: var(--space-6) var(--space-3) var(--space-10);
+  }
 }

@@ -16,22 +16,28 @@ export function WorkspaceSwitcher({ account }: { account: Account }) {
   });
   if (account.workspaces.length < 2) return null;
   return (
-    <div className={styles.switcher} role="group" aria-label="Workspace">
-      <span aria-hidden="true">Workspace</span>
-      {account.workspaces.map((workspace) => (
-        <button
-          key={workspace}
-          type="button"
-          aria-pressed={workspace === account.workspace}
-          aria-disabled={open.isPending || undefined}
-          onClick={() => {
-            if (!open.isPending && workspace !== account.workspace) open.mutate(workspace);
-          }}
-        >
-          {WORKSPACE_NAMES[workspace]}
-        </button>
-      ))}
-      <span role="status">{open.isError ? open.error.message : ''}</span>
+    <div className={styles.wrap}>
+      <div className={styles.switcher} role="group" aria-label="Workspace">
+        <span className={styles.label} aria-hidden="true">
+          Workspace
+        </span>
+        {account.workspaces.map((workspace) => (
+          <button
+            key={workspace}
+            type="button"
+            aria-pressed={workspace === account.workspace}
+            aria-disabled={open.isPending || undefined}
+            onClick={() => {
+              if (!open.isPending && workspace !== account.workspace) open.mutate(workspace);
+            }}
+          >
+            {WORKSPACE_NAMES[workspace]}
+          </button>
+        ))}
+        <span className={styles.status} role="status">
+          {open.isError ? open.error.message : ''}
+        </span>
+      </div>
     </div>
   );
 }

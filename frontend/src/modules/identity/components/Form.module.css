@@ -1,62 +1,129 @@
 .form {
   display: grid;
-  gap: var(--space-6);
+  gap: var(--space-5);
 }
 
 .note {
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid rgba(18, 35, 61, 0.08);
+  border-radius: var(--radius-control);
+  background: rgba(255, 255, 255, 0.56);
   color: var(--color-text-secondary);
   font: var(--text-small);
 }
 
+.codeBox {
+  display: grid;
+  gap: var(--space-1);
+  width: fit-content;
+  max-width: 100%;
+  padding: var(--space-3) var(--space-5);
+  border: 1px solid var(--color-accent-border);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
 .code {
-  font: 700 1.75rem/2.25rem var(--font-family);
+  color: var(--color-accent-strong);
+  font: 700 2rem/2.4rem var(--font-family);
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.25em;
+  letter-spacing: 0.28em;
 }
 
 .demo {
   display: grid;
   justify-items: start;
   gap: var(--space-3);
-  padding: var(--space-4);
-  border: 1px solid var(--color-accent);
+  padding: var(--space-5);
+  border: 1px solid var(--color-accent-border);
   border-radius: var(--radius-panel);
-  background: var(--color-accent-tint);
+  background:
+    radial-gradient(22rem 12rem at 95% 10%, rgba(124, 58, 237, 0.12), transparent 65%),
+    rgba(250, 247, 255, 0.82);
+  backdrop-filter: var(--glass-blur-soft);
+  box-shadow:
+    0 14px 32px -20px rgba(91, 33, 182, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.demo p {
+  color: var(--color-text-secondary);
+  font: var(--text-small);
 }
 
 .demo ul {
+  display: grid;
+  gap: var(--space-2);
+  width: 100%;
   margin: 0;
-  padding-left: var(--space-6);
+  padding: 0;
+  list-style: none;
+}
+
+.demo li {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid rgba(109, 40, 217, 0.16);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--color-secondary);
+  font: 600 0.84375rem/1.35 var(--font-family);
+  overflow-wrap: anywhere;
 }
 
 .pair {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
   align-items: end;
-  gap: var(--space-6) var(--space-4);
+  gap: var(--space-5) var(--space-4);
 }
 
 .roles {
   display: grid;
   gap: var(--space-3);
+  min-width: 0;
   margin: 0;
   padding: 0;
   border: 0;
 }
 
 .roles legend {
-  padding: 0 0 var(--space-3);
+  padding: 0 0 var(--space-2);
+  color: var(--color-secondary);
   font: var(--text-heading-2);
+}
+
+.roles > p {
+  color: var(--color-text-secondary);
+  font: var(--text-small);
 }
 
 .role {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 0 var(--space-3);
-  padding: var(--space-3) var(--space-4);
+  align-items: start;
+  gap: 0.2rem var(--space-3);
+  padding: var(--space-4);
   border: 1px solid var(--color-control-border);
   border-radius: var(--radius-control);
+  background: rgba(255, 255, 255, 0.76);
   cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.role:hover {
+  border-color: var(--color-primary);
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.role:has(input:checked) {
+  border-color: var(--color-primary);
+  background: rgba(14, 141, 158, 0.1);
+  box-shadow: 0 10px 24px -18px rgba(6, 98, 110, 0.45);
 }
 
 .role input {
@@ -67,40 +134,67 @@
 }
 
 .role strong {
+  color: var(--color-secondary);
   font: var(--text-button);
 }
 
 .role span {
   grid-column: 2;
   color: var(--color-text-secondary);
+  font: var(--text-small);
 }
 
 .steps {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2) var(--space-6);
+  gap: var(--space-2);
   margin: 0;
-  padding: 0;
+  padding: var(--space-2);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-panel);
+  background: var(--glass-bg-subtle);
+  backdrop-filter: var(--glass-blur-soft);
   color: var(--color-text-secondary);
   font: var(--text-small);
+  font-weight: 600;
   list-style: none;
 }
 
+.steps li {
+  padding: 0.4rem var(--space-3);
+  border-radius: var(--radius-pill);
+}
+
 .steps [aria-current] {
-  color: var(--color-primary);
-  font: var(--text-label);
+  background: linear-gradient(135deg, #0a8393 0%, var(--color-primary) 100%);
+  color: var(--color-on-dark);
+  box-shadow: 0 6px 14px -8px rgba(6, 98, 110, 0.65);
+}
+
+.switchLink {
+  color: var(--color-text-secondary);
+  font: var(--text-small);
+  text-align: center;
+}
+
+.switchLink a {
+  font-weight: 700;
 }
 
 .dialog {
   max-width: min(30rem, calc(100vw - 2rem));
   padding: var(--space-6);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius-panel);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: 0 28px 64px -20px rgba(16, 33, 58, 0.45);
   color: var(--color-text);
 }
 
 .dialog::backdrop {
-  background: rgb(23 32 31 / 60%);
+  background: rgba(16, 33, 58, 0.42);
+  backdrop-filter: blur(6px);
 }
 
 .dialog > div {

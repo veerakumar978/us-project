@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { Button } from '../../../design-system/Button';
 import { ErrorSummary } from '../../../design-system/ErrorSummary';
 import { TextField } from '../../../design-system/Field';
+import { MailIcon } from '../../../design-system/Icons';
 import { Message } from '../../../design-system/Message';
 import { Page, Panel } from '../../../design-system/Page';
 import { SimulatedLabel } from '../../../design-system/Tag';
@@ -33,7 +34,16 @@ export function VerifyPage() {
     save: (values) => verify.mutateAsync(values.code),
   });
   return (
-    <Page title="Verify your account" narrow>
+    <Page
+      title="Verify your account"
+      narrow
+      eyebrow={
+        <>
+          <MailIcon width={16} height={16} />
+          Confirmation step
+        </>
+      }
+    >
       <aside className={form.demo} aria-label="Demo code">
         <SimulatedLabel>Simulated verification</SimulatedLabel>
         <p>
@@ -42,10 +52,10 @@ export function VerifyPage() {
         </p>
         <div role="status">
           {code ? (
-            <>
+            <div className={form.codeBox}>
               <p>Your demo code, valid for 15 minutes:</p>
               <p className={form.code}>{code.code}</p>
-            </>
+            </div>
           ) : (
             <p>Get a new demo code to continue.</p>
           )}

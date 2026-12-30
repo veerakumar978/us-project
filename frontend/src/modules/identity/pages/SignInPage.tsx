@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { Button } from '../../../design-system/Button';
 import { ErrorSummary } from '../../../design-system/ErrorSummary';
 import { PasswordField, TextField } from '../../../design-system/Field';
+import { ShieldIcon } from '../../../design-system/Icons';
 import { Message } from '../../../design-system/Message';
 import { Page, Panel } from '../../../design-system/Page';
 import { SimulatedLabel } from '../../../design-system/Tag';
@@ -36,7 +37,16 @@ export function SignInPage() {
     },
   });
   return (
-    <Page title="Sign in" narrow>
+    <Page
+      title="Sign in"
+      narrow
+      eyebrow={
+        <>
+          <ShieldIcon width={16} height={16} />
+          Unified identity
+        </>
+      }
+    >
       {ended && (
         <Message tone="info" title="Your session has ended">
           <p>Sign in again to continue.</p>
@@ -54,7 +64,7 @@ export function SignInPage() {
           </div>
         </form>
       </Panel>
-      <p>
+      <p className={form.switchLink}>
         New here? <Link to="/register">Create an account</Link>
       </p>
       {demoMode && (

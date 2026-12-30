@@ -4,15 +4,62 @@
   box-sizing: border-box;
 }
 
+html {
+  background: var(--color-background);
+  overflow-x: clip;
+  scroll-padding-top: 10.5rem;
+}
+
 body {
+  position: relative;
+  min-height: 100vh;
   margin: 0;
+  overflow-x: clip;
   background: var(--color-background);
   color: var(--color-text);
   font: var(--text-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Fixed luminous aurora backdrop — covers full height cleanly on every screen */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(62rem 40rem at 8% -4%, rgba(14, 165, 183, 0.24), transparent 62%),
+    radial-gradient(56rem 38rem at 94% 6%, rgba(124, 58, 237, 0.15), transparent 60%),
+    radial-gradient(50rem 36rem at 72% 92%, rgba(56, 189, 248, 0.18), transparent 64%),
+    radial-gradient(46rem 32rem at 14% 86%, rgba(16, 185, 129, 0.13), transparent 62%),
+    linear-gradient(155deg, #f3f7fa 0%, #e7f1f4 46%, #f0ecf8 100%);
+}
+
+/* Subtle architectural grid whisper over the aurora glass backdrop */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(18, 35, 61, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(18, 35, 61, 0.028) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 35%, transparent 100%);
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
 h1,
 h2,
+h3,
 p,
 dl,
 dd {
@@ -21,14 +68,29 @@ dd {
 
 h1 {
   font: var(--text-heading-1);
+  letter-spacing: -0.025em;
+  color: var(--color-secondary);
 }
 
 h2 {
   font: var(--text-heading-2);
+  letter-spacing: -0.015em;
+  color: var(--color-secondary);
+}
+
+h3 {
+  font: var(--text-heading-3);
+  color: var(--color-secondary);
 }
 
 a {
   color: var(--color-primary);
+  text-underline-offset: 0.2em;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--color-primary-strong);
 }
 
 :focus-visible {
@@ -36,11 +98,40 @@ a {
   outline-offset: 2px;
 }
 
+::selection {
+  background: rgba(14, 141, 158, 0.2);
+  color: var(--color-secondary);
+}
+
+@keyframes glassRise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseDot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(1.25);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }

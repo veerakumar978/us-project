@@ -1,27 +1,76 @@
+.wrap {
+  max-width: var(--width-page);
+  width: 100%;
+  margin: var(--space-2) auto 0;
+  padding: 0 var(--space-4);
+}
+
 .switcher {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
-  max-width: var(--width-page);
-  margin: 0 auto;
-  padding: var(--space-2) var(--space-4);
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.35rem 0.5rem 0.35rem var(--space-3);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: var(--glass-blur-soft);
+  box-shadow: 0 10px 24px -18px rgba(16, 33, 58, 0.25);
+  outline: 1px solid var(--glass-border-outer);
+  outline-offset: -1px;
   font: var(--text-small);
 }
 
+.label {
+  color: var(--color-text-secondary);
+  font: 600 0.8125rem/1.2 var(--font-family);
+  letter-spacing: 0.02em;
+  margin-right: var(--space-1);
+}
+
 .switcher button {
-  min-height: var(--control-height);
+  min-height: 2.35rem;
   padding: 0 var(--space-3);
-  border: 1px solid var(--color-control-border);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
-  color: var(--color-text);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-secondary);
   font: var(--text-label);
   cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.switcher button:hover {
+  background: rgba(14, 141, 158, 0.1);
+  color: var(--color-primary-strong);
 }
 
 .switcher button[aria-pressed='true'] {
-  border-color: var(--color-primary);
-  background: var(--color-primary);
+  background: linear-gradient(135deg, #0a8393 0%, var(--color-primary) 100%);
   color: var(--color-on-dark);
+  box-shadow: 0 6px 14px -8px rgba(6, 98, 110, 0.7);
+}
+
+.status {
+  color: var(--color-error);
+  font: var(--text-label);
+}
+
+@media (max-width: 639px) {
+  .wrap {
+    padding: 0 var(--space-3);
+  }
+
+  .switcher {
+    border-radius: var(--radius-panel);
+  }
+
+  .switcher button {
+    min-height: 2.75rem;
+  }
 }
