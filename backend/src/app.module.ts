@@ -1,5 +1,6 @@
 import { type DynamicModule, Module } from '@nestjs/common';
 import { APP_FILTER, APP_GUARD } from '@nestjs/core';
+import { IdentityModule, SessionActorResolver } from './identity/index.js';
 import {
   AccessGuard,
   ACTOR_RESOLVER,
@@ -14,12 +15,11 @@ export class AppModule {
   static forConfig(config: AppConfig): DynamicModule {
     return {
       module: AppModule,
-      imports: [PlatformModule.forConfig(config), FallbackModule],
+      imports: [PlatformModule.forConfig(config), IdentityModule, FallbackModule],
       providers: [
         { provide: APP_FILTER, useClass: ErrorFilter },
         { provide: APP_GUARD, useClass: AccessGuard },
-        // No sign-in exists yet, so nobody can be recognised.
-        { provide: ACTOR_RESOLVER, useValue: { resolve: async () => null } },
+        { provide: ACTOR_RESOLVER, useExisting: SessionActorResolver },
       ],
     };
   }

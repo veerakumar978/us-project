@@ -82,6 +82,8 @@ function ensureSettings() {
   const wanted = {
     APP_ENV: 'development',
     APP_SECRET: secret(),
+    DEMO_MODE: 'true',
+    DEMO_PASSWORD: secret(),
     DB_HOST: '127.0.0.1',
     DB_PORT: port,
     DB_NAME: 'unified_dev',

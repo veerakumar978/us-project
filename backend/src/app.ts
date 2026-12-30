@@ -4,12 +4,13 @@ import type { NestExpressApplication } from '@nestjs/platform-express';
 import cookieParser from 'cookie-parser';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import helmet from 'helmet';
-import { type AppConfig, CSRF, type Csrf } from './platform/index.js';
+import { type AppConfig, CSRF, type Csrf, type Sessions, SESSIONS } from './platform/index.js';
 
 /** Settings shared by the real server and the tests, so that tests check what really runs. */
 export function configureApp(nest: INestApplication, config: AppConfig): void {
   const app = nest as NestExpressApplication;
   const csrf = app.get<Csrf>(CSRF);
+  const sessions = app.get<Sessions>(SESSIONS);
   app.set('trust proxy', config.TRUST_PROXY);
   app.set('query parser', 'simple');
   app.disable('x-powered-by');
@@ -18,6 +19,7 @@ export function configureApp(nest: INestApplication, config: AppConfig): void {
   app.use((_request: Request, response: Response, next: NextFunction) => {
     response.locals.traceId = randomUUID().slice(0, 13);
     response.setHeader('X-Trace-Id', response.locals.traceId);
+    response.setHeader('Cache-Control', 'no-store');
     next();
   });
   app.use(
@@ -29,6 +31,11 @@ export function configureApp(nest: INestApplication, config: AppConfig): void {
     }),
   );
   app.use(cookieParser());
+  // The health check must answer even when the database, and so the session store, does not.
+  app.use((request: Request, response: Response, next: NextFunction) => {
+    if (request.path === '/api/v1/health') next();
+    else sessions.middleware(request, response, next);
+  });
   app.use((request: Request, _response: Response, next: NextFunction) => {
     csrf.check(request);
     next();

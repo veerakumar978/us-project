@@ -9,4 +9,6 @@ export default ts.config(
     files: ['src/**/*.ts'],
     rules: { 'no-console': 'error' },
   },
+  // Tests read many different answers from the server.
+  { files: ['test/**'], rules: { '@typescript-eslint/no-explicit-any': 'off' } },
 );

@@ -9,6 +9,10 @@ const settings = z.object({
   /** Which proxy may tell us the visitor's address and that the visit used HTTPS. */
   TRUST_PROXY: z.string().default('loopback'),
   APP_SECRET: z.string().min(32),
+  /** Demo accounts and simulated verification. Never available in production. */
+  DEMO_MODE: z.stringbool().default(false),
+  SESSION_IDLE_MINUTES: z.coerce.number().positive().default(30),
+  SESSION_MAX_HOURS: z.coerce.number().positive().default(8),
   DB_HOST: z.string().min(1),
   DB_PORT: z.coerce.number().int(),
   DB_NAME: z.string().min(1),
@@ -37,6 +41,9 @@ export function loadConfig(): AppConfig {
     throw new Error(`Check these settings: ${names}. See backend/.env.example.`);
   }
   const config = result.data;
+  if (config.APP_ENV === 'production' && config.DEMO_MODE) {
+    throw new Error('DEMO_MODE must be off in production.');
+  }
   if (config.APP_ENV === 'test') {
     if (!config.DB_TEST_NAME) throw new Error('Tests need DB_TEST_NAME.');
     config.DB_NAME = config.DB_TEST_NAME;
