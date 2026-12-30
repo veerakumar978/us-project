@@ -17,8 +17,8 @@ import { ONBOARDING_FINISHED } from '../account/account.service.js';
 export const ALL_MODULES = ['connect', 'freelancing', 'learn', 'jobs', 'chat'] as const;
 export type ModuleKey = (typeof ALL_MODULES)[number];
 
-export const UNIVERSAL_PRICE_CENTS = 1000; // $10
-export const MODULE_PRICE_CENTS = 300; // $3 per individual module
+export const UNIVERSAL_PRICE_CENTS = 0;
+export const MODULE_PRICE_CENTS = 0;
 
 const MODULE_LABELS: Record<ModuleKey, string> = {
   connect: 'U Connect',
@@ -79,7 +79,7 @@ export class PlansController {
 
     const short = randomBytes(3).toString('hex');
     const prefix = body.planType === 'UNIVERSAL' ? 'universal' : 'custom';
-    const email = `${prefix}.${short}@nova5.demo`;
+    const email = `${prefix}.${short}@unified.demo`;
     const password = makePassword();
     const passwordHash = await hashPassword(password);
 
@@ -169,7 +169,7 @@ export class PlansController {
       planType: body.planType,
       allowedModules,
       priceCents,
-      priceLabel: `$${(priceCents / 100).toFixed(0)}`,
+      priceLabel: '0',
       simulated: true,
     };
   }

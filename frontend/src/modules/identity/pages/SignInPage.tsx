@@ -1,4 +1,5 @@
-import { Link } from 'react-router';
+import { ArrowLeft } from 'lucide-react';
+import { Link, useLocation } from 'react-router';
 import { z } from 'zod';
 import { Button } from '../../../design-system/Button';
 import { ErrorSummary } from '../../../design-system/ErrorSummary';
@@ -21,6 +22,9 @@ export function SignInPage() {
   const signIn = useSignIn();
   const ended = useSessionEnded();
   const demoMode = useSession().data?.demoMode;
+  const locationState = useLocation().state as { email?: string; password?: string } | null;
+  const prefillEmail = typeof locationState?.email === 'string' ? locationState.email : '';
+  const prefillPassword = typeof locationState?.password === 'string' ? locationState.password : '';
   const {
     form: state,
     problems,
@@ -29,7 +33,7 @@ export function SignInPage() {
     field,
   } = useServerForm({
     schema,
-    defaultValues: { email: '', password: '' },
+    defaultValues: { email: prefillEmail, password: prefillPassword },
     save: (values) => signIn.mutateAsync(values),
     onRefused: () => {
       state.setValue('password', '');
@@ -42,10 +46,32 @@ export function SignInPage() {
         title="Sign in"
         narrow
         eyebrow={
-          <>
-            <ShieldIcon width={16} height={16} />
-            Unified identity
-          </>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.75rem' }}>
+            <Link
+              to="/"
+              aria-label="Back to home"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.3rem',
+                padding: '0.28rem 0.7rem',
+                borderRadius: '999px',
+                border: '1px solid rgba(20, 36, 72, 0.14)',
+                background: 'rgba(255, 255, 255, 0.9)',
+                color: '#142448',
+                fontWeight: 600,
+                fontSize: '0.8rem',
+                textDecoration: 'none',
+              }}
+            >
+              <ArrowLeft size={14} aria-hidden="true" />
+              Back
+            </Link>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+              <ShieldIcon width={16} height={16} />
+              Unified identity
+            </span>
+          </span>
         }
       >
         {ended && (

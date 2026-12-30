@@ -59,7 +59,7 @@ export class AccessGuard implements CanActivate {
         throw new AppError(
           403,
           'MODULE_LOCKED',
-          'This module is locked on your current plan. Purchase Universal Access ($10) to unlock all modules.',
+          'This module is locked on your current plan. Select Universal Access to unlock all modules.',
         );
       }
     }

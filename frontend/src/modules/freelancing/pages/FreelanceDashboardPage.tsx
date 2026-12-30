@@ -127,8 +127,8 @@ export function FreelanceDashboardPage() {
 
           {!isClient && !isFreelancer && (
             <Message tone="info" title="Add Freelancer or Client role to unlock publishing">
-              Visit Account to enable Freelancer, Client, or both roles on your single Nova5
-              account.
+              Visit Account to enable Freelancer, Client, or both roles on your single Unified
+              Platform account.
             </Message>
           )}
         </div>

@@ -387,7 +387,7 @@ export function UChatPage() {
                 {directory.data?.items.map((p) => (
                   <div key={p.userId} className={styles.box}>
                     <strong>{p.displayName}</strong>
-                    <p className={styles.muted}>{p.headline ?? 'NOVA5 Member'}</p>
+                    <p className={styles.muted}>{p.headline ?? 'Platform Member'}</p>
                     <div className={styles.row}>
                       {p.badges.map((b) => (
                         <span key={b} className={styles.badge}>

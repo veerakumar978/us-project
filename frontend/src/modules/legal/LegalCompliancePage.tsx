@@ -159,7 +159,7 @@ export function LegalCompliancePage({ initialTab = 'terms' }: { initialTab?: Tab
             <h2>Terms of Service</h2>
             <SimulatedLabel>Draft: for attorney review</SimulatedLabel>
           </div>
-          <p className={styles.muted}>Effective date: 12/30/2026 · Nova5 Technologies (POC)</p>
+          <p className={styles.muted}>Effective date: 12/30/2026 · Unified Platform (POC)</p>
           <ul className={styles.list}>
             <li>
               <strong>Single Account Responsibility:</strong> Keep login credentials confidential.
@@ -286,7 +286,7 @@ export function LegalCompliancePage({ initialTab = 'terms' }: { initialTab?: Tab
               </label>
               <p className={styles.muted}>
                 Optional product updates. Every email includes a one-click unsubscribe link and
-                physical postal address: Nova5 Technologies, 100 Example Plaza, Austin, TX 78701
+                physical postal address: Unified Platform, 100 Example Plaza, Austin, TX 78701
                 (Placeholder).
               </p>
             </div>

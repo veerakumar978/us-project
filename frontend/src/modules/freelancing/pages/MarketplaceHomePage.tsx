@@ -51,7 +51,7 @@ export function MarketplaceHomePage() {
   return (
     <FreelanceShell
       title="Marketplace"
-      subtitle="Fixed-price services and proposal-based projects powered by one shared Nova5 identity."
+      subtitle="Fixed-price services and proposal-based projects powered by one shared identity."
       primaryAction={
         <ButtonLink to="/freelancing/dashboard" variant="secondary">
           Open workspace

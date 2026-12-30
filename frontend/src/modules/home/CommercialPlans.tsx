@@ -19,19 +19,19 @@ import {
 } from '../../shared/api/identity';
 import styles from './CommercialPlans.module.css';
 
-const MODULE_OPTIONS: { id: PlanModuleId; label: string; summary: string; price: number }[] = [
-  { id: 'connect', label: 'U Connect', summary: 'Feed, SkillProof, U Help, Circles', price: 3 },
-  { id: 'freelancing', label: 'U Freelancing', summary: 'Services, projects & proposals', price: 3 },
-  { id: 'learn', label: 'U Learn', summary: 'Courses (EN/TE/HI), labs & mentors', price: 3 },
-  { id: 'jobs', label: 'Jobs', summary: 'Career DNA, matching & tracking', price: 3 },
-  { id: 'chat', label: 'U Chat', summary: 'Live messaging, groups & calls', price: 3 },
+const MODULE_OPTIONS: { id: PlanModuleId; label: string; summary: string }[] = [
+  { id: 'connect', label: 'U Connect', summary: 'Feed, SkillProof, U Help, Circles' },
+  { id: 'freelancing', label: 'U Freelancing', summary: 'Services, projects & proposals' },
+  { id: 'learn', label: 'U Learn', summary: 'Courses (EN/TE/HI), labs & mentors' },
+  { id: 'jobs', label: 'Jobs', summary: 'Career DNA, matching & tracking' },
+  { id: 'chat', label: 'U Chat', summary: 'Live messaging, groups & calls' },
 ];
 
 const UNIVERSAL_BENEFITS = [
   'All 5 workspaces unlocked under one login',
   'Cross-module links (Learn → Feed, Jobs/Projects → Chat)',
   'Full Freelancer, Client, Learner & Pro roles enabled',
-  'Best value — saves $5 vs. buying all 5 modules ($15)',
+  'Instant dynamic credentials ready for one-click sign-in',
 ];
 
 function CredentialBox({
@@ -50,7 +50,7 @@ function CredentialBox({
           <KeyRound size={15} aria-hidden="true" />
           <strong>Your generated credentials</strong>
         </span>
-        <span className={styles.paidBadge}>Paid {creds.priceLabel} (Simulated)</span>
+        <span className={styles.paidBadge}>0 · Simulated</span>
       </div>
 
       <p className={styles.credWarn}>
@@ -106,7 +106,11 @@ function CredentialBox({
                 .map((id) => MODULE_OPTIONS.find((m) => m.id === id)?.label ?? id)
                 .join(', ')}
         </span>
-        <Link to="/sign-in" className={styles.signInLink}>
+        <Link
+          to="/sign-in"
+          state={{ email: creds.email, password: creds.password }}
+          className={styles.signInLink}
+        >
           Sign in now <ArrowRight size={14} aria-hidden="true" />
         </Link>
       </div>
@@ -114,7 +118,7 @@ function CredentialBox({
   );
 }
 
-/** Two-option commercial plans showcase on the Homepage with simulated dynamic credential generation. */
+/** Two-option access plans showcase on the Homepage with simulated dynamic credential generation. */
 export function CommercialPlans() {
   const [selected, setSelected] = useState<PlanModuleId[]>(['connect']);
   const [universalCreds, setUniversalCreds] = useState<PlanCheckoutResult | null>(null);
@@ -144,8 +148,6 @@ export function CommercialPlans() {
     setSelected((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
   };
 
-  const individualPrice = selected.length * 3;
-
   const copyText = (text: string, field: string) => {
     void navigator.clipboard?.writeText(text);
     setCopiedField(field);
@@ -158,12 +160,12 @@ export function CommercialPlans() {
         <div>
           <span className={styles.kicker}>
             <Sparkles size={13} aria-hidden="true" />
-            Flexible Commercial Access
+            Flexible Access
           </span>
           <h2 id="plans-heading">Choose your access plan</h2>
           <p className={styles.sub}>
-            Buy one Universal login for the whole platform, or pick only the exact modules you need
-            — remaining modules stay locked.
+            Generate one Universal login for the whole platform, or pick only the exact modules you
+            need — remaining modules stay locked.
           </p>
         </div>
         <SimulatedLabel>Simulated checkout · No real payment</SimulatedLabel>
@@ -181,16 +183,16 @@ export function CommercialPlans() {
           <div className={styles.cardTop}>
             <div>
               <span className={styles.planBadgeBest}>
-                <Unlock size={13} aria-hidden="true" /> Best value · All access
+                <Unlock size={13} aria-hidden="true" /> All access
               </span>
               <h3>Universal Access</h3>
               <p className={styles.planDesc}>
                 One dynamic credential unlocks every module, role, and internal integration across
-                Nova5.
+                Unified Platform.
               </p>
             </div>
             <div className={styles.priceBlock}>
-              <strong className={styles.price}>$10</strong>
+              <strong className={styles.price}>0</strong>
               <span className={styles.priceNote}>one-time demo</span>
             </div>
           </div>
@@ -223,7 +225,7 @@ export function CommercialPlans() {
             <span>
               {universalMut.isPending
                 ? 'Generating universal credentials…'
-                : 'Pay $10 & Generate Universal Credentials'}
+                : 'Continue (0) & Generate Universal Credentials'}
             </span>
           </button>
 
@@ -237,23 +239,21 @@ export function CommercialPlans() {
           <div className={styles.cardTop}>
             <div>
               <span className={styles.planBadgeInd}>
-                <Lock size={13} aria-hidden="true" /> Pay per module
+                <Lock size={13} aria-hidden="true" /> Select modules
               </span>
               <h3>Individual Module Access</h3>
               <p className={styles.planDesc}>
-                Tick only the modules you want ($3 each). Unchecked modules show a lock icon and
-                cannot be opened.
+                Tick only the modules you want. Unchecked modules show a lock icon and cannot be
+                opened.
               </p>
             </div>
             <div className={styles.priceBlock}>
-              <strong className={styles.price}>${individualPrice}</strong>
-              <span className={styles.priceNote}>
-                {selected.length} × $3
-              </span>
+              <strong className={styles.price}>0</strong>
+              <span className={styles.priceNote}>{selected.length} selected</span>
             </div>
           </div>
 
-          <div className={styles.checkboxList} role="group" aria-label="Select modules ($3 each)">
+          <div className={styles.checkboxList} role="group" aria-label="Select modules">
             {MODULE_OPTIONS.map((m) => {
               const checked = selected.includes(m.id);
               return (
@@ -271,18 +271,11 @@ export function CommercialPlans() {
                     <strong>{m.label}</strong>
                     <span>{m.summary}</span>
                   </span>
-                  <span className={styles.checkPrice}>+${m.price}</span>
+                  <span className={styles.checkPrice}>0</span>
                 </label>
               );
             })}
           </div>
-
-          {selected.length === 5 && (
-            <p className={styles.tip}>
-              Tip: All 5 modules cost $15 here — Universal Access gives you all 5 for $10 (saves
-              $5)!
-            </p>
-          )}
 
           <button
             type="button"
@@ -296,7 +289,7 @@ export function CommercialPlans() {
                 ? 'Select at least 1 module'
                 : individualMut.isPending
                   ? 'Generating credentials…'
-                  : `Pay $${individualPrice} & Generate Credentials`}
+                  : 'Continue (0) & Generate Credentials'}
             </span>
           </button>
 

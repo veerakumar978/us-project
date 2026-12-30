@@ -114,7 +114,7 @@ export async function seedChatDemo(database: string): Promise<void> {
     // 4. Public Channel + Poll (all 9 demo users joined so every account has live content)
     await client.query(
       `insert into chat.conversation (id, kind, channel_visibility, title, description, priority_category, is_demo, created_by)
-       values ($1,'CHANNEL','PUBLIC','NOVA5 Announcements & Q&A','Public topic channel for platform updates, engineering tips and polls.','CHANNEL',true,$2)`,
+       values ($1,'CHANNEL','PUBLIC','Platform Announcements & Q&A','Public topic channel for platform updates, engineering tips and polls.','CHANNEL',true,$2)`,
       [CHANNEL_ID, INSTRUCTOR],
     );
     await client.query(
@@ -129,7 +129,7 @@ export async function seedChatDemo(database: string): Promise<void> {
     );
     await client.query(
       `insert into chat.message (conversation_id, sender_id, client_id, body) values
-         ($1,$2,'seed-ch-1','Welcome to NOVA5 Announcements & Q&A! Vote in this week''s live session poll below.')`,
+         ($1,$2,'seed-ch-1','Welcome to Platform Announcements & Q&A! Vote in this week''s live session poll below.')`,
       [CHANNEL_ID, INSTRUCTOR],
     );
     await client.query(

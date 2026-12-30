@@ -111,7 +111,6 @@ export function Layout() {
               <BrandMark className={styles.logo} />
               <span className={styles.brandText}>
                 <span className={styles.name}>Unified Platform</span>
-                <span className={styles.sub}>Nova5 Hybrid POC</span>
               </span>
             </Link>
 

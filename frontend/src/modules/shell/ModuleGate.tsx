@@ -38,7 +38,7 @@ export function ModuleGate({ moduleId }: { moduleId: ModuleId }) {
         <h1 id="locked-heading">{meta.name} is locked on your plan</h1>
         <p className={styles.lead}>
           Your current credentials include access only to the modules you selected at checkout.
-          Purchase <strong>Universal Access ($10)</strong> to unlock all 5 modules under one login.
+          Select <strong>Universal Access</strong> to unlock all 5 modules under one login.
         </p>
 
         {unlocked.length > 0 && (
@@ -62,7 +62,7 @@ export function ModuleGate({ moduleId }: { moduleId: ModuleId }) {
             onClick={() => signOut.mutate()}
             disabled={signOut.isPending}
           >
-            Sign out &amp; upgrade ($10 Universal)
+            Sign out &amp; switch to Universal Access
           </button>
         </div>
       </section>
