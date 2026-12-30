@@ -12,6 +12,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { Link, Navigate, useLocation } from 'react-router';
+import { ButtonLink } from '../../design-system/ButtonLink';
 import { Actions } from '../../design-system/Page';
 import { useSession } from '../identity';
 import styles from './LandingPage.module.css';
@@ -103,14 +104,14 @@ export function LandingPage() {
           </p>
 
           <Actions>
-            <Link to="/register" className={styles.primaryGlowBtn}>
+            <ButtonLink to="/register">
               <Rocket size={16} strokeWidth={2} aria-hidden="true" />
               <span>Create account</span>
               <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
-            </Link>
-            <Link to="/sign-in" className={styles.ghostBtn}>
+            </ButtonLink>
+            <ButtonLink variant="secondary" to="/sign-in">
               Sign in
-            </Link>
+            </ButtonLink>
           </Actions>
 
           <ul className={styles.facts} aria-label="Platform highlights">

@@ -14,7 +14,6 @@ import {
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router';
 import { BrandMark } from '../design-system/Icons';
 import { useSession, useSignOut, WorkspaceSwitcher } from '../modules/identity';
-import WebThreads from '../modules/home/WebThreads';
 import { NotificationsPopover } from '../modules/shell';
 import styles from './Layout.module.css';
 
@@ -50,7 +49,6 @@ export function Layout() {
   const active = user?.status === 'ACTIVE';
   const signOut = useSignOut();
   const { pathname } = useLocation();
-  const isHome = pathname === '/' && !active;
   const main = useRef<HTMLElement>(null);
   const shown = useRef(pathname);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -86,30 +84,10 @@ export function Layout() {
 
   return (
     <>
-      {isHome && (
-        <div className={styles.homeBackdrop} aria-hidden="true">
-          <WebThreads
-            colors={['#5227FF', '#FF9FFC']}
-            coreColor="#FFFFFF"
-            threadCount={6}
-            spread={0.22}
-            glow={0.026}
-            falloff={0.62}
-            thickness={1.2}
-            brightness={0.82}
-            opacity={0.95}
-            depth={0.35}
-            pulses={0.45}
-            fade={0.06}
-            grain={0.03}
-            intro={false}
-          />
-        </div>
-      )}
       <a className={styles.skip} href="#main">
         Skip to main content
       </a>
-      <header className={`${styles.header} ${isHome ? styles.headerHome : ''}`}>
+      <header className={styles.header}>
         <p className={styles.notice}>
           Non-production demonstration. Do not enter real information.
         </p>
@@ -249,9 +227,7 @@ export function Layout() {
         <Outlet />
       </main>
 
-      <footer
-        className={`${styles.footer} ${active ? styles.footerWithDock : ''} ${isHome ? styles.footerHome : ''}`}
-      >
+      <footer className={`${styles.footer} ${active ? styles.footerWithDock : ''}`}>
         <div className={styles.footerInner}>
           <p className={styles.footerNote}>
             Unified Social Networking Platform · Phase 1 Hybrid POC · Not security-certified
@@ -265,10 +241,7 @@ export function Layout() {
       </footer>
 
       {active && (
-        <nav
-          className={`${styles.bottomDock} ${isHome ? styles.bottomDockHome : ''}`}
-          aria-label="Modules"
-        >
+        <nav className={styles.bottomDock} aria-label="Modules">
           {DOCK_NAV.map((item) => {
             const Icon = item.icon;
             return (
