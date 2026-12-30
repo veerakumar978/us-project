@@ -60,6 +60,10 @@ test('one person registers, verifies, sets up a profile, edits it and signs out'
   await page.getByRole('checkbox', { name: /Freelancer/ }).check();
   await page.getByRole('button', { name: 'Finish' }).click();
 
+  await expect(page).toHaveURL('/dashboard');
+  await expect(page.getByRole('heading', heading('Welcome back, Ana'))).toBeVisible();
+  await expectGoodPage(page);
+  await page.getByRole('link', { name: 'My profile', exact: true }).click();
   await expect(page).toHaveURL('/profile');
   const main = page.getByRole('main');
   await expect(main).toContainText('Reno, NV');
@@ -92,8 +96,8 @@ test('one person registers, verifies, sets up a profile, edits it and signs out'
 
 test('one account holds several roles and switches between workspaces', async ({ page }) => {
   await signIn(page, 'sam.okafor@example.com');
-  await expect(page.getByRole('heading', heading('Sam Okafor'))).toBeVisible();
-  await expect(page.getByText('Demo account, invented person')).toBeVisible();
+  await expect(page.getByRole('heading', heading('Welcome back, Sam'))).toBeVisible();
+  await expectGoodPage(page);
   const switcher = page.getByRole('group', { name: 'Workspace' });
   await expect(switcher.getByRole('button')).toHaveText(['Professional', 'Freelancer', 'Client']);
   await switcher.getByRole('button', { name: 'Client' }).click();
@@ -106,7 +110,15 @@ test('one account holds several roles and switches between workspaces', async ({
     'aria-pressed',
     'true',
   );
+  await expect(page.getByText('Working as: Client')).toBeVisible();
+  await page.getByRole('link', { name: 'U Freelancing' }).first().click();
+  await expect(page).toHaveURL('/freelancing');
+  const rail = page.getByRole('complementary', { name: 'U Freelancing navigation' });
+  await expect(rail.getByRole('link', { name: 'My projects' })).toBeVisible();
+  await expectGoodPage(page);
+  await page.getByRole('link', { name: 'My profile', exact: true }).click();
   await expect(page.getByRole('heading', heading('Sam Okafor'))).toBeVisible();
+  await expect(page.getByText('Demo account, invented person')).toBeVisible();
   await expectGoodPage(page);
 });
 
@@ -121,7 +133,7 @@ test('a role is added after confirmation', async ({ page }) => {
 
 test('another person sees the profile but no private details', async ({ page }) => {
   await signIn(page, 'karen.whitfield@example.com');
-  await expect(page.getByRole('heading', heading('Karen Whitfield'))).toBeVisible();
+  await expect(page.getByRole('heading', heading('Welcome back, Karen'))).toBeVisible();
   await page.goto('/people/00000000-0000-4000-8000-000000000001');
   await expect(page.getByRole('heading', heading('Maya Torres'))).toBeVisible();
   await expect(page.getByRole('main')).not.toContainText('@example.com');
@@ -133,7 +145,7 @@ test('another person sees the profile but no private details', async ({ page }) 
 
 test('two open tabs cannot silently overwrite each other', async ({ context, page }) => {
   await signIn(page, 'daniel.brooks@example.com');
-  await page.getByRole('link', { name: 'Edit profile' }).click();
+  await page.getByRole('link', { name: 'Edit profile' }).first().click();
   const other = await context.newPage();
   await other.goto('/profile/edit');
   await other.getByLabel(/City/).fill('Dayton');
@@ -171,7 +183,7 @@ test('page code cannot read the session, and storage holds no secrets', async ({
   page,
 }) => {
   await signIn(page, 'maya.torres@example.com');
-  await expect(page.getByRole('heading', heading('Maya Torres'))).toBeVisible();
+  await expect(page.getByRole('heading', heading('Welcome back, Maya'))).toBeVisible();
   const visible = await page.evaluate(() => ({
     cookies: document.cookie,
     stored: Object.keys(localStorage).length,

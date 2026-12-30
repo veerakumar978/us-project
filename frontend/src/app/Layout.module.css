@@ -12,15 +12,14 @@
 
 .skip:focus {
   left: var(--space-4);
-  z-index: 40;
+  z-index: 60;
 }
 
 .header {
   position: sticky;
   top: 0;
-  z-index: 20;
+  z-index: 30;
   display: grid;
-  gap: 0;
 }
 
 .notice {
@@ -44,11 +43,11 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-3) var(--space-6);
-  padding: var(--space-2) var(--space-4);
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-2) var(--space-3);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.8);
   backdrop-filter: var(--glass-blur);
   box-shadow:
     0 14px 32px -20px rgba(16, 33, 58, 0.32),
@@ -88,8 +87,52 @@
 
 .sub {
   color: var(--color-text-secondary);
-  font: 600 0.75rem/1.2 var(--font-family);
+  font: 600 0.72rem/1.2 var(--font-family);
   letter-spacing: 0.02em;
+}
+
+/* Desktop 5-module navigation pill bar */
+.modules {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.25rem;
+  border: 1px solid rgba(18, 35, 61, 0.08);
+  border-radius: var(--radius-pill);
+  background: rgba(235, 244, 247, 0.72);
+}
+
+.moduleLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.35rem;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  color: var(--color-secondary);
+  font: 600 0.84375rem/1.2 var(--font-family);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.moduleLink:hover {
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--color-primary-strong);
+}
+
+.moduleLink[aria-current='page'],
+.moduleLink.active {
+  background: linear-gradient(135deg, #0a8393 0%, var(--color-primary) 100%);
+  color: var(--color-on-dark);
+  box-shadow: 0 6px 16px -8px rgba(6, 98, 110, 0.7);
+}
+
+.moduleIcon {
+  flex: none;
 }
 
 .links {
@@ -105,13 +148,14 @@
   align-items: center;
   justify-content: center;
   min-height: 2.5rem;
-  padding: 0 var(--space-4);
+  padding: 0 var(--space-3);
   border: 1px solid transparent;
   border-radius: var(--radius-pill);
   background: transparent;
   color: var(--color-secondary);
-  font: var(--text-button);
+  font: 600 0.875rem/1.2 var(--font-family);
   text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
   transition:
     background-color var(--transition-fast),
@@ -147,7 +191,7 @@
 
 .navButton {
   border-color: rgba(18, 35, 61, 0.18);
-  background: rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.68);
 }
 
 .problem {
@@ -214,6 +258,62 @@
 
 .footerLinks a:hover {
   text-decoration: underline;
+}
+
+/* Mobile bottom glass dock — hidden on desktop */
+.bottomDock {
+  display: none;
+}
+
+@media (max-width: 1080px) {
+  .modules {
+    display: none;
+  }
+
+  .bottomDock {
+    position: fixed;
+    left: var(--space-2);
+    right: var(--space-2);
+    bottom: var(--space-2);
+    z-index: 40;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.15rem;
+    padding: 0.3rem;
+    border: 1px solid var(--glass-border);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: var(--glass-blur);
+    box-shadow:
+      0 18px 40px -14px rgba(16, 33, 58, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 1);
+    outline: 1px solid var(--glass-border-outer);
+    outline-offset: -1px;
+  }
+
+  .dockLink {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 0.15rem;
+    min-height: 3.1rem;
+    padding: 0.25rem 0.1rem;
+    border-radius: 16px;
+    color: var(--color-secondary);
+    font: 600 0.7rem/1.1 var(--font-family);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .dockLink[aria-current='page'] {
+    background: linear-gradient(135deg, #0a8393 0%, var(--color-primary) 100%);
+    color: var(--color-on-dark);
+    box-shadow: 0 6px 14px -8px rgba(6, 98, 110, 0.65);
+  }
+
+  .footerWithDock {
+    padding-bottom: 5.5rem;
+  }
 }
 
 @media (max-width: 639px) {

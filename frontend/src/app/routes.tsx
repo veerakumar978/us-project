@@ -1,4 +1,5 @@
 import type { RouteObject } from 'react-router';
+import { DashboardPage } from '../modules/dashboard/DashboardPage';
 import { LandingPage } from '../modules/home/LandingPage';
 import { SystemStatusPage } from '../modules/home/SystemStatusPage';
 import { ForSignedIn, ForVisitors } from '../modules/identity';
@@ -10,6 +11,7 @@ import { PersonPage } from '../modules/identity/pages/PersonPage';
 import { RegisterPage } from '../modules/identity/pages/RegisterPage';
 import { SignInPage } from '../modules/identity/pages/SignInPage';
 import { VerifyPage } from '../modules/identity/pages/VerifyPage';
+import { ModulePreviewPage } from '../modules/shell';
 import { CrashPage, NotFoundPage } from './ErrorPages';
 import { Layout } from './Layout';
 
@@ -34,11 +36,133 @@ export const routes: RouteObject[] = [
       {
         element: <ForSignedIn stage="verified" />,
         children: [
+          { path: 'dashboard', element: <DashboardPage /> },
           { path: 'onboarding', element: <OnboardingPage /> },
           { path: 'profile', element: <MyProfilePage /> },
           { path: 'profile/edit', element: <EditProfilePage /> },
           { path: 'people/:id', element: <PersonPage /> },
           { path: 'account', element: <AccountPage /> },
+
+          /* U Connect shell routes (Step 10) */
+          {
+            path: 'connect',
+            element: <ModulePreviewPage moduleId="connect" sectionTitle="Feed" />,
+          },
+          {
+            path: 'connect/discover',
+            element: (
+              <ModulePreviewPage
+                moduleId="connect"
+                sectionTitle="Discover people"
+                sectionNote="Find professionals, freelancers, clients, and learners using the shared profile model."
+              />
+            ),
+          },
+          {
+            path: 'connect/connections',
+            element: (
+              <ModulePreviewPage
+                moduleId="connect"
+                sectionTitle="Connections"
+                sectionNote="Review mutual connections and incoming connection requests."
+              />
+            ),
+          },
+
+          /* U Freelancing shell routes (Step 11) */
+          {
+            path: 'freelancing',
+            element: <ModulePreviewPage moduleId="freelancing" sectionTitle="Marketplace" />,
+          },
+          {
+            path: 'freelancing/proposals',
+            element: (
+              <ModulePreviewPage
+                moduleId="freelancing"
+                sectionTitle="My proposals"
+                sectionNote="Track submitted proposals and review client decisions."
+              />
+            ),
+          },
+          {
+            path: 'freelancing/projects',
+            element: (
+              <ModulePreviewPage
+                moduleId="freelancing"
+                sectionTitle="My projects"
+                sectionNote="Client workspace for creating projects and reviewing incoming proposals."
+              />
+            ),
+          },
+          {
+            path: 'freelancing/engagements',
+            element: (
+              <ModulePreviewPage
+                moduleId="freelancing"
+                sectionTitle="Engagements"
+                sectionNote="Track milestones and simulated payment status (no money moves)."
+              />
+            ),
+          },
+
+          /* U Learn shell routes (Step 12) */
+          { path: 'learn', element: <ModulePreviewPage moduleId="learn" sectionTitle="Browse" /> },
+          {
+            path: 'learn/saved',
+            element: (
+              <ModulePreviewPage
+                moduleId="learn"
+                sectionTitle="Saved resources"
+                sectionNote="Bookmarked courses, articles, and external video links."
+              />
+            ),
+          },
+          {
+            path: 'learn/my-resources',
+            element: (
+              <ModulePreviewPage
+                moduleId="learn"
+                sectionTitle="My resources"
+                sectionNote="Manage learning links you have published for the community."
+              />
+            ),
+          },
+
+          /* Unified Job Dashboard shell routes (Step 13) */
+          { path: 'jobs', element: <ModulePreviewPage moduleId="jobs" sectionTitle="Find jobs" /> },
+          {
+            path: 'jobs/saved',
+            element: (
+              <ModulePreviewPage
+                moduleId="jobs"
+                sectionTitle="Saved jobs"
+                sectionNote="Compare saved opportunities before submitting an application."
+              />
+            ),
+          },
+          {
+            path: 'jobs/applications',
+            element: (
+              <ModulePreviewPage
+                moduleId="jobs"
+                sectionTitle="My applications"
+                sectionNote="Follow every application and see the exact snapshot shared."
+              />
+            ),
+          },
+          {
+            path: 'jobs/listings',
+            element: (
+              <ModulePreviewPage
+                moduleId="jobs"
+                sectionTitle="My listings"
+                sectionNote="Recruiter workspace for posting jobs and reviewing applicants."
+              />
+            ),
+          },
+
+          /* U Chat shell route (Step 14) */
+          { path: 'chat', element: <ModulePreviewPage moduleId="chat" /> },
         ],
       },
       { path: '*', element: <NotFoundPage /> },

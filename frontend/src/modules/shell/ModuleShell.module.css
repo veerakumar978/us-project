@@ -1,0 +1,225 @@
+.shell {
+  display: grid;
+  gap: var(--space-6);
+  width: 100%;
+  animation: glassRise 260ms var(--ease-glass);
+}
+
+.withRail {
+  grid-template-columns: 15.5rem minmax(0, 1fr);
+  align-items: start;
+}
+
+.rail {
+  position: sticky;
+  top: 9.75rem;
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-panel);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow-glass);
+  outline: 1px solid var(--glass-border-outer);
+  outline-offset: -1px;
+}
+
+.railHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.railTitle {
+  display: grid;
+  min-width: 0;
+}
+
+.moduleName {
+  color: var(--color-secondary);
+  font: 700 0.96875rem/1.25 var(--font-family);
+}
+
+.moduleCat {
+  color: var(--color-text-secondary);
+  font: 600 0.75rem/1.25 var(--font-family);
+}
+
+.iconBadge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 12px;
+  color: #ffffff;
+  box-shadow: 0 8px 16px -8px rgba(16, 33, 58, 0.35);
+}
+
+.teal {
+  background: linear-gradient(135deg, #0ea5b7 0%, #06626e 100%);
+}
+
+.navy {
+  background: linear-gradient(135deg, #2b4a78 0%, #12233d 100%);
+}
+
+.sky {
+  background: linear-gradient(135deg, #0284c7 0%, #035388 100%);
+}
+
+.emerald {
+  background: linear-gradient(135deg, #10b981 0%, #0f6b49 100%);
+}
+
+.indigo {
+  background: linear-gradient(135deg, #6366f1 0%, #3730a3 100%);
+}
+
+.workspaceNote {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid rgba(6, 98, 110, 0.18);
+  border-radius: 11px;
+  background: var(--color-primary-tint);
+  font: var(--text-small);
+}
+
+.workspaceNote span {
+  color: var(--color-text-secondary);
+}
+
+.workspaceNote strong {
+  color: var(--color-primary-strong);
+  font-weight: 700;
+}
+
+.menuList {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.menuLink {
+  display: flex;
+  align-items: center;
+  min-height: 2.6rem;
+  padding: 0 var(--space-3);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: var(--color-secondary);
+  font: 600 0.90625rem/1.25 var(--font-family);
+  text-decoration: none;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.menuLink:hover {
+  background: rgba(14, 141, 158, 0.09);
+  color: var(--color-primary-strong);
+}
+
+.menuLink[aria-current='page'] {
+  background: linear-gradient(135deg, rgba(14, 141, 158, 0.16) 0%, rgba(14, 141, 158, 0.08) 100%);
+  border-color: rgba(6, 98, 110, 0.24);
+  color: var(--color-primary-strong);
+  font-weight: 700;
+}
+
+.content {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.pageHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+}
+
+.headingGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.headingGroup h1 {
+  overflow-wrap: anywhere;
+}
+
+.subtitle {
+  margin-top: 0.2rem;
+  color: var(--color-text-secondary);
+  font: var(--text-body);
+}
+
+.action {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.mobileTabs {
+  display: none;
+}
+
+.body {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+@media (max-width: 899px) {
+  .withRail {
+    grid-template-columns: 1fr;
+  }
+
+  .rail {
+    display: none;
+  }
+
+  .mobileTabs {
+    display: flex;
+    gap: var(--space-2);
+    padding: var(--space-1) 0 var(--space-2);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .mobileTabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mobileTab {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.6rem;
+    padding: 0 var(--space-4);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-pill);
+    background: var(--glass-bg);
+    color: var(--color-secondary);
+    font: var(--text-label);
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: var(--shadow-control);
+  }
+
+  .mobileTab[aria-current='page'] {
+    background: linear-gradient(135deg, #0a8393 0%, var(--color-primary) 100%);
+    border-color: transparent;
+    color: var(--color-on-dark);
+  }
+}
