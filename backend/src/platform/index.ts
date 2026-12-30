@@ -2,6 +2,7 @@
 export { type AuditEvent, recordAudit } from './audit/audit.js';
 export { APP_CONFIG, type AppConfig, loadConfig } from './config/config.js';
 export { DATABASE, DATABASE_POOL, type Database } from './database/database.js';
+export { ownerConnection } from './database/migrate.js';
 export { AppError } from './errors/app-error.js';
 export { ErrorFilter } from './errors/error.filter.js';
 export { ZodPipe } from './errors/zod.pipe.js';

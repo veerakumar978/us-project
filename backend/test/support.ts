@@ -5,8 +5,7 @@ import { NestFactory } from '@nestjs/core';
 import pg from 'pg';
 import { AppModule } from '../src/app.module.js';
 import { configureApp } from '../src/app.js';
-import { type AppConfig, loadConfig } from '../src/platform/index.js';
-import { ownerConnection } from '../src/platform/database/migrate.js';
+import { type AppConfig, loadConfig, ownerConnection } from '../src/platform/index.js';
 
 export interface TestServer {
   app: INestApplication;

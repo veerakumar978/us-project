@@ -32,6 +32,8 @@ export class SessionActorResolver implements ActorResolver {
     const account = rows[0];
     if (!account || !isUsable(this.config, account)) return null;
     const roles = rows.flatMap(({ role_code }) => role_code ?? []);
-    return { userId: account.id, status: account.status, permissions: permissionsOf(roles) };
+    // An unverified account has roles already, but may not use them yet.
+    const permissions = permissionsOf(account.status === 'ACTIVE' ? roles : []);
+    return { userId: account.id, status: account.status, permissions };
   }
 }

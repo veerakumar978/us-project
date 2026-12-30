@@ -7,5 +7,7 @@ export default defineConfig({
     env: { APP_ENV: 'test' },
     // The tests share one real database, so files run one after another.
     fileParallelism: false,
+    // Every file starts its own server, so loaded code can be shared. This saves several seconds.
+    isolate: false,
   },
 });
