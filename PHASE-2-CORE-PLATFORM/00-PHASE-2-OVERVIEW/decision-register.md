@@ -1,0 +1,29 @@
+# Phase 2 Decision Register
+
+This continues the Phase 1 registers. Classes are the same: CONFIRMED, ASSUMPTION, RECOMMENDATION, CLIENT DECISION REQUIRED. "Nova5" means approved by the project owner at Nova5, not by the client.
+
+| ID | Decision | Class | Reason or effect |
+|---|---|---|---|
+| P2-01 | Backend is Spring Boot (settles TDR-04) | CONFIRMED by Nova5, provided the team can maintain Java | Named in the brief. Java skill is **not yet verified**: the team's other two projects use JavaScript. |
+| P2-02 | No separate clickable prototype | CONFIRMED by Nova5 | Saves a stage; screens may need rework after client review |
+| P2-03 | Provisional name, colours and type | ASSUMPTION (Q-11) | Changed in one file, `frontend/src/design-system/tokens.css` |
+| P2-04 | Java 21, Spring Boot 4.2 | RECOMMENDATION | Spring Boot 4.2 supports Java 17 to 27; 21 is a long-term release and was available |
+| P2-05 | TypeScript 6, not 7 | RECOMMENDATION | The linting tools do not support version 7 yet |
+| P2-06 | One Identity module holds account and profile | CONFIRMED in Phase 1 | The Phase 2 prompt suggested two packages |
+| P2-07 | Permissions checked through one role-to-permission map in code | RECOMMENDATION | Permission-based rules without an unnecessary table; built in Step 8 |
+| P2-08 | No photo upload, phone, experience or education fields | RECOMMENDATION | Not in Phase 1; avoids extra personal data |
+| P2-09 | Profile visible to signed-in users, no settings | CLIENT DECISION REQUIRED (Q-23) | Settings can be added when options are agreed |
+| P2-10 | Sample notifications are included | CONFIRMED by Nova5 | Was optional in Phase 1 |
+| P2-11 | Two database accounts: owner and application | RECOMMENDATION | A fault in the application cannot change table structure |
+| P2-12 | `GET /api/v1/health` added to the API list | RECOMMENDATION | Needed to check the system; reveals no versions |
+| P2-13 | `main` and short feature branches, no `develop` | RECOMMENDATION | Enough for a small team |
+| P2-14 | Development database runs from `.local/` on port 5440 | RECOMMENDATION | Leaves existing PostgreSQL servers unchanged; no administrator password needed |
+
+## Possible rework
+
+| Area | Trigger | Expected effect |
+|---|---|---|
+| Colours, logo, name | Q-11 | Small: tokens and header |
+| Role choices and switcher | Q-02, Q-05 | Medium: Step 8 and 9 screens |
+| Profile fields and visibility | Q-23 | Medium: profile API and screens |
+| Whole backend | Java cannot be maintained | Large, and growing with each step. Confirm before Step 8. The database design, API contract and frontend would remain usable with NestJS. |

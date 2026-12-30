@@ -37,6 +37,21 @@ us-project/
 
 ---
 
+## Running the Application
+
+Phase 2 is in progress. Step 7 (project foundation) is built. You need Node 22.12+, a JDK 21+ and PostgreSQL 17+ programs. From the repository folder:
+
+```bash
+npm --prefix frontend ci   # first time only
+npm run db:start           # private development database on port 5440
+npm run backend            # terminal 1: http://127.0.0.1:8080
+npm run frontend           # terminal 2: http://127.0.0.1:5173
+```
+
+Details: [environment-setup.md](PHASE-2-CORE-PLATFORM/01-STEP-7-PROJECT-SETUP/environment-setup.md) · Phase 1 plan: [overview](PHASE-1-PLANNING/00-PHASE-1-OVERVIEW.md)
+
+---
+
 ## Recommended Engineering Principle
 
 > **One platform, one identity, shared design system, and clearly separated module domains.**  
