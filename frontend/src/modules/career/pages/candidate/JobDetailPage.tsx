@@ -194,7 +194,7 @@ export function JobDetailPage() {
               </ul>
               <div className={ui.row}>
                 <ButtonLink
-                  to={`/chat?context=JOB&title=${encodeURIComponent(d.title)}`}
+                  to={`/chat?context=JOB&id=${encodeURIComponent(d.id)}&title=${encodeURIComponent(d.title)}${d.recruiterId ? `&peer=${encodeURIComponent(d.recruiterId)}` : ''}`}
                 >
                   Message recruiter in U Chat
                 </ButtonLink>

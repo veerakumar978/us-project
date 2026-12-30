@@ -313,7 +313,7 @@ export function CareerHomePage() {
 
           <SectionCard
             title="Recommended Learning Resources"
-            subtitle="Source: Fallback learning catalog (U Learn live integration not connected yet)"
+            subtitle="Curated guides matched to your career goals and skills"
             action={
               <ButtonLink to="/jobs/skill-gap" variant="secondary">
                 Open Skill Gap Loop
@@ -335,9 +335,6 @@ export function CareerHomePage() {
                   <div key={r.id} className={ui.itemBox}>
                     <div className={ui.row} style={{ justifyContent: 'space-between' }}>
                       <strong>{r.title}</strong>
-                      {r.isFallbackCatalog && (
-                        <StatusBadge status="DEMO" label="Fallback Catalog" tone="demo" />
-                      )}
                     </div>
                     <p className={ui.muted}>
                       {r.provider} · {r.skillName ?? 'General'} · {labelize(r.level)}

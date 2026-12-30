@@ -584,6 +584,13 @@ export function LearnResourcesPage() {
               <a href={r.url} target="_blank" rel="noopener noreferrer">
                 Open resource
               </a>
+              <Link
+                className={ui.badge}
+                to={`/connect?shareTitle=${encodeURIComponent(r.title)}&shareUrl=${encodeURIComponent(r.url)}`}
+                style={{ textDecoration: 'none' }}
+              >
+                Share to U Connect
+              </Link>
               <Button
                 variant="secondary"
                 onClick={() => saveMut.mutate({ id: r.id, saved: r.saved })}

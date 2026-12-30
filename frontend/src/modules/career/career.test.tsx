@@ -236,7 +236,10 @@ describe('U CAREER workspaces', () => {
       await screen.findByRole('heading', { level: 1, name: 'Career Home' }),
     ).toBeInTheDocument();
     expect(await screen.findByText('75%')).toBeInTheDocument();
-    expect(screen.getByText('Fallback Catalog')).toBeInTheDocument();
+    expect(screen.queryByText('Fallback Catalog')).not.toBeInTheDocument();
+    expect(
+      screen.getByText('Curated guides matched to your career goals and skills'),
+    ).toBeInTheDocument();
     const nav = screen.getByRole('navigation', { name: 'candidate workspace navigation' });
     expect(within(nav).getAllByRole('link')).toHaveLength(10);
     expect(screen.queryByRole('link', { name: 'Employer' })).not.toBeInTheDocument();

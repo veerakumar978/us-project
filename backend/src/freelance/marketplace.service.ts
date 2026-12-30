@@ -463,7 +463,10 @@ export class FreelanceMarketplaceService {
     if (!item) throw AppError.notFound();
     return {
       ...item,
-      chat: chatPreviewLink('PROJECT', projectId),
+      chat: chatPreviewLink('PROJECT', projectId, {
+        peerId: row.client_id,
+        title: item.title,
+      }),
     };
   }
 

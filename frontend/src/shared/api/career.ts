@@ -43,6 +43,7 @@ export interface JobCardItem {
 
 export interface JobDetail {
   id: string;
+  recruiterId?: string | null;
   title: string;
   description: string;
   responsibilities: string | null;

@@ -47,6 +47,8 @@ export function UChatPage() {
   const [searchParams] = useSearchParams();
   const ctxType = searchParams.get('context');
   const ctxTitle = searchParams.get('title');
+  const ctxPeer = searchParams.get('peer');
+  const autoOpenedPeerRef = useRef<string | null>(null);
   const isMod =
     account.permissions.includes('CHAT_MODERATE') || account.permissions.includes('CHAT_ADMIN');
 
@@ -68,6 +70,22 @@ export function UChatPage() {
     queryFn: () => listConversations({ filter: inboxFilter }),
   });
   const directory = useQuery({ queryKey: ['chat', 'dir'], queryFn: () => getChatDirectory() });
+
+  // Auto-open or create the direct conversation when launched from a Job (recruiter) or Project (client)
+  useEffect(() => {
+    if (!ctxPeer || ctxPeer === account.id || autoOpenedPeerRef.current === ctxPeer) return;
+    autoOpenedPeerRef.current = ctxPeer;
+    void startDirectChat(ctxPeer)
+      .then((res) => {
+        setSelectedId(res.id);
+        setTab('inbox');
+        void qc.invalidateQueries({ queryKey: ['chat', 'convs'] });
+        void qc.invalidateQueries({ queryKey: ['chat', 'msgs', res.id] });
+      })
+      .catch(() => {
+        autoOpenedPeerRef.current = null;
+      });
+  }, [ctxPeer, account.id, qc]);
 
   const activeId = selectedId || convs.data?.items[0]?.id || '';
   const activeIdRef = useRef(activeId);

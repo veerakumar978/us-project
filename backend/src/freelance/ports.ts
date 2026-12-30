@@ -35,11 +35,17 @@ export interface ChatContextLink {
 export const chatPreviewLink = (
   contextType: ChatContextLink['contextType'],
   contextId: string,
-): ChatContextLink => ({
-  available: true,
-  simulated: false,
-  contextType,
-  contextId,
-  to: `/chat?context=${encodeURIComponent(contextType)}&id=${encodeURIComponent(contextId)}`,
-  label: 'Message in U Chat',
-});
+  extra?: { peerId?: string | null; title?: string | null },
+): ChatContextLink => {
+  const params = new URLSearchParams({ context: contextType, id: contextId });
+  if (extra?.peerId) params.set('peer', extra.peerId);
+  if (extra?.title) params.set('title', extra.title);
+  return {
+    available: true,
+    simulated: false,
+    contextType,
+    contextId,
+    to: `/chat?${params.toString()}`,
+    label: 'Message in U Chat',
+  };
+};

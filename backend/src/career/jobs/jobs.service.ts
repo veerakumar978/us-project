@@ -248,6 +248,7 @@ export class JobsService {
       .leftJoin('career.job_verification as jv', 'jv.job_id', 'j.id')
       .select([
         'j.id',
+        'j.created_by',
         'j.title',
         'j.description',
         'j.responsibilities',
@@ -328,6 +329,7 @@ export class JobsService {
 
     return {
       id: row.id,
+      recruiterId: row.created_by,
       title: row.title,
       description: row.description,
       responsibilities: row.responsibilities,
@@ -404,6 +406,7 @@ export class JobsService {
       .leftJoin('career.job_category as c', 'c.id', 'j.category_id')
       .select([
         'j.id',
+        'j.created_by',
         'j.title',
         'j.status',
         'j.verification_status',
