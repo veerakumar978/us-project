@@ -50,6 +50,9 @@ function open(path: string, user: Account = baseAccount) {
     if (target === '/me/profile') {
       return new Response(JSON.stringify(fullProfile), { status: 200 });
     }
+    if (target.startsWith('/freelance/')) {
+      return new Response(JSON.stringify({ items: [] }), { status: 200 });
+    }
     throw new Error(`Unexpected request: ${target}`);
   });
   const router = createMemoryRouter(routes, { initialEntries: [path] });
@@ -79,15 +82,15 @@ describe('Step 9 dashboard and 5-module navigation', () => {
   it('adapts the module sidebar menu to the active workspace role', async () => {
     open('/freelancing');
     const rail = await screen.findByRole('complementary', { name: 'U Freelancing navigation' });
-    expect(within(rail).getByRole('link', { name: 'My projects' })).toBeInTheDocument();
-    expect(within(rail).queryByRole('link', { name: 'My proposals' })).not.toBeInTheDocument();
+    expect(within(rail).getByRole('link', { name: 'My Projects' })).toBeInTheDocument();
+    expect(within(rail).queryByRole('link', { name: 'My Proposals' })).not.toBeInTheDocument();
   });
 
   it('shows Freelancer links when active workspace is Freelancer', async () => {
     open('/freelancing', { ...baseAccount, workspace: 'FREELANCER' });
     const rail = await screen.findByRole('complementary', { name: 'U Freelancing navigation' });
-    expect(within(rail).getByRole('link', { name: 'My proposals' })).toBeInTheDocument();
-    expect(within(rail).queryByRole('link', { name: 'My projects' })).not.toBeInTheDocument();
+    expect(within(rail).getByRole('link', { name: 'My Proposals' })).toBeInTheDocument();
+    expect(within(rail).queryByRole('link', { name: 'My Projects' })).not.toBeInTheDocument();
   });
 
   it('opens and closes the simulated notifications popover', async () => {

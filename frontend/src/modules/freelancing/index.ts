@@ -1,0 +1,16 @@
+export { MarketplaceHomePage } from './pages/MarketplaceHomePage';
+export { FreelancersPage } from './pages/FreelancersPage';
+export { FreelancerDetailPage } from './pages/FreelancerDetailPage';
+export { ServicesPage } from './pages/ServicesPage';
+export { ServiceDetailPage } from './pages/ServiceDetailPage';
+export { ProjectsPage } from './pages/ProjectsPage';
+export { PostProjectPage } from './pages/PostProjectPage';
+export { ProjectDetailPage } from './pages/ProjectDetailPage';
+export { FreelanceDashboardPage } from './pages/FreelanceDashboardPage';
+export { MyServicesPage } from './pages/MyServicesPage';
+export { MyProposalsPage } from './pages/MyProposalsPage';
+export { MyProjectsPage } from './pages/MyProjectsPage';
+export { RequestsPage } from './pages/RequestsPage';
+export { EngagementsPage } from './pages/EngagementsPage';
+export { EngagementDetailPage } from './pages/EngagementDetailPage';
+export { SavedFreelancePage } from './pages/SavedPage';

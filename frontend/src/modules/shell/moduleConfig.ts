@@ -71,13 +71,13 @@ export const MODULES: ModuleMeta[] = [
     name: 'U Freelancing',
     shortName: 'Work',
     path: '/freelancing',
-    tagline: 'Project marketplace & milestones',
-    description: 'Find projects, or people to do them.',
+    tagline: 'Find Talent. Get Hired. Finish Work.',
+    description: 'Discover freelancers, fixed-price services, and project briefs.',
     category: 'Marketplace',
     accent: 'navy',
     icon: BriefcaseIcon,
     featureCount: 11,
-    buildOrder: 'Planned (Step 11)',
+    buildOrder: 'Active (Step 11)',
     showWorkspaceBadge: true,
     plannedFeatures: [
       'Client workspace to create, edit, and manage projects',
@@ -236,24 +236,24 @@ export function getQuickActions(workspace: Workspace, roles: { code: RoleCode }[
   if (workspace === 'FREELANCER') {
     return [
       {
-        title: 'Browse marketplace',
-        description: 'Explore freelance projects matched to your skills.',
+        title: 'Explore marketplace',
+        description: 'Browse open projects, services, and U Freelancing workspace.',
         to: '/freelancing',
         icon: CompassIcon,
-        status: 'Preview',
+        status: 'Ready now',
+      },
+      {
+        title: 'My services & U Proof',
+        description: 'Manage fixed-price packages, U Available, and portfolio.',
+        to: '/freelancing/my-services',
+        icon: BriefcaseIcon,
+        status: 'Ready now',
       },
       {
         title: 'My proposals',
-        description: 'Track submitted proposals and engagement milestones.',
-        to: '/freelancing/proposals',
+        description: 'Track submitted proposals and open U Progress engagements.',
+        to: '/freelancing/my-proposals',
         icon: FileTextIcon,
-        status: 'Preview',
-      },
-      {
-        title: 'Update skills',
-        description: 'Keep your profile sharp so clients understand your fit.',
-        to: '/profile/edit',
-        icon: UsersIcon,
         status: 'Ready now',
       },
     ];
@@ -262,23 +262,23 @@ export function getQuickActions(workspace: Workspace, roles: { code: RoleCode }[
     return [
       {
         title: 'My projects',
-        description: 'Open your client workspace and manage project briefs.',
-        to: '/freelancing/projects',
+        description: 'Open your client workspace and review received proposals.',
+        to: '/freelancing/my-projects',
         icon: BriefcaseIcon,
-        status: 'Preview',
+        status: 'Ready now',
+      },
+      {
+        title: 'Find freelancers',
+        description: 'Search talent with U Available and U Proof portfolios.',
+        to: '/freelancing/freelancers',
+        icon: UsersIcon,
+        status: 'Ready now',
       },
       {
         title: 'Engagements',
-        description: 'Follow milestones and simulated payment status.',
+        description: 'Review deliverables and simulated payment status.',
         to: '/freelancing/engagements',
         icon: FileTextIcon,
-        status: 'Preview',
-      },
-      {
-        title: 'Manage roles',
-        description: 'Add Freelancer or Learner access on this same account.',
-        to: '/account',
-        icon: UsersIcon,
         status: 'Ready now',
       },
     ];

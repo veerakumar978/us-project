@@ -14,6 +14,24 @@ import {
   SavedPage,
 } from '../modules/connect';
 import { DashboardPage } from '../modules/dashboard/DashboardPage';
+import {
+  EngagementDetailPage,
+  EngagementsPage,
+  FreelanceDashboardPage,
+  FreelancerDetailPage,
+  FreelancersPage,
+  MarketplaceHomePage,
+  MyProjectsPage,
+  MyProposalsPage,
+  MyServicesPage,
+  PostProjectPage,
+  ProjectDetailPage,
+  ProjectsPage,
+  RequestsPage,
+  SavedFreelancePage,
+  ServiceDetailPage,
+  ServicesPage,
+} from '../modules/freelancing';
 import { LandingPage } from '../modules/home/LandingPage';
 import { SystemStatusPage } from '../modules/home/SystemStatusPage';
 import { ForSignedIn, ForVisitors } from '../modules/identity';
@@ -79,41 +97,27 @@ export const routes: RouteObject[] = [
           { path: 'connect/profile', element: <ConnectProfilePage /> },
           { path: 'connect/saved', element: <SavedPage /> },
 
-          /* U Freelancing shell routes (Step 11) */
-          {
-            path: 'freelancing',
-            element: <ModulePreviewPage moduleId="freelancing" sectionTitle="Marketplace" />,
-          },
+          /* U Freelancing (Step 11 — fixed-price services + project marketplace + differentiators) */
+          { path: 'freelancing', element: <MarketplaceHomePage /> },
+          { path: 'freelancing/dashboard', element: <FreelanceDashboardPage /> },
+          { path: 'freelancing/freelancers', element: <FreelancersPage /> },
+          { path: 'freelancing/freelancers/:id', element: <FreelancerDetailPage /> },
+          { path: 'freelancing/services', element: <ServicesPage /> },
+          { path: 'freelancing/services/:id', element: <ServiceDetailPage /> },
+          { path: 'freelancing/projects', element: <ProjectsPage /> },
+          { path: 'freelancing/projects/new', element: <PostProjectPage /> },
+          { path: 'freelancing/projects/:id', element: <ProjectDetailPage /> },
+          { path: 'freelancing/my-services', element: <MyServicesPage /> },
+          { path: 'freelancing/my-proposals', element: <MyProposalsPage /> },
           {
             path: 'freelancing/proposals',
-            element: (
-              <ModulePreviewPage
-                moduleId="freelancing"
-                sectionTitle="My proposals"
-                sectionNote="Track submitted proposals and review client decisions."
-              />
-            ),
+            element: <Navigate to="/freelancing/my-proposals" replace />,
           },
-          {
-            path: 'freelancing/projects',
-            element: (
-              <ModulePreviewPage
-                moduleId="freelancing"
-                sectionTitle="My projects"
-                sectionNote="Client workspace for creating projects and reviewing incoming proposals."
-              />
-            ),
-          },
-          {
-            path: 'freelancing/engagements',
-            element: (
-              <ModulePreviewPage
-                moduleId="freelancing"
-                sectionTitle="Engagements"
-                sectionNote="Track milestones and simulated payment status (no money moves)."
-              />
-            ),
-          },
+          { path: 'freelancing/my-projects', element: <MyProjectsPage /> },
+          { path: 'freelancing/requests', element: <RequestsPage /> },
+          { path: 'freelancing/engagements', element: <EngagementsPage /> },
+          { path: 'freelancing/engagements/:id', element: <EngagementDetailPage /> },
+          { path: 'freelancing/saved', element: <SavedFreelancePage /> },
 
           /* U Learn shell routes (Step 12) */
           { path: 'learn', element: <ModulePreviewPage moduleId="learn" sectionTitle="Browse" /> },
