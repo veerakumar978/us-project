@@ -12,7 +12,7 @@
     "db:status": "node scripts/dev-db.mjs status",
     "db:reset": "node scripts/dev-db.mjs reset",
     "db:migrate": "npm --prefix backend run migrate",
-    "demo:reset": "npm --prefix backend run demo:reset",
+    "demo:reset": "npm --prefix backend run demo:reset && npm --prefix backend run career:demo",
     "backend": "npm --prefix backend run dev",
     "backend:check": "npm --prefix backend run check",
     "frontend": "npm --prefix frontend run dev",

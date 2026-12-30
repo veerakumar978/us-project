@@ -39,7 +39,10 @@ export async function clearAccounts(): Promise<void> {
   await client.connect();
   try {
     await client.query(
-      'truncate identity.users, platform.session, platform.rate_limit_attempt, platform.audit_event cascade',
+      `truncate career.job_application, career.job, career.employer, career.moderation_report,
+        career.verification_review, career.career_roadmap, career.career_scenario,
+        platform.notification, identity.users, platform.session, platform.rate_limit_attempt,
+        platform.audit_event cascade`,
     );
   } finally {
     await client.end();

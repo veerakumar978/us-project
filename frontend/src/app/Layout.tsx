@@ -67,6 +67,16 @@ export function Layout() {
               {active && (
                 <>
                   <NotificationsPopover />
+                  {user.permissions.includes('CAREER_EMPLOYER_ACCESS') && (
+                    <NavLink to="/employer" className={styles.navLink}>
+                      Employer
+                    </NavLink>
+                  )}
+                  {user.permissions.includes('ADMIN_AUDIT_VIEW') && (
+                    <NavLink to="/admin/career" className={styles.navLink}>
+                      Admin
+                    </NavLink>
+                  )}
                   <NavLink to="/profile" className={styles.navLink}>
                     My profile
                   </NavLink>

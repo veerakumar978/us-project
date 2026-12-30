@@ -159,15 +159,16 @@ describe('roles, permissions and workspaces', () => {
     const all = endpoints();
     expect(all).toEqual(expect.arrayContaining([...open, ...unverified]));
     expect(all.length).toBeGreaterThanOrEqual(17);
+    const pending = new Visitor(server);
+    expect((await pending.register()).status).toBe(201);
     for (const endpoint of all.filter((name) => !open.includes(name))) {
       const [method = '', path = ''] = endpoint.split(' ');
       const address = path.replace(':id', account.id);
       const visitor = new Visitor(server);
       expect([endpoint, (await visitor.change(method, address)).status]).toEqual([endpoint, 401]);
       if (unverified.includes(endpoint)) continue;
-      await visitor.register();
       const valid = endpoint === 'PUT /me/workspace' ? { workspace: 'PROFESSIONAL' } : undefined;
-      const { status } = await visitor.change(method, address, valid);
+      const { status } = await pending.change(method, address, valid);
       expect([endpoint, status]).toEqual([endpoint, 403]);
     }
   });

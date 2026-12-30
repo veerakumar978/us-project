@@ -77,4 +77,17 @@ export const DEMO_PEOPLE: DemoPerson[] = [
     skills: ['Project management', 'Business analysis', 'Negotiation'],
     interests: ['Entrepreneurship', 'Networking', 'Freelancing'],
   },
+  {
+    id: id(6),
+    email: 'alex.chen.admin@example.com',
+    displayName: 'Alex Chen',
+    headline: 'Platform Operations Administrator (Demo)',
+    summary:
+      'Demo-only administrator account for testing verification, moderation and audit workflows.',
+    city: 'Seattle',
+    state: 'WA',
+    roles: ['ADMINISTRATOR'],
+    skills: ['Cybersecurity', 'Operations', 'Project management'],
+    interests: ['Technology', 'Leadership'],
+  },
 ];
