@@ -86,7 +86,7 @@ export class PlansController {
     const displayName =
       body.planType === 'UNIVERSAL'
         ? `Universal Member (${short.toUpperCase()})`
-        : `${allowedModules.map((m) => MODULE_LABELS[m].replace(/^U\s+/, '')).join(' + ')} Member`;
+        : `Member ${short.toUpperCase()} (${allowedModules.map((m) => MODULE_LABELS[m].replace(/^U\s+/, '')).join(' + ')})`;
 
     const roles = new Set<string>(['PROFESSIONAL']);
     if (allowedModules.includes('freelancing')) {
