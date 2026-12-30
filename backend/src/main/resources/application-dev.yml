@@ -1,3 +1,0 @@
-logging:
-  level:
-    com.nova5.unified: debug

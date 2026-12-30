@@ -1,9 +1,0 @@
-# Template for a hosted environment. This POC is not approved for production use.
-server:
-  address: 0.0.0.0
-  forward-headers-strategy: framework
-
-logging:
-  structured:
-    format:
-      console: ecs
