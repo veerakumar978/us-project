@@ -14,10 +14,9 @@
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-hero);
   background:
-    radial-gradient(32rem 18rem at 95% 10%, rgba(14, 165, 183, 0.16), transparent 65%),
-    radial-gradient(24rem 16rem at 5% 95%, rgba(124, 58, 237, 0.08), transparent 65%),
-    rgba(255, 255, 255, 0.78);
-  backdrop-filter: var(--glass-blur);
+    radial-gradient(32rem 18rem at 95% 10%, rgba(14, 165, 183, 0.14), transparent 65%),
+    radial-gradient(24rem 16rem at 5% 95%, rgba(124, 58, 237, 0.07), transparent 65%),
+    rgba(255, 255, 255, 0.9);
   box-shadow: var(--shadow-glass);
   outline: 1px solid var(--glass-border-outer);
   outline-offset: -1px;
@@ -168,7 +167,6 @@
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-panel);
   background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
   box-shadow: var(--shadow-glass);
   outline: 1px solid var(--glass-border-outer);
   outline-offset: -1px;
@@ -260,7 +258,6 @@
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-panel);
   background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
   box-shadow: var(--shadow-glass);
   outline: 1px solid var(--glass-border-outer);
   outline-offset: -1px;
@@ -372,7 +369,6 @@
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-panel);
   background: var(--glass-bg-subtle);
-  backdrop-filter: var(--glass-blur-soft);
   outline: 1px solid rgba(18, 35, 61, 0.07);
   outline-offset: -1px;
 }

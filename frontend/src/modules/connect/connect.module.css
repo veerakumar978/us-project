@@ -5,8 +5,7 @@
   padding: 0.3rem;
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: var(--glass-blur-soft);
+  background: rgba(255, 255, 255, 0.88);
   width: fit-content;
   max-width: 100%;
 }
@@ -214,8 +213,7 @@
   padding: var(--space-4);
   border: 1px solid var(--glass-border);
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: var(--glass-blur-soft);
+  background: rgba(255, 255, 255, 0.88);
   box-shadow: var(--shadow-glass);
   outline: 1px solid var(--glass-border-outer);
   outline-offset: -1px;
