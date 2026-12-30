@@ -1,5 +1,6 @@
 import { type ReactNode, useState } from 'react';
 import { Link, NavLink } from 'react-router';
+import { LearnIcon } from '../../../design-system/Icons';
 import type { LearnLanguage } from '../../../shared/api/learn';
 import { useAccount } from '../../identity';
 import { LANGUAGE_NAMES, LEARN_MESSAGES } from '../i18n/messages';
@@ -95,34 +96,25 @@ export function LearnShell({
         ? styles.adminActive
         : styles.active;
 
+  const hasSwitches = workspace !== 'learner' || canInstruct || canMentor || canOrg || canAdmin;
+
   return (
     <div className={styles.shell}>
       <title>{`${title} – U LEARN`}</title>
-      <header className={styles.header}>
-        <div className={styles.top}>
-          <div>
-            <span className={styles.eyebrow}>
-              {t.brandTitle} · {t.noAiBadge}
-            </span>
-            <h1 className={styles.title}>{title}</h1>
-            <p className={styles.sub}>{subtitle ?? t.philosophy}</p>
+
+      <aside className={styles.rail} aria-label="U LEARN sidebar">
+        <div className={styles.railHead}>
+          <span className={styles.iconBadge}>
+            <LearnIcon width={19} height={19} />
+          </span>
+          <div className={styles.railTitle}>
+            <span className={styles.moduleName}>U LEARN</span>
+            <span className={styles.moduleCat}>{t.noAiBadge}</span>
           </div>
+        </div>
+
+        {hasSwitches && (
           <div className={styles.controls}>
-            {action}
-            {lang && onLangChange && (
-              <select
-                className={styles.select}
-                aria-label={t.languageLabel}
-                value={lang}
-                onChange={(e) => onLangChange(e.target.value as LearnLanguage)}
-              >
-                {(['en', 'te', 'hi'] as LearnLanguage[]).map((code) => (
-                  <option key={code} value={code}>
-                    {LANGUAGE_NAMES[code]}
-                  </option>
-                ))}
-              </select>
-            )}
             {workspace !== 'learner' && (
               <Link to="/learn" className={styles.switchLink}>
                 Learner
@@ -149,7 +141,7 @@ export function LearnShell({
               </Link>
             )}
           </div>
-        </div>
+        )}
 
         <nav className={styles.nav} aria-label={`u learn ${workspace} navigation`}>
           {navItems.map((item) => (
@@ -165,8 +157,49 @@ export function LearnShell({
             </NavLink>
           ))}
         </nav>
-      </header>
-      {children}
+
+        {lang && onLangChange && (
+          <select
+            className={styles.select}
+            aria-label={t.languageLabel}
+            value={lang}
+            onChange={(e) => onLangChange(e.target.value as LearnLanguage)}
+          >
+            {(['en', 'te', 'hi'] as LearnLanguage[]).map((code) => (
+              <option key={code} value={code}>
+                {LANGUAGE_NAMES[code]}
+              </option>
+            ))}
+          </select>
+        )}
+      </aside>
+
+      <div className={styles.content}>
+        <header className={styles.pageHead}>
+          <div className={styles.headingText}>
+            <h1 className={styles.title}>{title}</h1>
+            <p className={styles.sub}>{subtitle ?? t.philosophy}</p>
+          </div>
+          {action && <div className={styles.controls}>{action}</div>}
+        </header>
+
+        <div className={styles.mobileTabs} role="group" aria-label="U LEARN sections">
+          {navItems.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.end}
+              className={({ isActive }) =>
+                isActive ? `${styles.mobileTab} ${activeCls}` : styles.mobileTab
+              }
+            >
+              {item.label}
+            </NavLink>
+          ))}
+        </div>
+
+        {children}
+      </div>
     </div>
   );
 }

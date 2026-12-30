@@ -252,7 +252,7 @@ export function PublicCertificateVerifyPage() {
   });
 
   return (
-    <div className={s.shell} style={{ maxWidth: 680, margin: '2rem auto', padding: '0 1rem' }}>
+    <div className={s.content} style={{ maxWidth: 680, margin: '2rem auto', padding: '0 1rem' }}>
       <title>{`Verify Certificate ${code} – U LEARN`}</title>
       <section className={s.card}>
         <span className={s.eyebrow}>Public Certificate Verification · U LEARN</span>

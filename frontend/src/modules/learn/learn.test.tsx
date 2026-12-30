@@ -135,7 +135,8 @@ describe('U LEARN Phases 1–3 workspaces', () => {
       await screen.findByRole('heading', { level: 1, name: 'Creator Studio Dashboard' }),
     ).toBeInTheDocument();
     expect(await screen.findByText('12')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Review Queue' })).toBeInTheDocument();
+    const nav = screen.getByRole('navigation', { name: 'u learn instructor navigation' });
+    expect(within(nav).getByRole('link', { name: 'Review Queue' })).toBeInTheDocument();
   });
 
   it('renders public certificate verification page for anonymous visitors', async () => {

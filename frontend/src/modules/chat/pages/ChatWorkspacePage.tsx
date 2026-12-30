@@ -27,6 +27,7 @@ import {
   votePoll,
 } from '../../../shared/api/chat';
 import { Button } from '../../../design-system/Button';
+import { ChatIcon } from '../../../design-system/Icons';
 import { useAccount } from '../../identity';
 import styles from '../components/Chat.module.css';
 import {
@@ -198,19 +199,16 @@ export function UChatPage() {
   return (
     <div className={styles.shell}>
       <title>U CHAT – Unified Communication</title>
-      <header className={styles.header}>
-        <div className={styles.top}>
-          <div>
-            <span className={styles.eyebrow}>
-              U CHAT · Connect. Communicate. Collaborate. Complete. · Zero AI
-            </span>
-            <h1 className={styles.title}>Unified Communication Workspace</h1>
-          </div>
-          <span
-            className={`${styles.badge} ${liveStatus.includes('Live') ? styles.badgeOk : styles.badgeWarn}`}
-          >
-            {liveStatus}
+
+      <aside className={styles.rail} aria-label="U CHAT sidebar">
+        <div className={styles.railHead}>
+          <span className={styles.iconBadge}>
+            <ChatIcon width={19} height={19} />
           </span>
+          <div className={styles.railTitle}>
+            <span className={styles.moduleName}>U CHAT</span>
+            <span className={styles.moduleCat}>Messaging · Zero AI</span>
+          </div>
         </div>
         <nav className={styles.nav} aria-label="U CHAT navigation">
           {tabs.map((t) => (
@@ -224,540 +222,572 @@ export function UChatPage() {
             </button>
           ))}
         </nav>
-      </header>
+      </aside>
 
-      {notice && (
-        <div className={styles.box}>
-          <div className={styles.row}>
-            <span>{notice}</span>
-            <button type="button" className={styles.miniBtn} onClick={() => setNotice(null)}>
-              Dismiss
-            </button>
+      <div className={styles.contentCol}>
+        <header className={styles.pageHead}>
+          <div>
+            <h1 className={styles.title}>Unified Communication Workspace</h1>
+            <p className={styles.muted}>Connect. Communicate. Collaborate. Complete. · Zero AI</p>
           </div>
-        </div>
-      )}
+          <span
+            className={`${styles.badge} ${liveStatus.includes('Live') ? styles.badgeOk : styles.badgeWarn}`}
+          >
+            {liveStatus}
+          </span>
+        </header>
 
-      {tab === 'home' && home.data && (
-        <div className={styles.shell}>
-          <div className={styles.grid}>
-            <div className={styles.stat}>
-              <span className={styles.muted}>Conversations</span>
-              <span className={styles.statValue}>{home.data.counts.totalConversations}</span>
-            </div>
-            <div className={styles.stat}>
-              <span className={styles.muted}>Unread</span>
-              <span className={styles.statValue}>{home.data.counts.unreadConversations}</span>
-            </div>
-            <div className={styles.stat}>
-              <span className={styles.muted}>Workrooms</span>
-              <span className={styles.statValue}>{home.data.counts.workrooms}</span>
-            </div>
-            <div className={styles.stat}>
-              <span className={styles.muted}>Pending Actions</span>
-              <span className={styles.statValue}>{home.data.counts.pendingActions}</span>
-            </div>
-          </div>
-          <section className={styles.pane}>
-            <h2>Integration & Capability Boundaries</h2>
-            <div className={styles.grid}>
-              {home.data.integrations.map((i) => (
-                <div key={i.module} className={styles.box}>
-                  <div className={styles.row}>
-                    <strong>{i.module}</strong>
-                    <span
-                      className={`${styles.badge} ${i.connected ? styles.badgeOk : styles.badgeWarn}`}
-                    >
-                      {i.mode}
-                    </span>
-                  </div>
-                  <p className={styles.muted}>{i.note}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-          <section className={styles.pane}>
-            <h2>Start Direct Chat (Verified Directory)</h2>
-            <div className={styles.grid}>
-              {directory.data?.items.map((p) => (
-                <div key={p.userId} className={styles.box}>
-                  <strong>{p.displayName}</strong>
-                  <p className={styles.muted}>{p.headline ?? 'NOVA5 Member'}</p>
-                  <div className={styles.row}>
-                    {p.badges.map((b) => (
-                      <span key={b} className={styles.badge}>
-                        {b}
-                      </span>
-                    ))}
-                  </div>
-                  <Button variant="secondary" onClick={() => directMut.mutate(p.userId)}>
-                    Message
-                  </Button>
-                </div>
-              ))}
-            </div>
-          </section>
-        </div>
-      )}
-
-      {tab === 'inbox' && (
-        <div className={styles.workspace}>
-          {/* Column 1: Priority Inbox & Spaces */}
-          <aside className={styles.pane}>
-            <div className={styles.row}>
-              <select
-                className={styles.select}
-                aria-label="Priority inbox filter"
-                value={inboxFilter}
-                onChange={(e) => setInboxFilter(e.target.value)}
-              >
-                {[
-                  'ALL',
-                  'UNREAD',
-                  'IMPORTANT',
-                  'STARRED',
-                  'PERSONAL',
-                  'PROFESSIONAL',
-                  'WORKROOM',
-                  'ARCHIVED',
-                ].map((f) => (
-                  <option key={f} value={f}>
-                    {f}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <form
-              className={styles.box}
-              onSubmit={(e: FormEvent) => {
-                e.preventDefault();
-                if (newSpaceTitle.trim()) createSpace.mutate();
-              }}
+        <div className={styles.mobileTabs} role="group" aria-label="U CHAT sections">
+          {tabs.map((t) => (
+            <button
+              key={t.key}
+              type="button"
+              className={`${styles.navBtn} ${tab === t.key ? styles.navActive : ''}`}
+              onClick={() => setTab(t.key)}
             >
-              <input
-                className={styles.input}
-                placeholder="New group / workroom / channel…"
-                value={newSpaceTitle}
-                onChange={(e) => setNewSpaceTitle(e.target.value)}
-              />
+              {t.label}
+            </button>
+          ))}
+        </div>
+
+        {notice && (
+          <div className={styles.box}>
+            <div className={styles.row}>
+              <span>{notice}</span>
+              <button type="button" className={styles.miniBtn} onClick={() => setNotice(null)}>
+                Dismiss
+              </button>
+            </div>
+          </div>
+        )}
+
+        {tab === 'home' && home.data && (
+          <div className={styles.contentCol}>
+            <div className={styles.grid}>
+              <div className={styles.stat}>
+                <span className={styles.muted}>Conversations</span>
+                <span className={styles.statValue}>{home.data.counts.totalConversations}</span>
+              </div>
+              <div className={styles.stat}>
+                <span className={styles.muted}>Unread</span>
+                <span className={styles.statValue}>{home.data.counts.unreadConversations}</span>
+              </div>
+              <div className={styles.stat}>
+                <span className={styles.muted}>Workrooms</span>
+                <span className={styles.statValue}>{home.data.counts.workrooms}</span>
+              </div>
+              <div className={styles.stat}>
+                <span className={styles.muted}>Pending Actions</span>
+                <span className={styles.statValue}>{home.data.counts.pendingActions}</span>
+              </div>
+            </div>
+            <section className={styles.pane}>
+              <h2>Integration & Capability Boundaries</h2>
+              <div className={styles.grid}>
+                {home.data.integrations.map((i) => (
+                  <div key={i.module} className={styles.box}>
+                    <div className={styles.row}>
+                      <strong>{i.module}</strong>
+                      <span
+                        className={`${styles.badge} ${i.connected ? styles.badgeOk : styles.badgeWarn}`}
+                      >
+                        {i.mode}
+                      </span>
+                    </div>
+                    <p className={styles.muted}>{i.note}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+            <section className={styles.pane}>
+              <h2>Start Direct Chat (Verified Directory)</h2>
+              <div className={styles.grid}>
+                {directory.data?.items.map((p) => (
+                  <div key={p.userId} className={styles.box}>
+                    <strong>{p.displayName}</strong>
+                    <p className={styles.muted}>{p.headline ?? 'NOVA5 Member'}</p>
+                    <div className={styles.row}>
+                      {p.badges.map((b) => (
+                        <span key={b} className={styles.badge}>
+                          {b}
+                        </span>
+                      ))}
+                    </div>
+                    <Button variant="secondary" onClick={() => directMut.mutate(p.userId)}>
+                      Message
+                    </Button>
+                  </div>
+                ))}
+              </div>
+            </section>
+          </div>
+        )}
+
+        {tab === 'inbox' && (
+          <div className={styles.workspace}>
+            {/* Column 1: Priority Inbox & Spaces */}
+            <aside className={styles.pane}>
               <div className={styles.row}>
                 <select
                   className={styles.select}
-                  value={newSpaceKind}
-                  onChange={(e) =>
-                    setNewSpaceKind(e.target.value as 'GROUP' | 'WORKROOM' | 'CHANNEL')
-                  }
+                  aria-label="Priority inbox filter"
+                  value={inboxFilter}
+                  onChange={(e) => setInboxFilter(e.target.value)}
                 >
-                  <option value="GROUP">Group</option>
-                  <option value="WORKROOM">Workroom</option>
-                  <option value="CHANNEL">Channel</option>
-                </select>
-                <Button type="submit" variant="secondary">
-                  Create
-                </Button>
-              </div>
-            </form>
-
-            {convs.data?.requests && convs.data.requests.length > 0 && (
-              <div className={styles.box}>
-                <strong>Message Requests ({convs.data.requests.length})</strong>
-                {convs.data.requests.map((r) => (
-                  <div key={r.id} className={styles.row}>
-                    <span>{r.title}</span>
-                    <button
-                      type="button"
-                      className={styles.miniBtn}
-                      onClick={() => reqMut.mutate({ id: r.id, d: 'ACCEPTED' })}
-                    >
-                      Accept
-                    </button>
-                    <button
-                      type="button"
-                      className={styles.miniBtn}
-                      onClick={() => reqMut.mutate({ id: r.id, d: 'DECLINED' })}
-                    >
-                      Decline
-                    </button>
-                  </div>
-                ))}
-              </div>
-            )}
-
-            <ul className={styles.list}>
-              {convs.data?.items.map((c) => (
-                <li key={c.id}>
-                  <button
-                    type="button"
-                    className={`${styles.convItem} ${c.id === activeId ? styles.convSelected : ''}`}
-                    onClick={() => openThread(c.id)}
-                  >
-                    <div className={styles.row}>
-                      <strong>{c.title}</strong>
-                      <span className={styles.badge}>{c.kind}</span>
-                      {c.unreadCount > 0 && (
-                        <span className={`${styles.badge} ${styles.badgeOk}`}>{c.unreadCount}</span>
-                      )}
-                    </div>
-                    {c.context && <span className={styles.muted}>Linked: {c.context.module}</span>}
-                    <span className={styles.muted}>
-                      {c.lastMessagePreview ?? 'No messages yet.'}
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </aside>
-
-          {/* Column 2: Active Message Thread */}
-          <main className={styles.pane}>
-            {!activeId ? (
-              <p className={styles.muted}>
-                Select or create a conversation to start communicating.
-              </p>
-            ) : (
-              <>
-                <div className={styles.top}>
-                  <div>
-                    <h2 style={{ margin: 0 }}>{detail.data?.title ?? 'Direct Message'}</h2>
-                    {detail.data?.description && (
-                      <p className={styles.muted}>{detail.data.description}</p>
-                    )}
-                  </div>
-                  <div className={styles.row}>
-                    <button
-                      type="button"
-                      className={styles.miniBtn}
-                      onClick={() =>
-                        startCallSession(activeId, 'AUDIO').then((r) => setNotice(r.mediaNotice))
-                      }
-                    >
-                      Audio Call
-                    </button>
-                    <button
-                      type="button"
-                      className={styles.miniBtn}
-                      onClick={() =>
-                        updateConversationPrefs(activeId, {
-                          isImportant: !detail.data?.myPrefs.isImportant,
-                        }).then(() => void qc.invalidateQueries({ queryKey: ['chat'] }))
-                      }
-                    >
-                      {detail.data?.myPrefs.isImportant ? 'Unmark Important' : 'Important'}
-                    </button>
-                    <button
-                      type="button"
-                      className={styles.miniBtn}
-                      onClick={() =>
-                        updateConversationPrefs(activeId, {
-                          isStarred: !detail.data?.myPrefs.isStarred,
-                        }).then(() => void qc.invalidateQueries({ queryKey: ['chat'] }))
-                      }
-                    >
-                      {detail.data?.myPrefs.isStarred ? 'Unstar' : 'Star'}
-                    </button>
-                  </div>
-                </div>
-
-                <div className={styles.messages}>
-                  {messages.data?.items.map((m) => (
-                    <article
-                      key={m.id}
-                      className={`${styles.bubble} ${m.senderId === account.id ? styles.bubbleMine : ''}`}
-                    >
-                      <div className={styles.row}>
-                        <strong>{m.senderName}</strong>
-                        <span className={styles.muted}>
-                          {new Date(m.createdAt).toLocaleTimeString()}
-                        </span>
-                        {m.editedAt && <span className={styles.badge}>Edited</span>}
-                        {m.pinned && <span className={styles.badge}>Pinned</span>}
-                        {m.messageType !== 'TEXT' && (
-                          <span className={styles.badge}>{m.messageType}</span>
-                        )}
-                      </div>
-                      {m.deleted ? (
-                        <p className={styles.muted}>
-                          <em>Message deleted</em>
-                        </p>
-                      ) : (
-                        <p style={{ margin: 0 }}>{m.body}</p>
-                      )}
-                      {m.attachments.map((a) => (
-                        <a
-                          key={a.id}
-                          href={`/api/v1/chat/files/${a.id}/download`}
-                          className={styles.miniBtn}
-                        >
-                          📎 {a.originalName}
-                        </a>
-                      ))}
-                      {!m.deleted && (
-                        <div className={styles.row}>
-                          {m.reactions.map((rx) => (
-                            <button
-                              key={rx.emoji}
-                              type="button"
-                              className={styles.miniBtn}
-                              onClick={() =>
-                                toggleMessageReaction(m.id, rx.emoji).then(
-                                  () =>
-                                    void qc.invalidateQueries({
-                                      queryKey: ['chat', 'msgs', activeId],
-                                    }),
-                                )
-                              }
-                            >
-                              {rx.emoji} {rx.count}
-                            </button>
-                          ))}
-                          <button
-                            type="button"
-                            className={styles.miniBtn}
-                            onClick={() =>
-                              toggleMessageReaction(m.id, '👍').then(
-                                () =>
-                                  void qc.invalidateQueries({
-                                    queryKey: ['chat', 'msgs', activeId],
-                                  }),
-                              )
-                            }
-                          >
-                            +👍
-                          </button>
-                          <button
-                            type="button"
-                            className={styles.miniBtn}
-                            onClick={() =>
-                              toggleMessagePin(m.id).then(
-                                () => void qc.invalidateQueries({ queryKey: ['chat'] }),
-                              )
-                            }
-                          >
-                            Pin
-                          </button>
-                          <button
-                            type="button"
-                            className={styles.miniBtn}
-                            onClick={() =>
-                              toggleMessageSave(m.id).then(
-                                () => void qc.invalidateQueries({ queryKey: ['chat', 'saved'] }),
-                              )
-                            }
-                          >
-                            Save
-                          </button>
-                          {m.senderId === account.id && (
-                            <button
-                              type="button"
-                              className={styles.miniBtn}
-                              onClick={() =>
-                                deleteMessage(m.id).then(
-                                  () =>
-                                    void qc.invalidateQueries({
-                                      queryKey: ['chat', 'msgs', activeId],
-                                    }),
-                                )
-                              }
-                            >
-                              Delete
-                            </button>
-                          )}
-                        </div>
-                      )}
-                    </article>
+                  {[
+                    'ALL',
+                    'UNREAD',
+                    'IMPORTANT',
+                    'STARRED',
+                    'PERSONAL',
+                    'PROFESSIONAL',
+                    'WORKROOM',
+                    'ARCHIVED',
+                  ].map((f) => (
+                    <option key={f} value={f}>
+                      {f}
+                    </option>
                   ))}
-                  {typingUser && <p className={styles.muted}>{typingUser}</p>}
-                </div>
-
-                <form
-                  className={styles.row}
-                  onSubmit={(e: FormEvent) => {
-                    e.preventDefault();
-                    if (draft.trim()) sendMut.mutate();
-                  }}
-                >
-                  <input
-                    className={styles.input}
-                    style={{ flex: 1 }}
-                    placeholder="Write a message…"
-                    value={draft}
-                    onChange={(e) => {
-                      setDraft(e.target.value);
-                      void emitTyping(activeId).catch(() => undefined);
-                    }}
-                  />
-                  <label className={styles.miniBtn} style={{ cursor: 'pointer' }}>
-                    Attach
-                    <input type="file" hidden onChange={handleFile} />
-                  </label>
-                  <Button type="submit" disabled={sendMut.isPending || !draft.trim()}>
-                    Send
-                  </Button>
-                </form>
-              </>
-            )}
-          </main>
-
-          {/* Column 3: Context-Aware Panel */}
-          <aside className={styles.pane}>
-            <h3>Context & Details</h3>
-            {detail.data?.context && (
-              <div className={styles.box}>
-                <span className={styles.badge}>{detail.data.context.module}</span>
-                <strong>{detail.data.context.title}</strong>
-                {detail.data.context.status && (
-                  <p className={styles.muted}>Status: {detail.data.context.status}</p>
-                )}
-                {detail.data.context.url && (
-                  <Link to={detail.data.context.url} className={styles.miniBtn}>
-                    Open Source Record
-                  </Link>
-                )}
+                </select>
               </div>
-            )}
-
-            {detail.data && (
-              <div className={styles.box}>
-                <strong>Members ({detail.data.members.length})</strong>
-                {detail.data.members.map((m) => (
-                  <div key={m.userId} className={styles.row}>
-                    <span>{m.displayName}</span>
-                    <span className={styles.badge}>{m.memberRole}</span>
-                    {m.badges.map((b) => (
-                      <span key={b} className={styles.badge}>
-                        {b}
-                      </span>
-                    ))}
-                  </div>
-                ))}
-              </div>
-            )}
-
-            {detail.data?.kind === 'WORKROOM' && (
-              <div className={styles.box}>
-                <strong>Workroom Tasks</strong>
-                {detail.data.tasks.map((t) => (
-                  <div key={t.id} className={styles.row}>
-                    <span>{t.title}</span>
-                    <button
-                      type="button"
-                      className={styles.miniBtn}
-                      onClick={() =>
-                        updateWorkroomTask(
-                          t.id,
-                          t.status === 'COMPLETED' ? 'OPEN' : 'COMPLETED',
-                        ).then(
-                          () => void qc.invalidateQueries({ queryKey: ['chat', 'conv', activeId] }),
-                        )
-                      }
-                    >
-                      {t.status}
-                    </button>
-                  </div>
-                ))}
+              <form
+                className={styles.box}
+                onSubmit={(e: FormEvent) => {
+                  e.preventDefault();
+                  if (newSpaceTitle.trim()) createSpace.mutate();
+                }}
+              >
+                <input
+                  className={styles.input}
+                  placeholder="New group / workroom / channel…"
+                  value={newSpaceTitle}
+                  onChange={(e) => setNewSpaceTitle(e.target.value)}
+                />
                 <div className={styles.row}>
-                  <input
-                    className={styles.input}
-                    placeholder="New task"
-                    value={newTaskTitle}
-                    onChange={(e) => setNewTaskTitle(e.target.value)}
-                  />
-                  <button
-                    type="button"
-                    className={styles.miniBtn}
-                    onClick={() => {
-                      if (!newTaskTitle.trim()) return;
-                      createWorkroomTask(activeId, newTaskTitle).then(() => {
-                        setNewTaskTitle('');
-                        void qc.invalidateQueries({ queryKey: ['chat', 'conv', activeId] });
-                      });
-                    }}
-                  >
-                    Add
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {detail.data?.polls.map((p) => (
-              <div key={p.id} className={styles.box}>
-                <strong>Poll: {p.question}</strong>
-                {p.options.map((opt, idx) => (
-                  <button
-                    key={opt}
-                    type="button"
-                    className={styles.miniBtn}
-                    onClick={() =>
-                      votePoll(p.id, idx).then((r) =>
-                        setNotice(`Vote recorded (${r.totalVotes} total).`),
-                      )
+                  <select
+                    className={styles.select}
+                    value={newSpaceKind}
+                    onChange={(e) =>
+                      setNewSpaceKind(e.target.value as 'GROUP' | 'WORKROOM' | 'CHANNEL')
                     }
                   >
-                    {opt}
-                  </button>
-                ))}
-              </div>
-            ))}
+                    <option value="GROUP">Group</option>
+                    <option value="WORKROOM">Workroom</option>
+                    <option value="CHANNEL">Channel</option>
+                  </select>
+                  <Button type="submit" variant="secondary">
+                    Create
+                  </Button>
+                </div>
+              </form>
 
-            {activeId && (
-              <div className={styles.box}>
-                <strong>Action Messages</strong>
-                {detail.data?.actions.map((a) => (
-                  <div key={a.id} className={styles.row}>
-                    <span>
-                      {a.title} ({a.status})
-                    </span>
-                    {a.status === 'PENDING' && (
+              {convs.data?.requests && convs.data.requests.length > 0 && (
+                <div className={styles.box}>
+                  <strong>Message Requests ({convs.data.requests.length})</strong>
+                  {convs.data.requests.map((r) => (
+                    <div key={r.id} className={styles.row}>
+                      <span>{r.title}</span>
+                      <button
+                        type="button"
+                        className={styles.miniBtn}
+                        onClick={() => reqMut.mutate({ id: r.id, d: 'ACCEPTED' })}
+                      >
+                        Accept
+                      </button>
+                      <button
+                        type="button"
+                        className={styles.miniBtn}
+                        onClick={() => reqMut.mutate({ id: r.id, d: 'DECLINED' })}
+                      >
+                        Decline
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <ul className={styles.list}>
+                {convs.data?.items.map((c) => (
+                  <li key={c.id}>
+                    <button
+                      type="button"
+                      className={`${styles.convItem} ${c.id === activeId ? styles.convSelected : ''}`}
+                      onClick={() => openThread(c.id)}
+                    >
+                      <div className={styles.row}>
+                        <strong>{c.title}</strong>
+                        <span className={styles.badge}>{c.kind}</span>
+                        {c.unreadCount > 0 && (
+                          <span className={`${styles.badge} ${styles.badgeOk}`}>
+                            {c.unreadCount}
+                          </span>
+                        )}
+                      </div>
+                      {c.context && (
+                        <span className={styles.muted}>Linked: {c.context.module}</span>
+                      )}
+                      <span className={styles.muted}>
+                        {c.lastMessagePreview ?? 'No messages yet.'}
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+
+            {/* Column 2: Active Message Thread */}
+            <main className={styles.pane}>
+              {!activeId ? (
+                <p className={styles.muted}>
+                  Select or create a conversation to start communicating.
+                </p>
+              ) : (
+                <>
+                  <div className={styles.top}>
+                    <div>
+                      <h2 style={{ margin: 0 }}>{detail.data?.title ?? 'Direct Message'}</h2>
+                      {detail.data?.description && (
+                        <p className={styles.muted}>{detail.data.description}</p>
+                      )}
+                    </div>
+                    <div className={styles.row}>
                       <button
                         type="button"
                         className={styles.miniBtn}
                         onClick={() =>
-                          respondActionMessage(a.id, 'ACCEPTED').then(
+                          startCallSession(activeId, 'AUDIO').then((r) => setNotice(r.mediaNotice))
+                        }
+                      >
+                        Audio Call
+                      </button>
+                      <button
+                        type="button"
+                        className={styles.miniBtn}
+                        onClick={() =>
+                          updateConversationPrefs(activeId, {
+                            isImportant: !detail.data?.myPrefs.isImportant,
+                          }).then(() => void qc.invalidateQueries({ queryKey: ['chat'] }))
+                        }
+                      >
+                        {detail.data?.myPrefs.isImportant ? 'Unmark Important' : 'Important'}
+                      </button>
+                      <button
+                        type="button"
+                        className={styles.miniBtn}
+                        onClick={() =>
+                          updateConversationPrefs(activeId, {
+                            isStarred: !detail.data?.myPrefs.isStarred,
+                          }).then(() => void qc.invalidateQueries({ queryKey: ['chat'] }))
+                        }
+                      >
+                        {detail.data?.myPrefs.isStarred ? 'Unstar' : 'Star'}
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className={styles.messages}>
+                    {messages.data?.items.map((m) => (
+                      <article
+                        key={m.id}
+                        className={`${styles.bubble} ${m.senderId === account.id ? styles.bubbleMine : ''}`}
+                      >
+                        <div className={styles.row}>
+                          <strong>{m.senderName}</strong>
+                          <span className={styles.muted}>
+                            {new Date(m.createdAt).toLocaleTimeString()}
+                          </span>
+                          {m.editedAt && <span className={styles.badge}>Edited</span>}
+                          {m.pinned && <span className={styles.badge}>Pinned</span>}
+                          {m.messageType !== 'TEXT' && (
+                            <span className={styles.badge}>{m.messageType}</span>
+                          )}
+                        </div>
+                        {m.deleted ? (
+                          <p className={styles.muted}>
+                            <em>Message deleted</em>
+                          </p>
+                        ) : (
+                          <p style={{ margin: 0 }}>{m.body}</p>
+                        )}
+                        {m.attachments.map((a) => (
+                          <a
+                            key={a.id}
+                            href={`/api/v1/chat/files/${a.id}/download`}
+                            className={styles.miniBtn}
+                          >
+                            📎 {a.originalName}
+                          </a>
+                        ))}
+                        {!m.deleted && (
+                          <div className={styles.row}>
+                            {m.reactions.map((rx) => (
+                              <button
+                                key={rx.emoji}
+                                type="button"
+                                className={styles.miniBtn}
+                                onClick={() =>
+                                  toggleMessageReaction(m.id, rx.emoji).then(
+                                    () =>
+                                      void qc.invalidateQueries({
+                                        queryKey: ['chat', 'msgs', activeId],
+                                      }),
+                                  )
+                                }
+                              >
+                                {rx.emoji} {rx.count}
+                              </button>
+                            ))}
+                            <button
+                              type="button"
+                              className={styles.miniBtn}
+                              onClick={() =>
+                                toggleMessageReaction(m.id, '👍').then(
+                                  () =>
+                                    void qc.invalidateQueries({
+                                      queryKey: ['chat', 'msgs', activeId],
+                                    }),
+                                )
+                              }
+                            >
+                              +👍
+                            </button>
+                            <button
+                              type="button"
+                              className={styles.miniBtn}
+                              onClick={() =>
+                                toggleMessagePin(m.id).then(
+                                  () => void qc.invalidateQueries({ queryKey: ['chat'] }),
+                                )
+                              }
+                            >
+                              Pin
+                            </button>
+                            <button
+                              type="button"
+                              className={styles.miniBtn}
+                              onClick={() =>
+                                toggleMessageSave(m.id).then(
+                                  () => void qc.invalidateQueries({ queryKey: ['chat', 'saved'] }),
+                                )
+                              }
+                            >
+                              Save
+                            </button>
+                            {m.senderId === account.id && (
+                              <button
+                                type="button"
+                                className={styles.miniBtn}
+                                onClick={() =>
+                                  deleteMessage(m.id).then(
+                                    () =>
+                                      void qc.invalidateQueries({
+                                        queryKey: ['chat', 'msgs', activeId],
+                                      }),
+                                  )
+                                }
+                              >
+                                Delete
+                              </button>
+                            )}
+                          </div>
+                        )}
+                      </article>
+                    ))}
+                    {typingUser && <p className={styles.muted}>{typingUser}</p>}
+                  </div>
+
+                  <form
+                    className={styles.row}
+                    onSubmit={(e: FormEvent) => {
+                      e.preventDefault();
+                      if (draft.trim()) sendMut.mutate();
+                    }}
+                  >
+                    <input
+                      className={styles.input}
+                      style={{ flex: 1 }}
+                      placeholder="Write a message…"
+                      value={draft}
+                      onChange={(e) => {
+                        setDraft(e.target.value);
+                        void emitTyping(activeId).catch(() => undefined);
+                      }}
+                    />
+                    <label className={styles.miniBtn} style={{ cursor: 'pointer' }}>
+                      Attach
+                      <input type="file" hidden onChange={handleFile} />
+                    </label>
+                    <Button type="submit" disabled={sendMut.isPending || !draft.trim()}>
+                      Send
+                    </Button>
+                  </form>
+                </>
+              )}
+            </main>
+
+            {/* Column 3: Context-Aware Panel */}
+            <aside className={styles.pane}>
+              <h3>Context & Details</h3>
+              {detail.data?.context && (
+                <div className={styles.box}>
+                  <span className={styles.badge}>{detail.data.context.module}</span>
+                  <strong>{detail.data.context.title}</strong>
+                  {detail.data.context.status && (
+                    <p className={styles.muted}>Status: {detail.data.context.status}</p>
+                  )}
+                  {detail.data.context.url && (
+                    <Link to={detail.data.context.url} className={styles.miniBtn}>
+                      Open Source Record
+                    </Link>
+                  )}
+                </div>
+              )}
+
+              {detail.data && (
+                <div className={styles.box}>
+                  <strong>Members ({detail.data.members.length})</strong>
+                  {detail.data.members.map((m) => (
+                    <div key={m.userId} className={styles.row}>
+                      <span>{m.displayName}</span>
+                      <span className={styles.badge}>{m.memberRole}</span>
+                      {m.badges.map((b) => (
+                        <span key={b} className={styles.badge}>
+                          {b}
+                        </span>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {detail.data?.kind === 'WORKROOM' && (
+                <div className={styles.box}>
+                  <strong>Workroom Tasks</strong>
+                  {detail.data.tasks.map((t) => (
+                    <div key={t.id} className={styles.row}>
+                      <span>{t.title}</span>
+                      <button
+                        type="button"
+                        className={styles.miniBtn}
+                        onClick={() =>
+                          updateWorkroomTask(
+                            t.id,
+                            t.status === 'COMPLETED' ? 'OPEN' : 'COMPLETED',
+                          ).then(
                             () =>
                               void qc.invalidateQueries({ queryKey: ['chat', 'conv', activeId] }),
                           )
                         }
                       >
-                        Accept
+                        {t.status}
                       </button>
-                    )}
+                    </div>
+                  ))}
+                  <div className={styles.row}>
+                    <input
+                      className={styles.input}
+                      placeholder="New task"
+                      value={newTaskTitle}
+                      onChange={(e) => setNewTaskTitle(e.target.value)}
+                    />
+                    <button
+                      type="button"
+                      className={styles.miniBtn}
+                      onClick={() => {
+                        if (!newTaskTitle.trim()) return;
+                        createWorkroomTask(activeId, newTaskTitle).then(() => {
+                          setNewTaskTitle('');
+                          void qc.invalidateQueries({ queryKey: ['chat', 'conv', activeId] });
+                        });
+                      }}
+                    >
+                      Add
+                    </button>
                   </div>
-                ))}
-                <div className={styles.row}>
-                  <input
-                    className={styles.input}
-                    placeholder="Send approval/task…"
-                    value={newActionTitle}
-                    onChange={(e) => setNewActionTitle(e.target.value)}
-                  />
-                  <button
-                    type="button"
-                    className={styles.miniBtn}
-                    onClick={() => {
-                      if (!newActionTitle.trim()) return;
-                      createActionMessage(activeId, {
-                        actionType: 'APPROVAL',
-                        title: newActionTitle,
-                      }).then(() => {
-                        setNewActionTitle('');
-                        void qc.invalidateQueries({ queryKey: ['chat'] });
-                      });
-                    }}
-                  >
-                    Send
-                  </button>
                 </div>
-              </div>
-            )}
-          </aside>
-        </div>
-      )}
+              )}
 
-      {tab === 'channels' && <ChatChannelsPanel onOpen={openThread} />}
-      {tab === 'meetings' && <ChatMeetingsAndCallsPanel />}
-      {tab === 'vault' && <ChatVaultPanel onOpen={openThread} />}
-      {tab === 'saved' && <ChatSavedAndSearchPanel onOpen={openThread} />}
-      {tab === 'settings' && <ChatSettingsPanel />}
-      {tab === 'admin' && isMod && <ChatAdminModerationPanel />}
+              {detail.data?.polls.map((p) => (
+                <div key={p.id} className={styles.box}>
+                  <strong>Poll: {p.question}</strong>
+                  {p.options.map((opt, idx) => (
+                    <button
+                      key={opt}
+                      type="button"
+                      className={styles.miniBtn}
+                      onClick={() =>
+                        votePoll(p.id, idx).then((r) =>
+                          setNotice(`Vote recorded (${r.totalVotes} total).`),
+                        )
+                      }
+                    >
+                      {opt}
+                    </button>
+                  ))}
+                </div>
+              ))}
+
+              {activeId && (
+                <div className={styles.box}>
+                  <strong>Action Messages</strong>
+                  {detail.data?.actions.map((a) => (
+                    <div key={a.id} className={styles.row}>
+                      <span>
+                        {a.title} ({a.status})
+                      </span>
+                      {a.status === 'PENDING' && (
+                        <button
+                          type="button"
+                          className={styles.miniBtn}
+                          onClick={() =>
+                            respondActionMessage(a.id, 'ACCEPTED').then(
+                              () =>
+                                void qc.invalidateQueries({ queryKey: ['chat', 'conv', activeId] }),
+                            )
+                          }
+                        >
+                          Accept
+                        </button>
+                      )}
+                    </div>
+                  ))}
+                  <div className={styles.row}>
+                    <input
+                      className={styles.input}
+                      placeholder="Send approval/task…"
+                      value={newActionTitle}
+                      onChange={(e) => setNewActionTitle(e.target.value)}
+                    />
+                    <button
+                      type="button"
+                      className={styles.miniBtn}
+                      onClick={() => {
+                        if (!newActionTitle.trim()) return;
+                        createActionMessage(activeId, {
+                          actionType: 'APPROVAL',
+                          title: newActionTitle,
+                        }).then(() => {
+                          setNewActionTitle('');
+                          void qc.invalidateQueries({ queryKey: ['chat'] });
+                        });
+                      }}
+                    >
+                      Send
+                    </button>
+                  </div>
+                </div>
+              )}
+            </aside>
+          </div>
+        )}
+
+        {tab === 'channels' && <ChatChannelsPanel onOpen={openThread} />}
+        {tab === 'meetings' && <ChatMeetingsAndCallsPanel />}
+        {tab === 'vault' && <ChatVaultPanel onOpen={openThread} />}
+        {tab === 'saved' && <ChatSavedAndSearchPanel onOpen={openThread} />}
+        {tab === 'settings' && <ChatSettingsPanel />}
+        {tab === 'admin' && isMod && <ChatAdminModerationPanel />}
+      </div>
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import { QueryClientProvider } from '@tanstack/react-query';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { createMemoryRouter } from 'react-router';
 import { RouterProvider } from 'react-router/dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -67,9 +67,10 @@ describe('U CHAT workspace UI', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Unified Communication Workspace' }),
     ).toBeInTheDocument();
-    expect(screen.getByText(/Zero AI/)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Calls & Meetings' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'File Vault' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Channels' })).toBeInTheDocument();
+    expect(screen.getAllByText(/Zero AI/).length).toBeGreaterThanOrEqual(1);
+    const nav = screen.getByRole('navigation', { name: 'U CHAT navigation' });
+    expect(within(nav).getByRole('button', { name: 'Calls & Meetings' })).toBeInTheDocument();
+    expect(within(nav).getByRole('button', { name: 'File Vault' })).toBeInTheDocument();
+    expect(within(nav).getByRole('button', { name: 'Channels' })).toBeInTheDocument();
   });
 });

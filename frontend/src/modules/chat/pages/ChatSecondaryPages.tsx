@@ -369,7 +369,7 @@ export function ChatAdminModerationPanel() {
   });
 
   return (
-    <div className={styles.shell}>
+    <div className={styles.contentCol}>
       {overview.data && (
         <section className={styles.pane}>
           <h2>U CHAT Administration (Aggregate Only)</h2>

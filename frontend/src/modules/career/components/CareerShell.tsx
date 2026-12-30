@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link, NavLink } from 'react-router';
+import { JobsIcon } from '../../../design-system/Icons';
 import { useAccount } from '../../identity';
 import styles from './CareerShell.module.css';
 
@@ -66,31 +67,30 @@ export function CareerShell({
       : workspace === 'admin'
         ? styles.adminActive
         : styles.navLinkActive;
-  const eyebrowClass =
+  const workspaceLabel =
     workspace === 'employer'
-      ? `${styles.eyebrow} ${styles.employerEyebrow}`
+      ? 'Employer & Recruiter'
       : workspace === 'admin'
-        ? `${styles.eyebrow} ${styles.adminEyebrow}`
-        : styles.eyebrow;
-  const eyebrowText =
-    workspace === 'employer'
-      ? 'U CAREER · Employer & Recruiter Workspace'
-      : workspace === 'admin'
-        ? 'U CAREER · Platform Administration'
-        : 'U CAREER · Beyond Jobs. Towards Your Future.';
+        ? 'Administration'
+        : 'Candidate';
 
   return (
     <div className={styles.shell}>
       <title>{`${title} – U CAREER`}</title>
-      <header className={styles.header}>
-        <div className={styles.headerTop}>
-          <div>
-            <span className={eyebrowClass}>{eyebrowText}</span>
-            <h1 className={styles.title}>{title}</h1>
-            {subtitle && <p className={styles.tagline}>{subtitle}</p>}
+
+      <aside className={styles.rail} aria-label="U CAREER sidebar">
+        <div className={styles.railHead}>
+          <span className={styles.iconBadge}>
+            <JobsIcon width={19} height={19} />
+          </span>
+          <div className={styles.railTitle}>
+            <span className={styles.moduleName}>U CAREER</span>
+            <span className={styles.moduleCat}>{workspaceLabel}</span>
           </div>
+        </div>
+
+        {(workspace !== 'candidate' || canEmployer || canAdmin) && (
           <div className={styles.switcherLinks}>
-            {action}
             {workspace !== 'candidate' && (
               <Link to="/jobs" className={styles.switchLink}>
                 Candidate
@@ -107,7 +107,7 @@ export function CareerShell({
               </Link>
             )}
           </div>
-        </div>
+        )}
 
         <nav className={styles.nav} aria-label={`${workspace} workspace navigation`}>
           {navItems.map((item) => (
@@ -123,9 +123,34 @@ export function CareerShell({
             </NavLink>
           ))}
         </nav>
-      </header>
+      </aside>
 
-      <div className={styles.content}>{children}</div>
+      <div className={styles.content}>
+        <header className={styles.pageHead}>
+          <div className={styles.headingText}>
+            <h1 className={styles.title}>{title}</h1>
+            {subtitle && <p className={styles.tagline}>{subtitle}</p>}
+          </div>
+          {action && <div className={styles.action}>{action}</div>}
+        </header>
+
+        <div className={styles.mobileTabs} role="group" aria-label="U CAREER sections">
+          {navItems.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.end}
+              className={({ isActive }) =>
+                isActive ? `${styles.mobileTab} ${activeClass}` : styles.mobileTab
+              }
+            >
+              {item.label}
+            </NavLink>
+          ))}
+        </div>
+
+        {children}
+      </div>
     </div>
   );
 }
