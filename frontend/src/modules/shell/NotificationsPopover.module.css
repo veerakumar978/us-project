@@ -1,0 +1,67 @@
+.wrap {
+  position: relative;
+}
+
+.bell {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid rgba(18, 35, 61, 0.14);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--color-secondary);
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.bell:hover,
+.bell[aria-expanded='true'] {
+  background: var(--color-primary-tint);
+  border-color: rgba(6, 98, 110, 0.28);
+  color: var(--color-primary-strong);
+}
+
+.popover {
+  position: absolute;
+  top: calc(100% + 0.65rem);
+  right: 0;
+  z-index: 50;
+  display: grid;
+  gap: var(--space-3);
+  width: min(21rem, calc(100vw - 2rem));
+  padding: var(--space-4);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-panel);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: 0 24px 48px -18px rgba(16, 33, 58, 0.34);
+  outline: 1px solid var(--glass-border-outer);
+  outline-offset: -1px;
+  animation: glassRise 180ms var(--ease-glass);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-secondary);
+  font: var(--text-button);
+}
+
+.empty {
+  color: var(--color-secondary);
+  font: var(--text-label);
+}
+
+.note {
+  color: var(--color-text-secondary);
+  font: var(--text-small);
+}

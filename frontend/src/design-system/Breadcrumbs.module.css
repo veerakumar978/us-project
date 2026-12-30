@@ -1,0 +1,40 @@
+.nav {
+  font: var(--text-small);
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--color-text-secondary);
+}
+
+.item a {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.item a:hover {
+  text-decoration: underline;
+}
+
+.item span[aria-current='page'] {
+  color: var(--color-secondary);
+  font-weight: 600;
+}
+
+.sep {
+  color: var(--color-text-secondary);
+  opacity: 0.65;
+}

@@ -81,14 +81,24 @@ const refusal = (code: string, message: string, fieldErrors: unknown[] = []) => 
 beforeEach(() => setCsrfToken(undefined));
 
 describe('page protection', () => {
-  it.each(['/profile', '/profile/edit', '/account', '/people/x', '/onboarding', '/verify'])(
-    'sends a visitor from %s to sign-in',
-    async (path) => {
-      const { router } = open(path, null);
-      expect(await heading('Sign in')).toBeInTheDocument();
-      expect(router.state.location.pathname).toBe('/sign-in');
-    },
-  );
+  it.each([
+    '/dashboard',
+    '/profile',
+    '/profile/edit',
+    '/account',
+    '/people/x',
+    '/onboarding',
+    '/verify',
+    '/connect',
+    '/freelancing',
+    '/learn',
+    '/jobs',
+    '/chat',
+  ])('sends a visitor from %s to sign-in', async (path) => {
+    const { router } = open(path, null);
+    expect(await heading('Sign in')).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe('/sign-in');
+  });
 
   it('returns to the requested page after sign-in', async () => {
     const { router } = open('/account', null, {

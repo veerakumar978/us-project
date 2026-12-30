@@ -42,7 +42,7 @@ export function OnboardingPage() {
   };
   const finish = async () => {
     const updated = await completeOnboardingStep(step);
-    if (step === STEPS.length) await navigate('/profile', { replace: true });
+    if (step === STEPS.length) await navigate('/dashboard', { replace: true });
     else show(step + 1);
     updateAccount(client, updated);
   };

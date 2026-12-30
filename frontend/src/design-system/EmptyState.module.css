@@ -1,0 +1,39 @@
+.empty {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: 1px dashed rgba(6, 98, 110, 0.28);
+  border-radius: var(--radius-control);
+  background: rgba(255, 255, 255, 0.56);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 13px;
+  background: var(--color-primary-tint);
+  color: var(--color-primary-strong);
+}
+
+.copy {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.copy h3 {
+  font: var(--text-button);
+  color: var(--color-secondary);
+}
+
+.copy p {
+  color: var(--color-text-secondary);
+  font: var(--text-small);
+  max-width: 38rem;
+}
+
+.action {
+  padding-top: var(--space-1);
+}

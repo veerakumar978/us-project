@@ -89,8 +89,8 @@ export function LandingPage() {
           </p>
           <Actions>
             {user ? (
-              <ButtonLink to="/profile">
-                Go to my profile
+              <ButtonLink to="/dashboard">
+                Go to dashboard
                 <ArrowRightIcon width={17} height={17} />
               </ButtonLink>
             ) : (

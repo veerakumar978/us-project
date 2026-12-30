@@ -5,11 +5,11 @@ import type { Account } from '../../../shared/api/identity';
 import { AccountContext } from './accountContext';
 import { useSession } from './session';
 
-/** Where a person belongs after signing in. Step 9 replaces the profile with the dashboard. */
+/** Where a person belongs after signing in. */
 function homeOf(account: Account, wanted?: string): string {
   if (account.status === 'PENDING_VERIFICATION') return '/verify';
   if (account.onboardingStep) return '/onboarding';
-  return wanted ?? '/profile';
+  return wanted ?? '/dashboard';
 }
 
 function Waiting({ session }: { session: ReturnType<typeof useSession> }) {
