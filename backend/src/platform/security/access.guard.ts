@@ -12,6 +12,14 @@ import {
   rememberActor,
 } from './access.js';
 
+const MODULE_PREFIX_MAP: [string, string][] = [
+  ['/api/v1/connect', 'connect'],
+  ['/api/v1/freelance', 'freelancing'],
+  ['/api/v1/learn', 'learn'],
+  ['/api/v1/career', 'jobs'],
+  ['/api/v1/chat', 'chat'],
+];
+
 /** Runs before every endpoint. An endpoint without a rule is refused, so none is open by mistake. */
 @Injectable()
 export class AccessGuard implements CanActivate {
@@ -36,6 +44,24 @@ export class AccessGuard implements CanActivate {
 
     if (actor.status !== 'ACTIVE') {
       throw new AppError(403, 'VERIFICATION_REQUIRED', 'Verify your account to continue.');
+    }
+    const reqPath = request.path || request.originalUrl || '';
+    const moduleMatch = MODULE_PREFIX_MAP.find(
+      ([prefix]) => reqPath === prefix || reqPath.startsWith(`${prefix}/`),
+    );
+    if (moduleMatch) {
+      const plan = await this.database
+        .selectFrom('identity.user_plan')
+        .select(['plan_type', 'allowed_modules'])
+        .where('user_id', '=', actor.userId)
+        .executeTakeFirst();
+      if (plan?.plan_type === 'INDIVIDUAL' && !plan.allowed_modules.includes(moduleMatch[1])) {
+        throw new AppError(
+          403,
+          'MODULE_LOCKED',
+          'This module is locked on your current plan. Purchase Universal Access ($10) to unlock all modules.',
+        );
+      }
     }
     if (rule?.kind !== 'permission' || !actor.permissions.has(rule.permission)) {
       await recordAudit(this.database, {

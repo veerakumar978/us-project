@@ -130,6 +130,10 @@
   flex: none;
 }
 
+.moduleLocked {
+  opacity: 0.56;
+}
+
 .links {
   display: flex;
   flex: none;

@@ -75,6 +75,14 @@ export interface DatabaseTables {
     workspace: Generated<string>;
     onboarding_step: Generated<number>;
   };
+  'identity.user_plan': {
+    user_id: string;
+    plan_type: 'UNIVERSAL' | 'INDIVIDUAL';
+    allowed_modules: string[];
+    price_cents: number;
+    is_simulated: Generated<boolean>;
+    created_at: CreatedAt;
+  };
   'platform.rate_limit_attempt': {
     id: Generated<string>;
     key_hash: string;

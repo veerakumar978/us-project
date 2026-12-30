@@ -17,6 +17,8 @@ export interface Role {
   name: string;
 }
 
+export type PlanModuleId = 'connect' | 'freelancing' | 'learn' | 'jobs' | 'chat';
+
 export interface Account {
   id: string;
   email: string;
@@ -30,6 +32,25 @@ export interface Account {
   workspace: Workspace;
   /** Null when onboarding is finished. */
   onboardingStep: 1 | 2 | 3 | null;
+  planType?: 'UNIVERSAL' | 'INDIVIDUAL';
+  allowedModules?: PlanModuleId[];
+}
+
+export function hasModuleAccess(account: Account | null | undefined, mod: PlanModuleId): boolean {
+  if (!account) return false;
+  if (!account.allowedModules || account.planType !== 'INDIVIDUAL') return true;
+  return account.allowedModules.includes(mod);
+}
+
+export interface PlanCheckoutResult {
+  userId: string;
+  email: string;
+  password: string;
+  planType: 'UNIVERSAL' | 'INDIVIDUAL';
+  allowedModules: PlanModuleId[];
+  priceCents: number;
+  priceLabel: string;
+  simulated: true;
 }
 
 export interface Session {
@@ -113,6 +134,11 @@ export const addRole = (role: RoleCode) =>
   apiRequest<Account>('/me/roles', { method: 'POST', body: { role } });
 export const openWorkspace = (workspace: Workspace) =>
   apiRequest<Account>('/me/workspace', { method: 'PUT', body: { workspace } });
+
+export const checkoutPlan = (body: {
+  planType: 'UNIVERSAL' | 'INDIVIDUAL';
+  modules?: PlanModuleId[];
+}) => apiRequest<PlanCheckoutResult>('/plans/checkout', { method: 'POST', body });
 
 const list = <T>(name: string) =>
   apiRequest<{ items: T[] }>(`/reference/${name}`).then(({ items }) => items);

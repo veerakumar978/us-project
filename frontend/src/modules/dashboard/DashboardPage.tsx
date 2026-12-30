@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { Lock } from 'lucide-react';
 import { Link } from 'react-router';
 import { ButtonLink } from '../../design-system/ButtonLink';
 import { EmptyState } from '../../design-system/EmptyState';
@@ -13,7 +14,7 @@ import { Message } from '../../design-system/Message';
 import { CountUp, FadeContent } from '../../design-system/motion';
 import { Actions, Panel } from '../../design-system/Page';
 import { Skeleton } from '../../design-system/Skeleton';
-import type { OwnProfile } from '../../shared/api/identity';
+import { hasModuleAccess, type OwnProfile } from '../../shared/api/identity';
 import { useAccount, WORKSPACE_NAMES } from '../identity';
 import { ownProfileQuery } from '../identity/session/session';
 import { getQuickActions, MODULES } from '../shell';
@@ -164,26 +165,39 @@ export function DashboardPage() {
         </div>
 
         <ul className={styles.bento}>
-          {MODULES.map(({ id, name, path, description, icon: Icon, accent, buildOrder }) => (
-            <li key={id} className={styles.moduleItem}>
-              <Link to={path} className={styles.moduleCard}>
-                <div className={styles.moduleTop}>
-                  <span className={`${styles.moduleIcon} ${styles[accent]}`}>
-                    <Icon width={20} height={20} />
-                  </span>
-                  <span className={styles.moduleBadge}>{buildOrder}</span>
-                </div>
-                <div className={styles.moduleCopy}>
-                  <h3>{name}</h3>
-                  <p>{description}</p>
-                </div>
-                <div className={styles.moduleFoot}>
-                  <span>Open workspace</span>
-                  <ArrowRightIcon width={15} height={15} className={styles.moduleArrow} />
-                </div>
-              </Link>
-            </li>
-          ))}
+          {MODULES.map(({ id, name, path, description, icon: Icon, accent, buildOrder }) => {
+            const unlocked = hasModuleAccess(account, id);
+            return (
+              <li key={id} className={styles.moduleItem}>
+                <Link
+                  to={path}
+                  className={styles.moduleCard}
+                  style={unlocked ? undefined : { opacity: 0.65 }}
+                >
+                  <div className={styles.moduleTop}>
+                    <span className={`${styles.moduleIcon} ${styles[accent]}`}>
+                      {unlocked ? <Icon width={20} height={20} /> : <Lock size={19} aria-hidden="true" />}
+                    </span>
+                    <span className={styles.moduleBadge}>
+                      {unlocked ? buildOrder : 'Locked'}
+                    </span>
+                  </div>
+                  <div className={styles.moduleCopy}>
+                    <h3>{name}</h3>
+                    <p>
+                      {unlocked
+                        ? description
+                        : 'Not included in your current Individual plan.'}
+                    </p>
+                  </div>
+                  <div className={styles.moduleFoot}>
+                    <span>{unlocked ? 'Open workspace' : 'Locked — Upgrade to Universal'}</span>
+                    <ArrowRightIcon width={15} height={15} className={styles.moduleArrow} />
+                  </div>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       </section>
 

@@ -5,6 +5,7 @@ import { MeController } from './account/me.controller.js';
 import { AuthController } from './auth/auth.controller.js';
 import { AuthService } from './auth/auth.service.js';
 import { DemoVerification } from './auth/verification.js';
+import { PlansController } from './plans/plans.controller.js';
 import { CareerController } from './profile/career.controller.js';
 import { PublicProfileDirectory } from './profile/directory.service.js';
 import { ProfileService } from './profile/profile.service.js';
@@ -18,6 +19,7 @@ import { ReferenceController } from './reference/reference.controller.js';
     MeController,
     UsersController,
     CareerController,
+    PlansController,
     ReferenceController,
   ],
   providers: [

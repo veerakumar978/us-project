@@ -22,6 +22,7 @@ import {
 } from '../../design-system/motion';
 import { Actions } from '../../design-system/Page';
 import { useSession } from '../identity';
+import { CommercialPlans } from './CommercialPlans';
 import styles from './LandingPage.module.css';
 
 const MODULE_CARDS = [
@@ -223,6 +224,8 @@ export function LandingPage() {
           'PostgreSQL Sessions',
         ]}
       />
+
+      <CommercialPlans />
 
       <section className={styles.section} aria-labelledby="modules-heading">
         <div className={styles.sectionHead}>

@@ -1,0 +1,94 @@
+.wrap {
+  display: grid;
+  place-items: center;
+  min-height: 55vh;
+  padding: var(--space-4) 0;
+}
+
+.card {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  max-width: 34rem;
+  width: 100%;
+  padding: var(--space-8) var(--space-6);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-hero);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(238, 243, 255, 0.88) 100%);
+  box-shadow: var(--shadow-glass);
+  text-align: center;
+}
+
+.iconRing {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background: rgba(20, 36, 72, 0.08);
+  color: var(--color-secondary);
+}
+
+.lead {
+  color: var(--color-text-secondary);
+  font: var(--text-body);
+  max-width: 28rem;
+}
+
+.unlockedBox {
+  display: grid;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-4);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.unlockedLabel {
+  color: var(--color-text-secondary);
+  font: var(--text-label);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.chip {
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-tint);
+  color: var(--color-primary-strong);
+  font: 600 0.84rem/1.2 var(--font-family);
+  text-decoration: none;
+}
+
+.chip:hover {
+  background: var(--color-primary-tint-strong);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.signOutBtn {
+  min-height: var(--control-height);
+  padding: 0 var(--space-5);
+  border: 1px solid rgba(20, 36, 72, 0.16);
+  border-radius: var(--radius-pill);
+  background: #ffffff;
+  color: var(--color-secondary);
+  font: var(--text-button);
+  cursor: pointer;
+}
+
+.signOutBtn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}

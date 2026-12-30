@@ -50,6 +50,12 @@ export class AccountService {
       .execute();
     const active = account.status === 'ACTIVE';
     const permissions = active ? permissionsOf(roles.map(({ code }) => code)) : new Set<string>();
+    const plan = await this.database
+      .selectFrom('identity.user_plan')
+      .select(['plan_type', 'allowed_modules'])
+      .where('user_id', '=', userId)
+      .executeTakeFirst();
+    const allModules = ['connect', 'freelancing', 'learn', 'jobs', 'chat'];
     return {
       id: account.id,
       email: account.email,
@@ -63,6 +69,8 @@ export class AccountService {
       workspace: account.workspace,
       onboardingStep:
         account.onboarding_step < ONBOARDING_FINISHED ? account.onboarding_step : null,
+      planType: plan?.plan_type ?? 'UNIVERSAL',
+      allowedModules: plan?.allowed_modules ?? allModules,
     };
   }
 

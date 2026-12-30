@@ -4,6 +4,7 @@ import {
   Briefcase,
   ChevronDown,
   Home,
+  Lock,
   LogOut,
   MessageCircle,
   Search,
@@ -13,6 +14,7 @@ import {
 } from 'lucide-react';
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router';
 import { BrandMark } from '../design-system/Icons';
+import { hasModuleAccess, type PlanModuleId } from '../shared/api/identity';
 import { useSession, useSignOut, WorkspaceSwitcher } from '../modules/identity';
 import { CommandPalette, NotificationsPopover } from '../modules/shell';
 import styles from './Layout.module.css';
@@ -117,13 +119,16 @@ export function Layout() {
               <nav className={styles.modules} aria-label="Modules">
                 {TOP_NAV.map((item) => {
                   const Icon = item.icon;
+                  const locked =
+                    item.id !== 'home' && !hasModuleAccess(user, item.id as PlanModuleId);
                   return (
                     <NavLink
                       key={item.id}
                       to={item.to}
                       end={'end' in item ? item.end : undefined}
-                      className={styles.moduleLink}
-                      aria-label={item.ariaLabel}
+                      className={`${styles.moduleLink} ${locked ? styles.moduleLocked : ''}`}
+                      aria-label={locked ? `${item.ariaLabel} (locked)` : item.ariaLabel}
+                      title={locked ? `${item.ariaLabel} — Locked on your plan` : undefined}
                     >
                       <Icon
                         size={16}
@@ -132,6 +137,7 @@ export function Layout() {
                         aria-hidden="true"
                       />
                       <span>{item.label}</span>
+                      {locked && <Lock size={12} strokeWidth={2.2} aria-hidden="true" />}
                     </NavLink>
                   );
                 })}
@@ -292,15 +298,19 @@ export function Layout() {
         <nav className={styles.bottomDock} aria-label="Modules">
           {DOCK_NAV.map((item) => {
             const Icon = item.icon;
+            const locked = !hasModuleAccess(user, item.id as PlanModuleId);
             return (
               <NavLink
                 key={item.id}
                 to={item.to}
-                className={styles.dockLink}
-                aria-label={item.ariaLabel}
+                className={`${styles.dockLink} ${locked ? styles.moduleLocked : ''}`}
+                aria-label={locked ? `${item.ariaLabel} (locked)` : item.ariaLabel}
               >
                 <Icon size={19} strokeWidth={1.85} aria-hidden="true" />
-                <span>{item.id === 'freelancing' ? 'Work' : item.label}</span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.15rem' }}>
+                  {item.id === 'freelancing' ? 'Work' : item.label}
+                  {locked && <Lock size={10} strokeWidth={2.3} aria-hidden="true" />}
+                </span>
               </NavLink>
             );
           })}
