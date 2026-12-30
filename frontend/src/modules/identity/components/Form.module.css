@@ -5,7 +5,7 @@
 
 .note {
   padding: var(--space-3) var(--space-4);
-  border: 1px solid rgba(18, 35, 61, 0.08);
+  border: 1px solid rgba(20, 36, 72, 0.08);
   border-radius: var(--radius-control);
   background: rgba(255, 255, 255, 0.56);
   color: var(--color-text-secondary);
@@ -121,8 +121,8 @@
 
 .role:has(input:checked) {
   border-color: var(--color-primary);
-  background: rgba(14, 141, 158, 0.1);
-  box-shadow: 0 10px 24px -18px rgba(6, 98, 110, 0.45);
+  background: rgba(23, 101, 232, 0.1);
+  box-shadow: 0 10px 24px -18px rgba(23, 101, 232, 0.45);
 }
 
 .role input {
@@ -164,9 +164,9 @@
 }
 
 .steps [aria-current] {
-  background: linear-gradient(135deg, #0a8393 0%, var(--color-primary) 100%);
+  background: linear-gradient(135deg, #2573f3 0%, var(--color-primary) 100%);
   color: var(--color-on-dark);
-  box-shadow: 0 6px 14px -8px rgba(6, 98, 110, 0.65);
+  box-shadow: 0 6px 14px -8px rgba(23, 101, 232, 0.65);
 }
 
 .switchLink {
@@ -186,12 +186,12 @@
   border-radius: var(--radius-panel);
   background: rgba(255, 255, 255, 0.94);
   backdrop-filter: var(--glass-blur);
-  box-shadow: 0 28px 64px -20px rgba(16, 33, 58, 0.45);
+  box-shadow: 0 28px 64px -20px rgba(20, 36, 72, 0.45);
   color: var(--color-text);
 }
 
 .dialog::backdrop {
-  background: rgba(16, 33, 58, 0.42);
+  background: rgba(20, 36, 72, 0.42);
   backdrop-filter: blur(6px);
 }
 

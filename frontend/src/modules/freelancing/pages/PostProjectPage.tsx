@@ -233,7 +233,7 @@ export function PostProjectPage() {
                       className={`${styles.pill} ${active ? styles.pillTeal : ''}`}
                       style={{
                         cursor: 'pointer',
-                        border: active ? '1px solid #06626e' : '1px solid rgba(18,35,61,0.12)',
+                        border: active ? '1px solid #1765e8' : '1px solid rgba(20,36,72,0.12)',
                       }}
                       onClick={() => toggleSkill(skill.id)}
                     >

@@ -52,7 +52,7 @@
   gap: var(--space-2);
   padding: 0.45rem 0.7rem;
   border-radius: 10px;
-  background: rgba(18, 35, 61, 0.06);
+  background: rgba(20, 36, 72, 0.06);
   color: var(--color-text-secondary);
   font: 500 0.78rem/1.2 var(--font-family);
 }
@@ -92,13 +92,13 @@
 }
 
 .navItem:hover {
-  background: rgba(14, 141, 158, 0.08);
+  background: rgba(23, 101, 232, 0.08);
   color: var(--color-primary-strong);
 }
 
 .navItem[aria-current='page'] {
-  background: linear-gradient(135deg, rgba(14, 141, 158, 0.16) 0%, rgba(14, 141, 158, 0.08) 100%);
-  border-color: rgba(6, 98, 110, 0.22);
+  background: linear-gradient(135deg, rgba(23, 101, 232, 0.16) 0%, rgba(23, 101, 232, 0.08) 100%);
+  border-color: rgba(23, 101, 232, 0.22);
   color: var(--color-primary-strong);
   font-weight: 700;
 }
@@ -183,7 +183,7 @@
   }
 
   .mobileTab[aria-current='page'] {
-    background: linear-gradient(135deg, #0a8393 0%, var(--color-primary) 100%);
+    background: linear-gradient(135deg, #2573f3 0%, var(--color-primary) 100%);
     border-color: transparent;
     color: var(--color-on-dark);
   }

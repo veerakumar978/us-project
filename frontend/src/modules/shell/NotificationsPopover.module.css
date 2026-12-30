@@ -8,7 +8,7 @@
   width: 2.5rem;
   height: 2.5rem;
   padding: 0;
-  border: 1px solid rgba(18, 35, 61, 0.14);
+  border: 1px solid rgba(20, 36, 72, 0.14);
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.72);
   color: var(--color-secondary);
@@ -22,7 +22,7 @@
 .bell:hover,
 .bell[aria-expanded='true'] {
   background: var(--color-primary-tint);
-  border-color: rgba(6, 98, 110, 0.28);
+  border-color: rgba(23, 101, 232, 0.28);
   color: var(--color-primary-strong);
 }
 
@@ -39,7 +39,7 @@
   border-radius: var(--radius-panel);
   background: rgba(255, 255, 255, 0.94);
   backdrop-filter: var(--glass-blur);
-  box-shadow: 0 24px 48px -18px rgba(16, 33, 58, 0.34);
+  box-shadow: 0 24px 48px -18px rgba(20, 36, 72, 0.34);
   outline: 1px solid var(--glass-border-outer);
   outline-offset: -1px;
   animation: glassRise 180ms var(--ease-glass);

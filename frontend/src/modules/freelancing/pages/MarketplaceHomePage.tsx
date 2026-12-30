@@ -167,7 +167,7 @@ export function MarketplaceHomePage() {
 
       <section className={styles.card} aria-labelledby="trust-heading">
         <div className={styles.row}>
-          <ShieldCheck size={20} color="#06626e" aria-hidden="true" />
+          <ShieldCheck size={20} color="#1765e8" aria-hidden="true" />
           <h2 id="trust-heading">Honest POC boundaries</h2>
         </div>
         <p className={styles.muted}>

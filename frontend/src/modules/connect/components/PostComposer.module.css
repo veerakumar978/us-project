@@ -2,10 +2,10 @@
   display: grid;
   gap: var(--space-3);
   padding: var(--space-4) var(--space-5);
-  border: 1px solid rgba(18, 35, 61, 0.1);
+  border: 1px solid rgba(20, 36, 72, 0.1);
   border-radius: 18px;
   background: rgba(255, 255, 255, 0.94);
-  box-shadow: 0 12px 28px -22px rgba(16, 33, 58, 0.3);
+  box-shadow: 0 12px 28px -22px rgba(20, 36, 72, 0.3);
 }
 
 .typeTabs {
@@ -20,7 +20,7 @@
   gap: 0.35rem;
   min-height: 2.15rem;
   padding: 0 var(--space-3);
-  border: 1px solid rgba(18, 35, 61, 0.12);
+  border: 1px solid rgba(20, 36, 72, 0.12);
   border-radius: var(--radius-pill);
   background: rgba(244, 249, 251, 0.8);
   color: var(--color-secondary);
@@ -29,7 +29,7 @@
 }
 
 .activeTab {
-  background: linear-gradient(135deg, #0a8393 0%, var(--color-primary) 100%);
+  background: linear-gradient(135deg, #2573f3 0%, var(--color-primary) 100%);
   border-color: transparent;
   color: #fff;
 }
@@ -46,7 +46,7 @@
   width: 100%;
   min-height: 5.5rem;
   padding: var(--space-3);
-  border: 1px solid rgba(18, 35, 61, 0.18);
+  border: 1px solid rgba(20, 36, 72, 0.18);
   border-radius: 12px;
   background: #ffffff;
   color: var(--color-text);
@@ -75,7 +75,7 @@
   width: 100%;
   min-height: 2.45rem;
   padding: 0 var(--space-3);
-  border: 1px solid rgba(18, 35, 61, 0.18);
+  border: 1px solid rgba(20, 36, 72, 0.18);
   border-radius: 10px;
   background: #ffffff;
   color: var(--color-text);

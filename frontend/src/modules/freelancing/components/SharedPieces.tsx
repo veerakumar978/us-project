@@ -105,7 +105,7 @@ export function PriceCardCompare({
             <ul className={styles.checkList}>
               {pkg.deliverables.map((d) => (
                 <li key={d} className={styles.checkItem}>
-                  <Check size={14} color="#06626e" aria-hidden="true" />
+                  <Check size={14} color="#1765e8" aria-hidden="true" />
                   <span>{d}</span>
                 </li>
               ))}

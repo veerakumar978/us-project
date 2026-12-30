@@ -17,12 +17,12 @@ const base = (props: IconProps): IconProps => ({
 });
 
 export const BrandMark = (props: IconProps) => (
-  <svg viewBox="0 0 32 32" width={28} height={28} aria-hidden="true" focusable="false" {...props}>
+  <svg viewBox="0 0 32 32" width={30} height={30} aria-hidden="true" focusable="false" {...props}>
     <defs>
       <linearGradient id="us-brand-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#0EA5B7" />
-        <stop offset="55%" stopColor="#06626E" />
-        <stop offset="100%" stopColor="#12233D" />
+        <stop offset="0%" stopColor="#2A7BF6" />
+        <stop offset="55%" stopColor="#1765E8" />
+        <stop offset="100%" stopColor="#1748B8" />
       </linearGradient>
     </defs>
     <rect width="32" height="32" rx="9" fill="url(#us-brand-grad)" />
@@ -34,17 +34,17 @@ export const BrandMark = (props: IconProps) => (
       rx="8.25"
       fill="none"
       stroke="#ffffff"
-      strokeOpacity="0.4"
-      strokeWidth="1.5"
+      strokeOpacity="0.38"
+      strokeWidth="1.25"
     />
     <path
-      d="M10 9.5v7.5a6 6 0 0 0 12 0V9.5"
+      d="M10.5 9.5v7.5a5.5 5.5 0 0 0 11 0V9.5"
       fill="none"
       stroke="#ffffff"
-      strokeWidth="3"
+      strokeWidth="3.1"
       strokeLinecap="round"
     />
-    <circle cx="23.5" cy="9.5" r="2.1" fill="#A5F3FC" />
+    <circle cx="22.8" cy="9.2" r="1.9" fill="#DBEAFE" />
   </svg>
 );
 
