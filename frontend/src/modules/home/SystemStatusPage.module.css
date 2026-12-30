@@ -17,7 +17,7 @@
   display: grid;
   gap: var(--space-1);
   padding: var(--space-4);
-  border: 1px solid rgba(18, 35, 61, 0.1);
+  border: 1px solid rgba(20, 36, 72, 0.1);
   border-radius: var(--radius-control);
   background: rgba(255, 255, 255, 0.8);
 }

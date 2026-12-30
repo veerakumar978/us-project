@@ -39,7 +39,24 @@ export async function clearAccounts(): Promise<void> {
   await client.connect();
   try {
     await client.query(
-      'truncate identity.users, platform.session, platform.rate_limit_attempt, platform.audit_event cascade',
+      `truncate chat.moderation_action, chat.report, chat.call_session, chat.meeting,
+        chat.action_message, chat.channel_poll, chat.workroom_activity, chat.workroom_task,
+        chat.attachment, chat.saved_message, chat.message_pin, chat.message_reaction,
+        chat.message, chat.conversation_member, chat.conversation,
+        chat.user_block, chat.user_notification_setting, chat.user_privacy_setting,
+        chat.user_presence,
+        learn.course_enrolment, learn.course, learn.learning_resource,
+        learn.saved_resource, learn.learning_path, learn.project, learn.assessment,
+        learn.certificate, learn.certificate_verification, learn.user_achievement,
+        learn.mentor_booking, learn.mentor_availability, learn.mentor_profile,
+        learn.study_note, learn.revision_card, learn.revision_streak,
+        learn.lab_execution_record, learn.lab_submission, learn.lab_exercise,
+        learn.live_session, learn.community_report, learn.community,
+        learn.career_bridge_setting, learn.organisation, learn.instructor_profile,
+        career.job_application, career.job, career.employer, career.moderation_report,
+        career.verification_review, career.career_roadmap, career.career_scenario,
+        platform.notification, identity.users, platform.session, platform.rate_limit_attempt,
+        platform.audit_event cascade`,
     );
   } finally {
     await client.end();

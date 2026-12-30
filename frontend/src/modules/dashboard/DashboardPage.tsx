@@ -10,6 +10,7 @@ import {
   SparkIcon,
 } from '../../design-system/Icons';
 import { Message } from '../../design-system/Message';
+import { CountUp, FadeContent } from '../../design-system/motion';
 import { Actions, Panel } from '../../design-system/Page';
 import { Skeleton } from '../../design-system/Skeleton';
 import type { OwnProfile } from '../../shared/api/identity';
@@ -70,10 +71,10 @@ export function DashboardPage() {
           </Actions>
         </div>
 
-        <div className={styles.progressCard}>
+        <FadeContent className={styles.progressCard}>
           <div className={styles.progressHead}>
             <span>Profile strength</span>
-            <strong>{progress ? `${progress.percent}%` : '—'}</strong>
+            <strong>{progress ? <CountUp to={progress.percent} suffix="%" /> : '—'}</strong>
           </div>
           {profile.isPending && <Skeleton height="0.65rem" rounded />}
           {profile.isError && (
@@ -110,7 +111,7 @@ export function DashboardPage() {
               )}
             </>
           )}
-        </div>
+        </FadeContent>
       </section>
 
       {account.onboardingStep && (

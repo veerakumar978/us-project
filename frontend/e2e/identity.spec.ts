@@ -45,7 +45,8 @@ test('one person registers, verifies, sets up a profile, edits it and signs out'
   await expectGoodPage(page);
 
   // Leaves after step 1. The next sign-in resumes at step 2.
-  await page.getByRole('button', { name: 'Sign out' }).click();
+  await page.getByRole('button', { name: /Account menu/ }).click();
+  await page.getByRole('menuitem', { name: 'Sign out' }).click();
   await expect(page).toHaveURL('/');
   await signIn(page, email.toUpperCase(), password);
   await expect(page.getByRole('group', { name: 'Step 2 of 3' })).toBeVisible();
@@ -63,7 +64,8 @@ test('one person registers, verifies, sets up a profile, edits it and signs out'
   await expect(page).toHaveURL('/dashboard');
   await expect(page.getByRole('heading', heading('Welcome back, Ana'))).toBeVisible();
   await expectGoodPage(page);
-  await page.getByRole('link', { name: 'My profile', exact: true }).click();
+  await page.getByRole('button', { name: /Account menu/ }).click();
+  await page.getByRole('menuitem', { name: 'My profile' }).click();
   await expect(page).toHaveURL('/profile');
   const main = page.getByRole('main');
   await expect(main).toContainText('Reno, NV');
@@ -85,7 +87,8 @@ test('one person registers, verifies, sets up a profile, edits it and signs out'
   await page.reload();
   await expect(main).toContainText('Second line');
 
-  await page.getByRole('link', { name: 'Account', exact: true }).click();
+  await page.getByRole('button', { name: /Account menu/ }).click();
+  await page.getByRole('menuitem', { name: 'Account' }).click();
   await expectGoodPage(page);
   await page.getByRole('main').getByRole('button', { name: 'Sign out' }).click();
   await expect(page).toHaveURL('/');
@@ -114,9 +117,10 @@ test('one account holds several roles and switches between workspaces', async ({
   await page.getByRole('link', { name: 'U Freelancing' }).first().click();
   await expect(page).toHaveURL('/freelancing');
   const rail = page.getByRole('complementary', { name: 'U Freelancing navigation' });
-  await expect(rail.getByRole('link', { name: 'My projects' })).toBeVisible();
+  await expect(rail.getByRole('link', { name: 'My Projects' })).toBeVisible();
   await expectGoodPage(page);
-  await page.getByRole('link', { name: 'My profile', exact: true }).click();
+  await page.getByRole('button', { name: /Account menu/ }).click();
+  await page.getByRole('menuitem', { name: 'My profile' }).click();
   await expect(page.getByRole('heading', heading('Sam Okafor'))).toBeVisible();
   await expect(page.getByText('Demo account, invented person')).toBeVisible();
   await expectGoodPage(page);
@@ -124,7 +128,9 @@ test('one account holds several roles and switches between workspaces', async ({
 
 test('a role is added after confirmation', async ({ page }) => {
   await signIn(page, 'priya.nair@example.com');
-  await page.getByRole('link', { name: 'Account', exact: true }).click();
+  await expect(page.getByRole('heading', heading('Welcome back, Priya'))).toBeVisible();
+  await page.getByRole('button', { name: /Account menu/ }).click();
+  await page.getByRole('menuitem', { name: 'Account' }).click();
   await expect(page.getByRole('group', { name: 'Workspace' })).toBeHidden();
   await page.getByRole('button', { name: 'Add Client' }).click();
   await page.getByRole('button', { name: 'Confirm Client' }).click();
@@ -165,7 +171,9 @@ test('an ended session leads back to sign-in and then to the same page', async (
   page,
 }) => {
   await signIn(page, 'maya.torres@example.com');
-  await page.getByRole('link', { name: 'Account', exact: true }).click();
+  await expect(page.getByRole('heading', heading('Welcome back, Maya'))).toBeVisible();
+  await page.getByRole('button', { name: /Account menu/ }).click();
+  await page.getByRole('menuitem', { name: 'Account' }).click();
   await expect(page.getByRole('heading', heading('Account'))).toBeVisible();
   await context.clearCookies(); // as if the time had run out
   await page.getByRole('button', { name: 'Add Client' }).click();

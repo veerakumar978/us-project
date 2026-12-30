@@ -32,7 +32,7 @@
   background: rgba(255, 255, 255, 0.88);
   color: var(--color-text);
   font: var(--text-body);
-  box-shadow: inset 0 1px 2px rgba(18, 35, 61, 0.05);
+  box-shadow: inset 0 1px 2px rgba(20, 36, 72, 0.05);
   transition:
     border-color var(--transition-fast),
     background-color var(--transition-fast),
@@ -50,7 +50,7 @@
   border-color: var(--color-primary);
   box-shadow:
     0 0 0 4px var(--color-primary-tint),
-    inset 0 1px 2px rgba(18, 35, 61, 0.03);
+    inset 0 1px 2px rgba(20, 36, 72, 0.03);
 }
 
 .control[aria-invalid='true'] {

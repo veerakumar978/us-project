@@ -5,7 +5,7 @@
   justify-content: center;
   gap: var(--space-2);
   min-height: var(--control-height);
-  padding: var(--space-2) var(--space-5);
+  padding: var(--space-2) var(--space-6);
   border: 1px solid transparent;
   border-radius: var(--radius-pill);
   font: var(--text-button);
@@ -19,17 +19,22 @@
 }
 
 .primary {
-  background: linear-gradient(135deg, #0a8393 0%, var(--color-primary) 55%, #054d58 100%);
+  background: linear-gradient(
+    135deg,
+    #2573f3 0%,
+    var(--color-primary) 55%,
+    var(--color-primary-strong) 100%
+  );
   color: var(--color-on-dark);
   box-shadow: var(--shadow-primary);
 }
 
 .primary:hover {
   transform: translateY(-1px);
-  background: linear-gradient(135deg, #0c94a6 0%, var(--color-primary-strong) 100%);
+  background: linear-gradient(135deg, #2d7bf8 0%, #1659d1 60%, #133ea3 100%);
   box-shadow:
-    0 14px 28px -10px rgba(6, 98, 110, 0.62),
-    0 4px 10px -4px rgba(6, 98, 110, 0.35),
+    0 16px 30px -10px rgba(23, 101, 232, 0.58),
+    0 4px 12px -4px rgba(23, 72, 184, 0.3),
     inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
@@ -38,18 +43,18 @@
 }
 
 .secondary {
-  border-color: var(--color-control-border);
-  background: var(--glass-bg-strong);
-  color: var(--color-primary);
+  border-color: rgba(20, 36, 72, 0.14);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--color-secondary);
   box-shadow: var(--shadow-control);
 }
 
 .secondary:hover {
   transform: translateY(-1px);
-  border-color: var(--color-primary);
-  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(23, 101, 232, 0.32);
+  background: #ffffff;
   color: var(--color-primary-strong);
-  box-shadow: 0 8px 18px -10px rgba(6, 98, 110, 0.28);
+  box-shadow: 0 10px 22px -12px rgba(23, 101, 232, 0.25);
 }
 
 .secondary:active {

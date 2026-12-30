@@ -1,7 +1,15 @@
 import { apiRequest, setCsrfToken } from './client';
 
 export type RoleCode =
-  'PROFESSIONAL' | 'FREELANCER' | 'CLIENT' | 'LEARNER' | 'RECRUITER' | 'ADMINISTRATOR';
+  | 'PROFESSIONAL'
+  | 'FREELANCER'
+  | 'CLIENT'
+  | 'LEARNER'
+  | 'RECRUITER'
+  | 'ADMINISTRATOR'
+  | 'INSTRUCTOR'
+  | 'MENTOR'
+  | 'ORG_ADMIN';
 export type Workspace = 'PROFESSIONAL' | 'FREELANCER' | 'CLIENT' | 'RECRUITER';
 
 export interface Role {
