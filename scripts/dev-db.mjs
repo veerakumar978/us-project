@@ -76,19 +76,27 @@ function readEnv() {
   );
 }
 
+/** Adds missing settings and keeps existing ones, including passwords. */
 function ensureSettings() {
-  if (existsSync(envFile)) return;
-  writeFileSync(envFile, [
-    '# Generated for this computer by scripts/dev-db.mjs. Never commit this file.',
-    `DB_URL=jdbc:postgresql://127.0.0.1:${port}/unified_dev`,
-    `DB_TEST_URL=jdbc:postgresql://127.0.0.1:${port}/unified_test`,
-    'DB_OWNER_USER=unified_owner',
-    `DB_OWNER_PASSWORD=${secret()}`,
-    'DB_APP_USER=unified_app',
-    `DB_APP_PASSWORD=${secret()}`,
-    '',
-  ].join('\n'), { mode: 0o600 });
-  console.log('Created backend/.env with random local passwords.');
+  const current = readEnv();
+  const wanted = {
+    APP_ENV: 'development',
+    APP_SECRET: secret(),
+    DB_HOST: '127.0.0.1',
+    DB_PORT: port,
+    DB_NAME: 'unified_dev',
+    DB_TEST_NAME: 'unified_test',
+    DB_OWNER_USER: 'unified_owner',
+    DB_OWNER_PASSWORD: secret(),
+    DB_APP_USER: 'unified_app',
+    DB_APP_PASSWORD: secret(),
+  };
+  const missing = Object.keys(wanted).filter((key) => !current[key]);
+  if (missing.length === 0) return;
+  const lines = Object.entries({ ...wanted, ...current }).map(([key, value]) => `${key}=${value}`);
+  const header = '# Generated for this computer by scripts/dev-db.mjs. Never commit this file.';
+  writeFileSync(envFile, [header, ...lines, ''].join('\n'), { mode: 0o600 });
+  console.log(`Added local settings to backend/.env: ${missing.join(', ')}`);
 }
 
 function ensureDatabases() {
@@ -120,8 +128,19 @@ function start() {
   console.log(`Development database is ready on 127.0.0.1:${port}.`);
 }
 
+/** Deletes both local databases and creates them empty. */
+function reset() {
+  start();
+  for (const database of ['unified_dev', 'unified_test']) {
+    sql('postgres', `drop database if exists ${database} with (force)`);
+  }
+  ensureDatabases();
+  console.log('Local databases are empty. Run "npm run db:migrate" next.');
+}
+
 const commands = {
   start,
+  reset,
   stop() {
     if (isRunning()) must('pg_ctl', ['stop', '-w', '-m', 'fast', '-D', data], { stdio: 'ignore' });
     console.log('Development database is stopped. Its data is kept in .local/pgdata.');
@@ -133,7 +152,7 @@ const commands = {
 
 const command = commands[process.argv[2]];
 if (!command) {
-  console.error('Usage: node scripts/dev-db.mjs start|stop|status');
+  console.error('Usage: node scripts/dev-db.mjs start|stop|status|reset');
   process.exit(2);
 }
 try {
