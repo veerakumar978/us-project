@@ -342,8 +342,14 @@ const SAM_ID = '00000000-0000-4000-8000-000000000005';
       await client.query(
         `insert into career.skill_evidence (user_id, candidate_skill_id, project_evidence_id, evidence_type, title, evidence_url, contribution_note, review_status)
          select $1, $2, $3, 'PORTFOLIO', $4, 'https://example.com/priya-sql-dashboard', 'Verified query notebook & Excel workbook sample.', 'EVIDENCE_LINKED'
-         where not exists (select 1 from career.skill_evidence where candidate_skill_id = $2)`,
+         where not exists (select 1 from career.skill_evidence where candidate_skill_id = $2 and title = $4)`,
         [PRIYA_ID, s.id, priyaProjId, `${s.name} Practical Case Study (Demo)`],
+      );
+      await client.query(
+        `insert into career.skill_evidence (user_id, candidate_skill_id, evidence_type, title, evidence_url, contribution_note, review_status)
+         select $1, $2, 'PORTFOLIO', $3, 'https://github.com/example-priya/sql-practice', 'Second linked sample demonstrating practical competence.', 'EVIDENCE_LINKED'
+         where not exists (select 1 from career.skill_evidence where candidate_skill_id = $2 and title = $3)`,
+        [PRIYA_ID, s.id, `${s.name} GitHub Practice Repo (Demo)`],
       );
       await client.query(
         `update career.candidate_skill set evidence_status = 'EVIDENCE_LINKED' where id = $1`,
@@ -392,8 +398,14 @@ const SAM_ID = '00000000-0000-4000-8000-000000000005';
       await client.query(
         `insert into career.skill_evidence (user_id, candidate_skill_id, project_evidence_id, evidence_type, title, evidence_url, contribution_note, review_status)
          select $1, $2, $3, 'PORTFOLIO', $4, 'https://example.com/sam-ops-analytics', 'Client reporting workbook (anonymized demo).', 'EVIDENCE_LINKED'
-         where not exists (select 1 from career.skill_evidence where candidate_skill_id = $2)`,
+         where not exists (select 1 from career.skill_evidence where candidate_skill_id = $2 and title = $4)`,
         [SAM_ID, s.id, samProjId, `${s.name} Operations Case Study (Demo)`],
+      );
+      await client.query(
+        `insert into career.skill_evidence (user_id, candidate_skill_id, evidence_type, title, evidence_url, contribution_note, review_status)
+         select $1, $2, 'PORTFOLIO', $3, 'https://github.com/example-sam/ops-reporting', 'Second linked sample demonstrating practical competence.', 'EVIDENCE_LINKED'
+         where not exists (select 1 from career.skill_evidence where candidate_skill_id = $2 and title = $3)`,
+        [SAM_ID, s.id, `${s.name} GitHub Reporting Queries (Demo)`],
       );
       await client.query(
         `update career.candidate_skill set evidence_status = 'EVIDENCE_LINKED' where id = $1`,
