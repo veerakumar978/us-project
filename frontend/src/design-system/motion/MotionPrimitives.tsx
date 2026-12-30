@@ -25,7 +25,7 @@ export function BlurText({ text, className = '' }: { text: string; className?: s
   );
 }
 
-/** Lightweight radial spotlight card tracking mouse subtly in Royal Blue. */
+/** Lightweight radial spotlight card tracking mouse subtly in Royal Blue without layout thrash. */
 export function SpotlightCard({
   children,
   className = '',
@@ -34,17 +34,43 @@ export function SpotlightCard({
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  const rectRef = useRef<DOMRect | null>(null);
+  const rafRef = useRef<number>(0);
+
+  useEffect(() => {
+    return () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
+
+  function onEnter() {
+    rectRef.current = ref.current?.getBoundingClientRect() ?? null;
+  }
 
   function onMove(event: React.MouseEvent<HTMLDivElement>) {
     const el = ref.current;
     if (!el) return;
-    const rect = el.getBoundingClientRect();
-    el.style.setProperty('--spot-x', `${event.clientX - rect.left}px`);
-    el.style.setProperty('--spot-y', `${event.clientY - rect.top}px`);
+    const rect = rectRef.current ?? el.getBoundingClientRect();
+    rectRef.current = rect;
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(() => {
+      el.style.setProperty('--spot-x', `${x}px`);
+      el.style.setProperty('--spot-y', `${y}px`);
+    });
   }
 
   return (
-    <div ref={ref} className={`${styles.spotlight} ${className}`} onMouseMove={onMove}>
+    <div
+      ref={ref}
+      className={`${styles.spotlight} ${className}`}
+      onMouseEnter={onEnter}
+      onMouseMove={onMove}
+      onMouseLeave={() => {
+        rectRef.current = null;
+      }}
+    >
       {children}
     </div>
   );
@@ -72,6 +98,7 @@ export function CountUp({
   durationMs?: number;
 }) {
   const [value, setValue] = useState(to);
+  const lastRef = useRef(to);
 
   useEffect(() => {
     const reduced =
@@ -83,7 +110,11 @@ export function CountUp({
     const tick = (now: number) => {
       const t = Math.min((now - start) / durationMs, 1);
       const eased = 1 - Math.pow(1 - t, 3);
-      setValue(Math.round(to * eased));
+      const next = Math.round(to * eased);
+      if (next !== lastRef.current) {
+        lastRef.current = next;
+        setValue(next);
+      }
       if (t < 1) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);

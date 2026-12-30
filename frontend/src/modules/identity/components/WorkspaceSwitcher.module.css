@@ -16,7 +16,6 @@
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: var(--glass-blur-soft);
   box-shadow: 0 10px 24px -18px rgba(20, 36, 72, 0.16);
   outline: 1px solid var(--glass-border-outer);
   outline-offset: -1px;

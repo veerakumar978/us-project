@@ -29,8 +29,8 @@
   --glass-bg-dark: rgba(20, 36, 72, 0.88);
   --glass-border: rgba(255, 255, 255, 0.82);
   --glass-border-outer: rgba(20, 36, 72, 0.08);
-  --glass-blur: blur(18px) saturate(140%);
-  --glass-blur-soft: blur(12px) saturate(125%);
+  --glass-blur: blur(8px);
+  --glass-blur-soft: none;
 
   /* Cool-blue ambient shadows & specular inner highlights */
   --shadow-glass:

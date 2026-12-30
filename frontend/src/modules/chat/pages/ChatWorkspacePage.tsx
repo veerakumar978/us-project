@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { type ChangeEvent, type FormEvent, useEffect, useState } from 'react';
+import { type ChangeEvent, type FormEvent, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import {
   createActionMessage,
@@ -69,6 +69,10 @@ export function UChatPage() {
   const directory = useQuery({ queryKey: ['chat', 'dir'], queryFn: () => getChatDirectory() });
 
   const activeId = selectedId || convs.data?.items[0]?.id || '';
+  const activeIdRef = useRef(activeId);
+  useEffect(() => {
+    activeIdRef.current = activeId;
+  }, [activeId]);
   const detail = useQuery({
     queryKey: ['chat', 'conv', activeId],
     queryFn: () => getConversationDetail(activeId),
@@ -80,9 +84,10 @@ export function UChatPage() {
     enabled: Boolean(activeId),
   });
 
-  // Live authenticated SSE realtime stream
+  // Live authenticated SSE realtime stream (stable connection across conversation switches)
   useEffect(() => {
     if (typeof EventSource === 'undefined') return;
+    let typingTimer: number | undefined;
     const es = new EventSource('/api/v1/chat/events', { withCredentials: true });
     es.addEventListener('connected', () => setLiveStatus('Live (SSE)'));
     es.addEventListener('message.created', () => {
@@ -105,9 +110,10 @@ export function UChatPage() {
     es.addEventListener('typing', (ev) => {
       try {
         const payload = JSON.parse((ev as MessageEvent<string>).data) as { conversationId: string };
-        if (payload.conversationId === activeId) {
+        if (payload.conversationId === activeIdRef.current) {
           setTypingUser('Someone is typing…');
-          setTimeout(() => setTypingUser(null), 2500);
+          if (typingTimer) window.clearTimeout(typingTimer);
+          typingTimer = window.setTimeout(() => setTypingUser(null), 2500);
         }
       } catch {
         // ignore malformed event
@@ -117,8 +123,11 @@ export function UChatPage() {
       setNotice('Incoming call signal received in Calls & Meetings.'),
     );
     es.onerror = () => setLiveStatus('Reconnecting…');
-    return () => es.close();
-  }, [qc, activeId]);
+    return () => {
+      if (typingTimer) window.clearTimeout(typingTimer);
+      es.close();
+    };
+  }, [qc]);
 
   const sendMut = useMutation({
     mutationFn: () =>

@@ -243,21 +243,21 @@ export function LandingPage() {
             <li key={name} className={styles.moduleItem}>
               <SpotlightCard className={styles.moduleCardSpot}>
                 <Link to="/sign-in" className={styles.moduleCard}>
-                  <div className={styles.moduleMain}>
+                  <div className={styles.moduleTop}>
                     <span className={styles.moduleIconBox} aria-hidden="true">
                       <Icon size={18} strokeWidth={1.9} />
                     </span>
-                    <div className={styles.moduleCopy}>
-                      <div className={styles.moduleTitleRow}>
-                        <h3>{name}</h3>
-                        {status === 'Live' && <span className={styles.liveChip}>Live</span>}
-                      </div>
-                      <p>{meaning}</p>
+                    <div className={styles.moduleTitleRow}>
+                      <h3>{name}</h3>
+                      {status === 'Live' && <span className={styles.liveChip}>Live</span>}
                     </div>
                   </div>
-                  <span className={styles.circleArrow} aria-hidden="true">
-                    <ArrowRight size={14} strokeWidth={2.2} />
-                  </span>
+                  <div className={styles.moduleBottom}>
+                    <p>{meaning}</p>
+                    <span className={styles.circleArrow} aria-hidden="true">
+                      <ArrowRight size={14} strokeWidth={2.2} />
+                    </span>
+                  </div>
                 </Link>
               </SpotlightCard>
             </li>
