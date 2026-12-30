@@ -1,0 +1,43 @@
+.skip {
+  position: absolute;
+  left: -100vw;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-surface);
+}
+
+.skip:focus {
+  left: var(--space-4);
+  z-index: 1;
+}
+
+.notice {
+  padding: var(--space-1) var(--space-4);
+  background: var(--color-accent);
+  color: var(--color-on-dark);
+  font: var(--text-small);
+  text-align: center;
+}
+
+.bar {
+  padding: var(--space-4) 0;
+  background: var(--color-secondary);
+  color: var(--color-on-dark);
+}
+
+.name {
+  display: block;
+  max-width: var(--width-page);
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+  font: var(--text-button);
+}
+
+.main {
+  max-width: var(--width-page);
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-4);
+}
+
+.main:focus {
+  outline: none;
+}
