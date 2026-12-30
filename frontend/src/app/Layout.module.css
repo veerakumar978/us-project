@@ -465,3 +465,152 @@
     padding: var(--space-5) var(--space-3) var(--space-10);
   }
 }
+
+/* Home-only full-viewport dark WebThreads backdrop sitting strictly behind header/main/footer */
+.homeBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(64rem 42rem at 76% 22%, rgba(82, 39, 255, 0.28), transparent 62%),
+    radial-gradient(50rem 36rem at 16% 80%, rgba(255, 159, 252, 0.16), transparent 60%),
+    linear-gradient(155deg, #070411 0%, #0d0724 52%, #06030e 100%);
+  pointer-events: none;
+}
+
+.headerHome,
+.footerHome,
+.bottomDockHome {
+  position: relative;
+  z-index: 30;
+}
+
+.headerHome {
+  position: sticky;
+  top: 0;
+}
+
+.headerHome + .main {
+  position: relative;
+  z-index: 10;
+}
+
+/* Home-only dark translucent glass chrome harmonizing with WebThreads (#5227FF / #FF9FFC) */
+.headerHome .notice {
+  background: rgba(9, 6, 22, 0.72);
+  color: rgba(240, 236, 255, 0.92);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.headerHome .name {
+  color: #ffffff;
+}
+
+.headerHome .sub {
+  color: rgba(226, 220, 255, 0.78);
+}
+
+.headerHome .logo {
+  filter: drop-shadow(0 6px 18px rgba(82, 39, 255, 0.55));
+}
+
+.headerHome .modules {
+  background: rgba(16, 11, 36, 0.52);
+  border-color: rgba(255, 255, 255, 0.16);
+  outline: none;
+  box-shadow:
+    0 14px 32px -18px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.headerHome .moduleLink {
+  color: rgba(240, 236, 255, 0.88);
+}
+
+.headerHome .moduleLink:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.headerHome .moduleLink[aria-current='page'] {
+  background: rgba(82, 39, 255, 0.36);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 159, 252, 0.28);
+}
+
+.headerHome .navLink {
+  color: rgba(245, 243, 255, 0.92);
+}
+
+.headerHome .navLink:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.headerHome .navCta {
+  background: linear-gradient(135deg, #6d3dff 0%, #5227ff 60%, #9d4edd 100%);
+  border: 1px solid rgba(255, 159, 252, 0.36);
+  color: #ffffff;
+}
+
+.headerHome .profileTrigger {
+  background: rgba(16, 11, 36, 0.52);
+  border-color: rgba(255, 255, 255, 0.18);
+  outline: none;
+  color: #ffffff;
+  box-shadow:
+    0 10px 24px -14px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.headerHome .profileTrigger:hover {
+  background: rgba(34, 20, 74, 0.68);
+}
+
+.headerHome .avatarChip {
+  background: linear-gradient(135deg, #5227ff 0%, #c04dff 100%);
+}
+
+.headerHome .navButton {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+.headerHome button[aria-label='Notifications'] {
+  background: rgba(16, 11, 36, 0.52);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.headerHome button[aria-label='Notifications']:hover {
+  background: rgba(82, 39, 255, 0.32);
+  border-color: rgba(255, 159, 252, 0.45);
+  color: #ffffff;
+}
+
+.footerHome .footerInner {
+  background: rgba(16, 11, 36, 0.44);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: rgba(226, 220, 255, 0.8);
+}
+
+.footerHome .footerLinks a {
+  color: #ff9ffc;
+}
+
+.bottomDockHome {
+  position: fixed !important;
+  background: rgba(16, 11, 36, 0.86) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  outline: none !important;
+}
+
+.bottomDockHome .dockLink {
+  color: rgba(235, 230, 255, 0.84);
+}
+
+.bottomDockHome .dockLink[aria-current='page'] {
+  background: rgba(82, 39, 255, 0.42);
+  color: #ffffff;
+}

@@ -12,7 +12,6 @@ import {
   Zap,
 } from 'lucide-react';
 import { Link } from 'react-router';
-import { ButtonLink } from '../../design-system/ButtonLink';
 import { Actions } from '../../design-system/Page';
 import { useSession } from '../identity';
 import styles from './LandingPage.module.css';
@@ -71,7 +70,7 @@ function initialsOf(name: string): string {
     .join('');
 }
 
-/** PG-PUB-01 — Reference minimalist glassmorphism hero + Identity Hub + 5-card module strip. */
+/** PG-PUB-01 — Full-bleed WebThreads backdrop with dark-transparent frosted glass UI. */
 export function LandingPage() {
   const user = useSession().data?.user;
   const active = user?.status === 'ACTIVE';
@@ -101,21 +100,21 @@ export function LandingPage() {
 
           <Actions>
             {active ? (
-              <ButtonLink to="/dashboard">
+              <Link to="/dashboard" className={styles.primaryGlowBtn}>
                 <Rocket size={16} strokeWidth={2} aria-hidden="true" />
                 <span>Go to dashboard</span>
                 <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
-              </ButtonLink>
+              </Link>
             ) : (
               <>
-                <ButtonLink to="/register">
+                <Link to="/register" className={styles.primaryGlowBtn}>
                   <Rocket size={16} strokeWidth={2} aria-hidden="true" />
                   <span>Create account</span>
                   <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
-                </ButtonLink>
-                <ButtonLink variant="secondary" to="/sign-in">
+                </Link>
+                <Link to="/sign-in" className={styles.ghostBtn}>
                   Sign in
-                </ButtonLink>
+                </Link>
               </>
             )}
           </Actions>
