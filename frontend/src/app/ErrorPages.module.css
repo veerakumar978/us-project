@@ -1,0 +1,32 @@
+.card {
+  justify-items: start;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 14px;
+  background: var(--color-info-tint);
+  color: var(--color-info);
+}
+
+.copy {
+  color: var(--color-text-secondary);
+}
+
+.homeLink {
+  font: var(--text-button);
+}
+
+.crash {
+  max-width: 36rem;
+  margin: var(--space-12) auto;
+  padding: 0 var(--space-4);
+}
+
+.crashIcon {
+  display: inline-flex;
+  color: currentColor;
+}

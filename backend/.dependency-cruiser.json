@@ -1,0 +1,21 @@
+{
+  "forbidden": [
+    {
+      "name": "use-only-the-public-part-of-a-module",
+      "severity": "error",
+      "from": { "path": "^src/([^/]+)/" },
+      "to": { "path": "^src/[^/]+/", "pathNot": "^src/($1/|[^/]+/index\\.ts$)" }
+    },
+    {
+      "name": "platform-does-not-depend-on-features",
+      "severity": "error",
+      "from": { "path": "^src/platform/" },
+      "to": { "path": "^src/", "pathNot": "^src/platform/" }
+    },
+    { "name": "no-circles", "severity": "error", "from": {}, "to": { "circular": true } }
+  ],
+  "options": {
+    "doNotFollow": { "path": "node_modules" },
+    "tsConfig": { "fileName": "tsconfig.json" }
+  }
+}

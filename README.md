@@ -37,6 +37,24 @@ us-project/
 
 ---
 
+## Running the Application
+
+Phase 2 is in progress. The project foundation (Step 7) and accounts, sign-in, profiles and roles (Step 8) are built. You need Node 22.22+ and PostgreSQL 17+ programs. From the repository folder:
+
+```bash
+npm --prefix backend ci    # first time, and after library changes
+npm --prefix frontend ci
+npm run db:start           # private development database on port 5440
+npm run db:migrate         # creates or updates the tables
+npm run demo:reset         # creates five invented demo people
+npm run backend            # terminal 1
+npm run frontend           # terminal 2, then open http://localhost:5173
+```
+
+Details: [environment-setup.md](PHASE-2-CORE-PLATFORM/01-STEP-7-PROJECT-SETUP/environment-setup.md) · Phase 1 plan: [overview](PHASE-1-PLANNING/00-PHASE-1-OVERVIEW.md)
+
+---
+
 ## Recommended Engineering Principle
 
 > **One platform, one identity, shared design system, and clearly separated module domains.**  

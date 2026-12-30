@@ -1,0 +1,48 @@
+.message {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-left: 4px solid currentColor;
+  border-radius: var(--radius-control);
+  backdrop-filter: var(--glass-blur-soft);
+  box-shadow: 0 10px 26px -18px rgba(16, 33, 58, 0.25);
+}
+
+.title {
+  font: var(--text-button);
+}
+
+.info {
+  background: var(--color-info-tint);
+  color: var(--color-info);
+}
+
+.success {
+  background: var(--color-success-tint);
+  color: var(--color-success);
+}
+
+.warning {
+  background: var(--color-warning-tint);
+  color: var(--color-warning);
+}
+
+.error {
+  background: var(--color-error-tint);
+  color: var(--color-error);
+}
+
+.list {
+  margin: 0;
+  padding-left: var(--space-6);
+}
+
+.message a {
+  color: inherit;
+  font-weight: 600;
+}
+
+.message p {
+  overflow-wrap: anywhere;
+}

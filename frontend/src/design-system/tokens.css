@@ -1,0 +1,103 @@
+/*
+ * Luminous Glassmorphism Design Tokens (provisional brand — Q-11).
+ * Engineered for crisp US enterprise/SaaS clarity with WCAG AA+ contrast on frosted light surfaces.
+ */
+:root {
+  /* Brand & interactive palette */
+  --color-primary: #06626e;
+  --color-primary-strong: #044a54;
+  --color-primary-bright: #0e8d9e;
+  --color-primary-tint: rgba(14, 141, 158, 0.11);
+  --color-primary-glow: rgba(14, 141, 158, 0.24);
+  --color-secondary: #12233d;
+  --color-secondary-soft: #1d3557;
+
+  /* Reserved exclusively for Simulated / Demo indicators */
+  --color-accent: #5b21b6;
+  --color-accent-strong: #4c1d95;
+  --color-accent-tint: rgba(124, 58, 237, 0.09);
+  --color-accent-border: rgba(109, 40, 217, 0.34);
+
+  /* Surfaces & glass layers */
+  --color-background: #edf3f7;
+  --color-surface: #ffffff;
+  --glass-bg: rgba(255, 255, 255, 0.78);
+  --glass-bg-strong: rgba(255, 255, 255, 0.88);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.56);
+  --glass-bg-dark: rgba(16, 33, 58, 0.84);
+  --glass-border: rgba(255, 255, 255, 0.82);
+  --glass-border-outer: rgba(18, 35, 61, 0.1);
+  --glass-blur: blur(22px) saturate(160%);
+  --glass-blur-soft: blur(14px) saturate(140%);
+
+  /* Elevation & specular highlights */
+  --shadow-glass:
+    0 18px 42px -20px rgba(16, 33, 58, 0.22), 0 4px 14px -6px rgba(16, 33, 58, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --shadow-glass-hover:
+    0 24px 48px -18px rgba(6, 98, 110, 0.24), 0 6px 18px -6px rgba(16, 33, 58, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  --shadow-control: 0 2px 6px -2px rgba(16, 33, 58, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --shadow-primary:
+    0 10px 24px -10px rgba(6, 98, 110, 0.55), 0 2px 6px -2px rgba(6, 98, 110, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+
+  /* Borders & text */
+  --color-border: rgba(18, 35, 61, 0.12);
+  --color-control-border: #5a6d7d;
+  --color-text: #0f1f2e;
+  --color-text-secondary: #3f5263;
+  --color-on-dark: #ffffff;
+
+  /* Semantic status colours (AA+ text contrast on light glass tints) */
+  --color-success: #146336;
+  --color-success-tint: rgba(220, 244, 230, 0.86);
+  --color-warning: #7c4900;
+  --color-warning-tint: rgba(254, 241, 214, 0.88);
+  --color-error: #a61d19;
+  --color-error-tint: rgba(253, 231, 230, 0.9);
+  --color-info: #185191;
+  --color-info-tint: rgba(226, 238, 252, 0.88);
+
+  /* Typography */
+  --font-family: 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --text-display: 700 clamp(2rem, 4.4vw, 3.1rem) / 1.08 var(--font-family);
+  --text-heading-1: 700 1.875rem/2.375rem var(--font-family);
+  --text-heading-2: 600 1.25rem/1.75rem var(--font-family);
+  --text-heading-3: 600 1.0625rem/1.5rem var(--font-family);
+  --text-body: 400 0.96875rem/1.55 var(--font-family);
+  --text-small: 400 0.875rem/1.35 var(--font-family);
+  --text-label: 600 0.875rem/1.25rem var(--font-family);
+  --text-button: 600 0.9375rem/1.25rem var(--font-family);
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* Geometry & motion */
+  --radius-control: 12px;
+  --radius-panel: 20px;
+  --radius-hero: 26px;
+  --radius-pill: 999px;
+  --control-height: 2.85rem;
+  --width-page: 76rem;
+  --width-reading: 52rem;
+  --ease-glass: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 180ms var(--ease-glass);
+  --transition-med: 260ms var(--ease-glass);
+}
+
+@media (max-width: 639px) {
+  :root {
+    --text-heading-1: 700 1.5rem/2rem var(--font-family);
+    --radius-panel: 16px;
+    --radius-hero: 20px;
+  }
+}
