@@ -1,0 +1,19 @@
+{
+  "name": "unified-platform-workspace",
+  "private": true,
+  "description": "Developer commands for the Unified Social Networking Platform (non-production POC)",
+  "type": "module",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "db:start": "node scripts/dev-db.mjs start",
+    "db:stop": "node scripts/dev-db.mjs stop",
+    "db:status": "node scripts/dev-db.mjs status",
+    "backend": "node scripts/backend.mjs spring-boot:run",
+    "backend:test": "node scripts/backend.mjs verify",
+    "backend:format": "node scripts/backend.mjs spotless:apply",
+    "backend:audit": "node scripts/audit-backend.mjs",
+    "frontend": "npm --prefix frontend run dev",
+    "frontend:check": "npm --prefix frontend run check",
+    "smoke": "node scripts/smoke.mjs"
+  }
+}

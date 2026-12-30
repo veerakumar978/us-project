@@ -33,3 +33,9 @@ pnpm-debug.log*
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Local development database and generated settings
+.local/
+*.tsbuildinfo
+playwright-report/
+test-results/
