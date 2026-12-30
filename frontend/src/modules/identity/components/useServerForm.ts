@@ -55,10 +55,13 @@ export function useServerForm<T extends FieldValues>(options: {
   const refuse: SubmitErrorHandler<T> = (errors) => {
     sending.current = false;
     setProblems(
-      Object.entries(errors).map(([fieldId, error]) => ({
-        fieldId,
-        message: String(error?.message ?? 'Check this field.'),
-      })),
+      // In the order of the fields on the page.
+      Object.keys(options.defaultValues)
+        .filter((fieldId) => errors[fieldId])
+        .map((fieldId) => ({
+          fieldId,
+          message: String(errors[fieldId]?.message ?? 'Check this field.'),
+        })),
     );
   };
 

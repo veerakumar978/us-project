@@ -37,7 +37,7 @@ export function DetailsFields({ field, withSummary }: { field: FieldFor; withSum
       />
       {withSummary && (
         <TextArea
-          label="About you"
+          label="Introduction"
           optional
           hint="Up to 2,000 characters."
           rows={6}

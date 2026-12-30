@@ -1,7 +1,6 @@
 # Step 8 Plan: Registration, Sign-in, Profile and Roles
 
-**Status:** Approved in principle by Nova5, with the added requirements included below. No Step 8 code exists. Coding starts only after the backend choice (P2-01) is confirmed.
-The design, tables and API are the same for Spring Boot and NestJS.
+**Status:** Built with NestJS. This is the approved plan. For what was built, and the few differences, see [identity-design.md](identity-design.md).
 
 ## 1. Authentication
 

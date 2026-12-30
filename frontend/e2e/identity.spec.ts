@@ -68,14 +68,14 @@ test('one person registers, verifies, sets up a profile, edits it and signs out'
   await expectGoodPage(page);
 
   await page.getByRole('link', { name: 'Edit profile' }).click();
-  await page.getByLabel(/About you/).fill('First line\nSecond line');
+  await page.getByLabel(/Introduction/).fill('First line\nSecond line');
   await expectGoodPage(page);
   await page.getByRole('link', { name: 'Cancel' }).click();
   const dialog = page.getByRole('dialog', { name: 'Leave without saving?' });
   await expect(dialog).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
-  await expect(page.getByLabel(/About you/)).toHaveValue('First line\nSecond line');
+  await expect(page.getByLabel(/Introduction/)).toHaveValue('First line\nSecond line');
   await page.getByRole('button', { name: 'Save changes' }).click();
   await expect(page.getByText('Your profile is saved')).toBeVisible();
   await page.reload();

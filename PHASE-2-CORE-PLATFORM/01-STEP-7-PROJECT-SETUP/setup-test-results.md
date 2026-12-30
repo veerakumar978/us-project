@@ -1,5 +1,7 @@
 # Step 7 Test Results
 
+> This records the original test with the Spring Boot backend. The backend was then rebuilt in NestJS, and the same 20 tests and the smoke test passed before Step 8 began. Current evidence: [Step 8 test results](../02-STEP-8-IDENTITY-AND-PROFILE/step-8-test-results.md).
+
 **Date:** December 30, 2026. **Computer:** Windows 11, Node 22.17.1, Temurin JDK 21.0.10, PostgreSQL 17.5.
 **Result:** all 11 acceptance criteria pass. Tested by the development side only; no independent review yet.
 

@@ -13,7 +13,7 @@
 
 ## Before opening a pull request
 
-1. `npm run backend:test` and `npm run frontend:check` pass.
+1. `npm run backend:check` and `npm run frontend:check` pass.
 2. Behaviour changes have tests and updated documents.
 3. The description gives the requirement ID, the change and how it was tested.
 4. No `.env`, password, key, build folder or personal data is included.

@@ -129,7 +129,11 @@ describe('registration', () => {
     await submit();
     const summary = await screen.findByRole('alert');
     expect(summary).toHaveFocus();
-    expect(within(summary).getAllByRole('link')).toHaveLength(3);
+    expect(
+      within(summary)
+        .getAllByRole('link')
+        .map((link) => link.textContent),
+    ).toEqual(['Enter your name.', 'Enter your email address.', 'Use at least 12 characters.']);
     await userEvent.click(within(summary).getByRole('link', { name: 'Enter your name.' }));
     expect(screen.getByLabelText('Full name')).toHaveFocus();
     expect(screen.getByLabelText('Full name')).toBeInvalid();

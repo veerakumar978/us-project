@@ -1,6 +1,6 @@
 # Spring Boot and NestJS Compared
 
-**Status:** Final assessment presented; awaiting Nova5 confirmation (P2-01). Spring Boot stays in place until then.
+**Status:** Decided. The backend moved to NestJS (P2-01). This page is kept as the record of why.
 
 Both can build this platform well. The deciding factor is who will maintain it.
 

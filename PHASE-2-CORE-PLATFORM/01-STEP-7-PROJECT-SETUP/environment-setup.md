@@ -4,37 +4,56 @@
 
 | Tool | Version | Note |
 |---|---|---|
-| Node.js | 22.13 or newer | Runs the frontend and scripts |
-| JDK | 21 or newer | Found through `JAVA_HOME`, usual folders, or the Java extension of VS Code or Antigravity |
+| Node.js | 22.13 or newer | Runs the backend, frontend and scripts |
 | PostgreSQL programs | 17 or newer | Set `PG_BIN` if they are not in `C:\Program Files\PostgreSQL` or on `PATH` |
+| Microsoft Edge | Current | Only for browser tests. Set `E2E_BROWSER=chrome` to use Chrome. |
 
-Maven is downloaded by the project. Docker is not needed.
+Java and Docker are not needed.
 
-On the first development computer nothing was installed: the editor's Java extension already contained JDK 21. An extension update may change that copy, so **a normal JDK installation is recommended for each developer**.
+## First start (from the repository folder)
 
-## Commands (from the repository folder)
+```bash
+npm --prefix backend ci
+npm --prefix frontend ci
+npm run db:start
+npm run db:migrate
+npm run demo:reset
+npm run backend      # terminal 1
+npm run frontend     # terminal 2
+```
+
+Open **http://localhost:5173**. The password of the demo accounts is `DEMO_PASSWORD` in `backend/.env`.
+
+## Commands
 
 | Command | Result |
 |---|---|
-| `npm --prefix frontend ci` | Installs frontend packages |
 | `npm run db:start` / `db:stop` / `db:status` | Controls the development database |
-| `npm run backend` | Runs the API with the `dev` profile |
-| `npm run frontend` | Runs the web application at http://127.0.0.1:5173 |
-| `npm run backend:test` | Checks format, runs tests, builds the package |
-| `npm run frontend:check` | Checks format, lint, tests, types and build |
-| `npm run smoke` | Checks the running system from browser address to database |
-| `npm run backend:audit` | Looks up backend libraries in the public OSV database |
-| `npm --prefix frontend audit` | Same for frontend packages |
+| `npm run db:migrate` | Applies new database changes to `unified_dev` |
+| `npm run demo:reset` | Creates the five demo people again. Other accounts are kept. |
+| `npm run db:reset` | **Deletes** both local databases and creates them empty |
+| `npm run backend:check` | Format, lint, types, tests and build. The database must be running. |
+| `npm run frontend:check` | The same for the frontend |
+| `npm run e2e` | Journeys in a real browser. Starts its own servers on ports 8091 and 5174. |
+| `npm run smoke` | Checks a running system from browser address to database |
+| `npm --prefix backend audit`, `npm --prefix frontend audit` | Known problems in libraries |
+
+Do not run `backend:check` and `e2e` at the same time. Both empty the test database.
 
 ## Settings
 
-The first `db:start` creates `backend/.env` with random passwords. Git ignores it. Templates are `backend/.env.example` and `frontend/.env.example`. Every `VITE_` value is visible in the browser, so it must never hold a secret.
+The first `db:start` creates `backend/.env` with random passwords, and later adds missing settings without changing existing ones. Git ignores it. Templates are `backend/.env.example` and `frontend/.env.example`. Every `VITE_` value is visible in the browser, so it must never hold a secret.
 
-| Environment | How it is configured |
+| Setting | Meaning |
 |---|---|
-| Development | `application-dev.yml` and `backend/.env` |
-| Test | `application-test.yml`; uses the `unified_test` database |
-| Hosted | `application-prod.yml` is a template. Values come from the host's secret store. Not deployed or approved. |
+| `APP_ENV` | `development`, `test` or `production` |
+| `APP_SECRET` | Protects cookies, tokens and stored codes. Changing it signs everyone out. |
+| `DEMO_MODE` | Allows demo accounts and simulated verification. The application refuses to start with this on in production. |
+| `DEMO_PASSWORD` | Used only by `demo:reset` |
+| `SESSION_IDLE_MINUTES`, `SESSION_MAX_HOURS` | 30 and 8 unless changed |
+| `TRUST_PROXY` | Which server may report the visitor's address and HTTPS. Must be set correctly when hosted. |
+
+A hosted environment gets its values from the host's secret store. None is deployed or approved. With `DEMO_MODE` off, registration is closed until a real verification provider exists.
 
 ## Database
 
@@ -42,15 +61,12 @@ The first `db:start` creates `backend/.env` with random passwords. Git ignores i
 |---|---|
 | Location | `.local/pgdata`, port 5440, reachable from this computer only |
 | Databases | `unified_dev`, `unified_test` |
-| `unified_owner` | Owns tables and runs migrations |
+| `unified_owner` | Owns tables, runs migrations and loads demo people |
 | `unified_app` | Used by the application; reads and writes data, cannot change structure |
-| Migrations | `backend/src/main/resources/db/migration`, run at start. Never edit one that was shared; add another. |
+| Migrations | `backend/migrations`. Never edit one that was shared; add another. |
 | Schemas | `identity` and `platform` now; one more with each business module |
-| Demo data | Arrives in Step 8, separate from migrations, synthetic only |
 
 **Backup:** development data can be recreated, so it is not backed up. A hosted environment needs managed backups and a tested restore before it holds anything important.
-
-**Start again from empty:** run `npm run db:stop`, delete `.local/pgdata`, then run `npm run db:start`. This permanently deletes local data.
 
 ## Common problems
 
@@ -58,6 +74,8 @@ The first `db:start` creates `backend/.env` with random passwords. Git ignores i
 |---|---|
 | Database is not responding | `npm run db:start`; the backend reconnects by itself |
 | Service is not available | Start the backend |
+| Sign-in seems to work, but you are signed out again | Open the site through `localhost`, not another address: the cookie needs a secure connection |
+| "Check these settings" | Run `npm run db:start`, which adds missing settings |
 | Port already in use | Stop the other program, or for the database set `DEV_DB_PORT` before the first start |
-| No JDK found | Install JDK 21 or newer and set `JAVA_HOME` |
-| Spotless check fails | `npm run backend:format` |
+| Tests report "failed to find the current suite" | The terminal uses `c:` instead of `C:`. Open the folder again with a capital letter. |
+| Formatting check fails | `npm --prefix backend run format`, or the same for `frontend` |

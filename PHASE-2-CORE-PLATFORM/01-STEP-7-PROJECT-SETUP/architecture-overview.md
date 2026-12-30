@@ -3,9 +3,9 @@
 ```mermaid
 flowchart LR
     B["Browser"] --> F["Vite server :5173<br/>React application"]
-    F -->|"forwards /api"| A["Spring Boot :8080<br/>/api/v1"]
+    F -->|"forwards /api"| A["NestJS :8080<br/>/api/v1"]
     A -->|"application account"| D[("PostgreSQL :5440")]
-    M["Flyway migrations"] -->|"owner account"| D
+    M["Migrations"] -->|"owner account"| D
 ```
 
 The browser sees one address. Hosting will work the same way, which keeps the Step 8 session cookie simple.
@@ -13,20 +13,25 @@ The browser sees one address. Hosting will work the same way, which keeps the St
 ## Folders
 
 ```text
-backend/src/main/java/com/nova5/unified/
-└── platform/            shared technical services
-    ├── health/          health endpoint
-    ├── security/        access rules, 401 and 403 answers
-    └── web/             error format, error handler, request reference
-frontend/src/
-├── app/                 routes, layout, error pages, data settings
-├── design-system/       tokens, base styles, Button, Message
-├── modules/home/        system status page
-└── shared/api/          API client and typed calls
-scripts/                 database, backend, audit and smoke commands
+backend/
+├── migrations/          database changes as plain SQL
+├── src/platform/        shared technical services, no business rules
+│   ├── audit/ limits/ session/ security/
+│   └── config/ database/ errors/ health/ http/
+├── src/identity/        accounts, sign-in, profiles, roles, demo people
+└── test/                tests against the real application and PostgreSQL
+frontend/
+├── e2e/                 journeys in a real browser
+└── src/
+    ├── app/             routes, layout, error pages, data settings
+    ├── design-system/   tokens and shared components
+    ├── modules/home/    landing and system status pages
+    ├── modules/identity/ account, profile and role screens
+    └── shared/api/      API client and typed calls
+scripts/                 database and smoke commands
 ```
 
-Step 8 adds `identity` and Step 9 adds more to `home`. Business modules are added in Phase 3. There are no empty placeholder folders. A test fails if one backend module uses another's internal classes.
+Step 9 adds more to `home`. Business modules are added in Phase 3. There are no empty placeholder folders. A test fails if one backend module uses another's internal files.
 
 ## How a request works
 
@@ -57,4 +62,4 @@ Step 8 adds `identity` and Step 9 adds more to `home`. Business modules are adde
 
 ## Versions
 
-Spring Boot 4.2.1, Spring Modulith 2.2, Java 21, PostgreSQL 17, React 19, TypeScript 6, Vite 8. Exact frontend versions are in `package-lock.json`. The accessibility lint plugin does not yet declare support for ESLint 10, so `package.json` contains an override; its rules were checked and work.
+Node 22, NestJS 12, PostgreSQL 17, React 19, TypeScript 6, Vite 8. Exact versions are in each `package-lock.json`. The accessibility lint plugin does not yet declare support for ESLint 10, so `package.json` contains an override; its rules were checked and work.
