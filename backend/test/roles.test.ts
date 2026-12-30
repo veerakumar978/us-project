@@ -149,7 +149,13 @@ describe('roles, permissions and workspaces', () => {
   }
 
   it('refuses visitors and unverified accounts everywhere except where listed here', async () => {
-    const open = ['GET /health', 'GET /auth/session', 'POST /auth/login', 'POST /auth/register'];
+    const open = [
+      'GET /health',
+      'GET /auth/session',
+      'POST /auth/login',
+      'POST /auth/register',
+      'GET /learn/certificates/verify/:code',
+    ];
     const unverified = [
       'GET /me',
       'POST /auth/logout',
@@ -171,5 +177,5 @@ describe('roles, permissions and workspaces', () => {
       const { status } = await pending.change(method, address, valid);
       expect([endpoint, status]).toEqual([endpoint, 403]);
     }
-  });
+  }, 30_000);
 });

@@ -27,6 +27,16 @@ export const PERMISSIONS = [
   'ADMIN_MODERATION_MANAGE',
   'ADMIN_ROLE_MANAGE',
   'ADMIN_AUDIT_VIEW',
+  // U LEARN permissions
+  'LEARN_STUDY',
+  'LEARN_INSTRUCT',
+  'LEARN_MENTOR',
+  'LEARN_ORG_MANAGE',
+  'LEARN_ADMIN_MANAGE',
+  // U CHAT permissions
+  'CHAT_USE',
+  'CHAT_MODERATE',
+  'CHAT_ADMIN',
 ] as const;
 export type Permission = (typeof PERMISSIONS)[number];
 
@@ -37,6 +47,9 @@ export const ROLES = [
   'LEARNER',
   'RECRUITER',
   'ADMINISTRATOR',
+  'INSTRUCTOR',
+  'MENTOR',
+  'ORG_ADMIN',
 ] as const;
 export type RoleCode = (typeof ROLES)[number];
 
@@ -51,6 +64,8 @@ const ROLE_PERMISSIONS: Record<RoleCode, readonly Permission[]> = {
     'CAREER_APPLY_OWN',
     'CAREER_INVITATION_RESPOND',
     'CAREER_REPORT_SUBMIT',
+    'LEARN_STUDY',
+    'CHAT_USE',
   ],
   FREELANCER: ['WORKSPACE_FREELANCER'],
   CLIENT: ['WORKSPACE_CLIENT'],
@@ -71,7 +86,13 @@ const ROLE_PERMISSIONS: Record<RoleCode, readonly Permission[]> = {
     'ADMIN_MODERATION_MANAGE',
     'ADMIN_ROLE_MANAGE',
     'ADMIN_AUDIT_VIEW',
+    'LEARN_ADMIN_MANAGE',
+    'CHAT_MODERATE',
+    'CHAT_ADMIN',
   ],
+  INSTRUCTOR: ['LEARN_INSTRUCT'],
+  MENTOR: ['LEARN_MENTOR'],
+  ORG_ADMIN: ['LEARN_ORG_MANAGE'],
 };
 
 /** Roles that a person may add without approval. */

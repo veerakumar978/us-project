@@ -14,6 +14,8 @@
     "migrate": "tsx src/platform/database/migrate-cli.ts",
     "demo:reset": "tsx src/identity/demo/demo-cli.ts",
     "career:demo": "tsx src/career/demo/demo-cli.ts",
+    "learn:demo": "tsx src/learn/demo/demo-cli.ts",
+    "chat:demo": "tsx src/chat/demo/demo-cli.ts",
     "e2e:server": "tsx test/e2e-server.ts",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings 0",

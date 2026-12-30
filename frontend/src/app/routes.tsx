@@ -32,6 +32,41 @@ import {
   TalentPoolPage,
 } from '../modules/career';
 import { DashboardPage } from '../modules/dashboard/DashboardPage';
+import { UChatPage } from '../modules/chat';
+import {
+  CareerBridgePage,
+  CreateCoursePage,
+  InstructorCourseEditorPage,
+  InstructorCoursesPage,
+  InstructorDashboardPage,
+  InstructorReviewsPage,
+  LearnAdminApprovalsPage,
+  LearnAdminAuditPage,
+  LearnAdminCategoriesPage,
+  LearnAdminEcosystemPage,
+  LearnAdminInstructorsPage,
+  LearnAdminOverviewPage,
+  LearnAssessmentsPage,
+  LearnCertificatesPage,
+  LearnCommunityPage,
+  LearnCourseDetailPage,
+  LearnExplorePage,
+  LearnHomePage,
+  LearnLabPage,
+  LearnLivePage,
+  LearnMentorsPage,
+  LearnPathDetailPage,
+  LearnPathsPage,
+  LearnProjectDetailPage,
+  LearnProjectsPage,
+  LearnResourcesPage,
+  LearnRevisionPage,
+  LearnSavedPage,
+  MentorWorkspacePage,
+  MyLearningPage,
+  OrganisationWorkspacePage,
+  PublicCertificateVerifyPage,
+} from '../modules/learn';
 import { LandingPage } from '../modules/home/LandingPage';
 import { SystemStatusPage } from '../modules/home/SystemStatusPage';
 import { ForSignedIn, ForVisitors } from '../modules/identity';
@@ -54,6 +89,7 @@ export const routes: RouteObject[] = [
     children: [
       { index: true, element: <LandingPage /> },
       { path: 'status', element: <SystemStatusPage /> },
+      { path: 'learn/verify/:code', element: <PublicCertificateVerifyPage /> },
       {
         element: <ForVisitors />,
         children: [
@@ -137,28 +173,39 @@ export const routes: RouteObject[] = [
             ),
           },
 
-          /* U Learn shell routes (Step 12) */
-          { path: 'learn', element: <ModulePreviewPage moduleId="learn" sectionTitle="Browse" /> },
-          {
-            path: 'learn/saved',
-            element: (
-              <ModulePreviewPage
-                moduleId="learn"
-                sectionTitle="Saved resources"
-                sectionNote="Bookmarked courses, articles, and external video links."
-              />
-            ),
-          },
-          {
-            path: 'learn/my-resources',
-            element: (
-              <ModulePreviewPage
-                moduleId="learn"
-                sectionTitle="My resources"
-                sectionNote="Manage learning links you have published for the community."
-              />
-            ),
-          },
+          /* U LEARN – Phases 1–3 Complete Learning Ecosystem */
+          { path: 'learn', element: <LearnHomePage /> },
+          { path: 'learn/explore', element: <LearnExplorePage /> },
+          { path: 'learn/courses/:courseId', element: <LearnCourseDetailPage /> },
+          { path: 'learn/paths', element: <LearnPathsPage /> },
+          { path: 'learn/paths/:pathId', element: <LearnPathDetailPage /> },
+          { path: 'learn/projects', element: <LearnProjectsPage /> },
+          { path: 'learn/projects/:projectId', element: <LearnProjectDetailPage /> },
+          { path: 'learn/assessments', element: <LearnAssessmentsPage /> },
+          { path: 'learn/lab', element: <LearnLabPage /> },
+          { path: 'learn/live', element: <LearnLivePage /> },
+          { path: 'learn/mentors', element: <LearnMentorsPage /> },
+          { path: 'learn/revision', element: <LearnRevisionPage /> },
+          { path: 'learn/community', element: <LearnCommunityPage /> },
+          { path: 'learn/certificates', element: <LearnCertificatesPage /> },
+          { path: 'learn/portfolio', element: <CareerBridgePage /> },
+          { path: 'learn/my-learning', element: <MyLearningPage /> },
+          { path: 'learn/resources', element: <LearnResourcesPage /> },
+          { path: 'learn/saved', element: <LearnSavedPage /> },
+          { path: 'learn/my-resources', element: <InstructorCoursesPage /> },
+          { path: 'instructor', element: <InstructorDashboardPage /> },
+          { path: 'instructor/courses', element: <InstructorCoursesPage /> },
+          { path: 'instructor/courses/new', element: <CreateCoursePage /> },
+          { path: 'instructor/courses/:courseId', element: <InstructorCourseEditorPage /> },
+          { path: 'instructor/reviews', element: <InstructorReviewsPage /> },
+          { path: 'mentor', element: <MentorWorkspacePage /> },
+          { path: 'org', element: <OrganisationWorkspacePage /> },
+          { path: 'admin/learn', element: <LearnAdminOverviewPage /> },
+          { path: 'admin/learn/approvals', element: <LearnAdminApprovalsPage /> },
+          { path: 'admin/learn/instructors', element: <LearnAdminInstructorsPage /> },
+          { path: 'admin/learn/categories', element: <LearnAdminCategoriesPage /> },
+          { path: 'admin/learn/moderation', element: <LearnAdminEcosystemPage /> },
+          { path: 'admin/learn/audit', element: <LearnAdminAuditPage /> },
 
           /* U CAREER – Unified Job Dashboard (Candidate Workspace) */
           { path: 'jobs', element: <CareerHomePage /> },
@@ -198,8 +245,8 @@ export const routes: RouteObject[] = [
           { path: 'admin/career/roles', element: <AdminRolesPage /> },
           { path: 'admin/career/audit', element: <AdminAuditPage /> },
 
-          /* U Chat shell route (Step 14) */
-          { path: 'chat', element: <ModulePreviewPage moduleId="chat" /> },
+          /* U Chat – Complete Unified Communication Workspace */
+          { path: 'chat', element: <UChatPage /> },
         ],
       },
       { path: '*', element: <NotFoundPage /> },

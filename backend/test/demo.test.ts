@@ -67,7 +67,7 @@ describe('demo accounts', () => {
       .selectFrom('identity.user_profile')
       .select(['user_id', 'headline'])
       .execute();
-    expect(profiles).toHaveLength(7);
+    expect(profiles).toHaveLength(10);
     expect(profiles.map(({ user_id }) => user_id)).toContain(other.id);
     expect(profiles.map(({ headline }) => headline)).not.toContain('Changed');
   });

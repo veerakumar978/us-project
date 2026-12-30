@@ -1,0 +1,243 @@
+.shell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.header {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass);
+  border-radius: var(--radius-hero);
+  padding: var(--space-4) var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.eyebrow {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #3730a3;
+}
+
+.title {
+  margin: 0.15rem 0 0;
+  font: var(--text-heading-1);
+  color: var(--color-secondary);
+}
+
+.nav {
+  display: flex;
+  gap: 0.35rem;
+  overflow-x: auto;
+}
+
+.navBtn {
+  font: inherit;
+  font-size: 0.83rem;
+  font-weight: 600;
+  padding: 0.42rem 0.82rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.navBtn:hover {
+  background: rgba(18, 35, 61, 0.07);
+  color: var(--color-secondary);
+}
+
+.navActive {
+  background: var(--color-secondary);
+  color: #fff;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: 290px 1fr 270px;
+  gap: var(--space-4);
+  min-height: 540px;
+}
+
+@media (max-width: 1100px) {
+  .workspace {
+    grid-template-columns: 260px 1fr;
+  }
+}
+
+@media (max-width: 780px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pane {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass);
+  border-radius: var(--radius-panel);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  overflow-y: auto;
+  max-height: 480px;
+}
+
+.convItem {
+  width: 100%;
+  text-align: left;
+  border: 1px solid rgba(18, 35, 61, 0.1);
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 12px;
+  padding: 0.65rem 0.75rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.convSelected {
+  border-color: #3730a3;
+  background: rgba(55, 48, 163, 0.08);
+}
+
+.messages {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-height: 410px;
+  overflow-y: auto;
+  padding-right: 0.2rem;
+}
+
+.bubble {
+  border: 1px solid rgba(18, 35, 61, 0.1);
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 12px;
+  padding: 0.6rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.bubbleMine {
+  background: rgba(18, 35, 61, 0.07);
+  border-color: rgba(18, 35, 61, 0.2);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.14rem 0.5rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: rgba(55, 48, 163, 0.11);
+  color: #3730a3;
+}
+
+.badgeOk {
+  background: var(--color-success-tint);
+  color: var(--color-success);
+}
+
+.badgeWarn {
+  background: var(--color-warning-tint);
+  color: var(--color-warning);
+}
+
+.input,
+.select,
+.textarea {
+  font: inherit;
+  color: var(--color-text);
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(18, 35, 61, 0.2);
+  border-radius: 10px;
+  padding: 0.45rem 0.7rem;
+  min-height: 2.3rem;
+}
+
+.textarea {
+  min-height: 4rem;
+  resize: vertical;
+}
+
+.muted {
+  color: var(--color-text-secondary);
+  font-size: 0.84rem;
+  margin: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-3);
+}
+
+.stat {
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: var(--space-4);
+}
+
+.statValue {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-secondary);
+  display: block;
+}
+
+.miniBtn {
+  font: inherit;
+  font-size: 0.74rem;
+  padding: 0.16rem 0.48rem;
+  border-radius: 8px;
+  border: 1px solid rgba(18, 35, 61, 0.16);
+  background: #fff;
+  cursor: pointer;
+}
+
+.box {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(18, 35, 61, 0.1);
+  border-radius: 12px;
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}

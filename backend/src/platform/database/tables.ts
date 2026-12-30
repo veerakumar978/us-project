@@ -748,6 +748,933 @@ export interface DatabaseTables {
     review_notes: string | null;
     reviewed_at: CreatedAt;
   };
+  // --- U LEARN schema (Phase 1 core, strictly zero-AI) ---
+  'learn.organisation': {
+    id: Generated<string>;
+    name: string;
+    slug: string;
+    org_type: Generated<'SCHOOL' | 'COLLEGE' | 'UNIVERSITY' | 'TRAINING_INSTITUTE' | 'CORPORATE'>;
+    description: string | null;
+    website_url: string | null;
+    country: Generated<string>;
+    verification_status: Generated<'VERIFICATION_PENDING' | 'VERIFIED' | 'REJECTED' | 'SUSPENDED'>;
+    is_demo: Generated<boolean>;
+    created_by: string | null;
+    created_at: CreatedAt;
+    updated_at: Generated<Date>;
+    deleted_at: Date | null;
+  };
+  'learn.organisation_member': {
+    id: Generated<string>;
+    organisation_id: string;
+    user_id: string;
+    org_role: 'ORG_ADMIN' | 'COORDINATOR' | 'INSTRUCTOR' | 'LEARNER';
+    status: Generated<'ACTIVE' | 'REMOVED'>;
+    created_at: CreatedAt;
+  };
+  'learn.instructor_profile': {
+    user_id: string;
+    bio: string | null;
+    expertise_summary: string | null;
+    qualifications: string | null;
+    website_url: string | null;
+    verification_status: Generated<'VERIFICATION_PENDING' | 'VERIFIED' | 'REJECTED' | 'SUSPENDED'>;
+    verified_by: string | null;
+    verified_at: Date | null;
+    verification_notes: string | null;
+    updated_at: Generated<Date>;
+  };
+  'learn.course_category': {
+    id: Generated<number>;
+    parent_id: number | null;
+    slug: string;
+    name: string;
+    description: string | null;
+    sort_order: Generated<number>;
+    is_active: Generated<boolean>;
+  };
+  'learn.course': {
+    id: Generated<string>;
+    instructor_id: string;
+    organisation_id: string | null;
+    category_id: number | null;
+    slug: string;
+    title: string;
+    subtitle: string | null;
+    description: string;
+    language_code: Generated<'en' | 'te' | 'hi'>;
+    difficulty: Generated<'BEGINNER' | 'INTERMEDIATE' | 'ADVANCED'>;
+    course_type: Generated<
+      | 'VIDEO'
+      | 'DOCUMENT'
+      | 'TEXT'
+      | 'RECORDED_CLASS'
+      | 'INTERACTIVE'
+      | 'EXTERNAL'
+      | 'PRACTICAL'
+      | 'PROJECT_BASED'
+    >;
+    estimated_minutes: Generated<number>;
+    thumbnail_url: string | null;
+    preview_url: string | null;
+    learning_outcomes: Generated<string[]>;
+    certificate_enabled: Generated<boolean>;
+    price_cents: number | null;
+    currency: Generated<string>;
+    status: Generated<
+      'DRAFT' | 'PENDING_REVIEW' | 'APPROVED' | 'REJECTED' | 'PUBLISHED' | 'ARCHIVED'
+    >;
+    is_demo: Generated<boolean>;
+    published_at: Date | null;
+    version: Generated<number>;
+    created_at: CreatedAt;
+    updated_at: Generated<Date>;
+    deleted_at: Date | null;
+  };
+  'learn.course_translation': {
+    id: Generated<string>;
+    course_id: string;
+    language_code: 'en' | 'te' | 'hi';
+    title: string;
+    subtitle: string | null;
+    description: string;
+    learning_outcomes: Generated<string[]>;
+    source: Generated<'HUMAN_AUTHORED'>;
+  };
+  'learn.course_skill': {
+    course_id: string;
+    skill_id: number;
+  };
+  'learn.course_prerequisite': {
+    course_id: string;
+    prerequisite_course_id: string;
+  };
+  'learn.course_module': {
+    id: Generated<string>;
+    course_id: string;
+    title: string;
+    description: string | null;
+    sort_order: Generated<number>;
+    created_at: CreatedAt;
+  };
+  'learn.lesson': {
+    id: Generated<string>;
+    module_id: string;
+    title: string;
+    lesson_type: Generated<
+      'VIDEO' | 'DOCUMENT' | 'TEXT' | 'RECORDED_CLASS' | 'INTERACTIVE' | 'EXTERNAL' | 'PRACTICAL'
+    >;
+    content_text: string | null;
+    media_url: string | null;
+    transcript_text: string | null;
+    subtitle_url: string | null;
+    duration_minutes: Generated<number>;
+    is_preview: Generated<boolean>;
+    sort_order: Generated<number>;
+    created_at: CreatedAt;
+    updated_at: Generated<Date>;
+  };
+  'learn.learning_resource': {
+    id: Generated<string>;
+    course_id: string | null;
+    lesson_id: string | null;
+    category_id: number | null;
+    created_by: string | null;
+    title: string;
+    description: string;
+    resource_type: Generated<
+      'ARTICLE' | 'VIDEO' | 'BOOK' | 'DOCUMENTATION' | 'REPO' | 'SLIDES' | 'EXTERNAL_COURSE'
+    >;
+    difficulty: Generated<'BEGINNER' | 'INTERMEDIATE' | 'ADVANCED'>;
+    language_code: Generated<'en' | 'te' | 'hi'>;
+    url: string;
+    is_published: Generated<boolean>;
+    is_demo: Generated<boolean>;
+    created_at: CreatedAt;
+  };
+  'learn.saved_resource': {
+    id: Generated<string>;
+    user_id: string;
+    target_type: 'COURSE' | 'RESOURCE' | 'PATH' | 'PROJECT';
+    target_id: string;
+    note: string | null;
+    saved_at: CreatedAt;
+  };
+  'learn.course_enrolment': {
+    id: Generated<string>;
+    course_id: string;
+    user_id: string;
+    organisation_id: string | null;
+    status: Generated<'ACTIVE' | 'COMPLETED' | 'DROPPED'>;
+    enrolled_at: CreatedAt;
+    completed_at: Date | null;
+  };
+  'learn.lesson_progress': {
+    id: Generated<string>;
+    enrolment_id: string;
+    lesson_id: string;
+    status: Generated<'NOT_STARTED' | 'IN_PROGRESS' | 'COMPLETED'>;
+    time_spent_seconds: Generated<number>;
+    completed_at: Date | null;
+    updated_at: Generated<Date>;
+  };
+  'learn.course_review': {
+    id: Generated<string>;
+    course_id: string;
+    user_id: string;
+    rating: number;
+    comment: string | null;
+    is_visible: Generated<boolean>;
+    created_at: CreatedAt;
+    updated_at: Generated<Date>;
+  };
+  'learn.course_publishing_request': {
+    id: Generated<string>;
+    course_id: string;
+    submitted_by: string | null;
+    status: Generated<'PENDING' | 'APPROVED' | 'REJECTED'>;
+    submission_notes: string | null;
+    reviewer_id: string | null;
+    review_notes: string | null;
+    submitted_at: CreatedAt;
+    reviewed_at: Date | null;
+  };
+  'learn.course_version': {
+    id: Generated<string>;
+    course_id: string;
+    version_number: number;
+    snapshot: Record<string, unknown>;
+    created_by: string | null;
+    created_at: CreatedAt;
+  };
+  // --- U LEARN Phase 2 & 3 tables (strictly zero-AI) ---
+  'learn.learning_path': {
+    id: Generated<string>;
+    created_by: string | null;
+    category_id: number | null;
+    slug: string;
+    title: string;
+    description: string;
+    path_type: Generated<
+      | 'BEGINNER'
+      | 'INTERMEDIATE'
+      | 'ADVANCED'
+      | 'SKILL'
+      | 'ACADEMIC'
+      | 'TECHNOLOGY'
+      | 'BUSINESS'
+      | 'COMMUNICATION'
+    >;
+    difficulty: Generated<'BEGINNER' | 'INTERMEDIATE' | 'ADVANCED'>;
+    language_code: Generated<'en' | 'te' | 'hi'>;
+    learning_objectives: Generated<string[]>;
+    estimated_hours: Generated<number>;
+    completion_criteria: Generated<string>;
+    status: Generated<'DRAFT' | 'PUBLISHED' | 'ARCHIVED'>;
+    is_demo: Generated<boolean>;
+    created_at: CreatedAt;
+    updated_at: Generated<Date>;
+  };
+  'learn.learning_path_stage': {
+    id: Generated<string>;
+    path_id: string;
+    stage_order: number;
+    title: string;
+    description: string | null;
+    stage_type: Generated<'COURSE' | 'PRACTICAL' | 'PROJECT' | 'ASSESSMENT'>;
+    course_id: string | null;
+    required_skill_id: number | null;
+    is_required: Generated<boolean>;
+    depends_on_stage_order: number | null;
+  };
+  'learn.learning_path_enrolment': {
+    id: Generated<string>;
+    path_id: string;
+    user_id: string;
+    status: Generated<'ACTIVE' | 'COMPLETED' | 'DROPPED'>;
+    completed_stage_ids: Generated<string[]>;
+    enrolled_at: CreatedAt;
+    completed_at: Date | null;
+  };
+  'learn.project': {
+    id: Generated<string>;
+    created_by: string | null;
+    category_id: number | null;
+    course_id: string | null;
+    slug: string;
+    title: string;
+    problem_statement: string;
+    description: string;
+    difficulty: Generated<'BEGINNER' | 'INTERMEDIATE' | 'ADVANCED'>;
+    language_code: Generated<'en' | 'te' | 'hi'>;
+    required_skills: Generated<string[]>;
+    objectives: Generated<string[]>;
+    estimated_hours: Generated<number>;
+    deadline_days: Generated<number>;
+    status: Generated<'DRAFT' | 'PUBLISHED' | 'ARCHIVED'>;
+    is_demo: Generated<boolean>;
+    created_at: CreatedAt;
+    updated_at: Generated<Date>;
+  };
+  'learn.project_task': {
+    id: Generated<string>;
+    project_id: string;
+    task_order: number;
+    title: string;
+    description: string | null;
+  };
+  'learn.project_milestone': {
+    id: Generated<string>;
+    project_id: string;
+    milestone_order: number;
+    title: string;
+    deliverable_note: string | null;
+    due_day: Generated<number>;
+  };
+  'learn.project_enrolment': {
+    id: Generated<string>;
+    project_id: string;
+    user_id: string;
+    status: Generated<
+      'IN_PROGRESS' | 'SUBMITTED' | 'UNDER_REVIEW' | 'CHANGES_REQUESTED' | 'COMPLETED' | 'DROPPED'
+    >;
+    completed_task_ids: Generated<string[]>;
+    is_public_showcase: Generated<boolean>;
+    enrolled_at: CreatedAt;
+    completed_at: Date | null;
+  };
+  'learn.project_submission': {
+    id: Generated<string>;
+    enrolment_id: string;
+    milestone_id: string | null;
+    submission_type: Generated<'MILESTONE' | 'FINAL'>;
+    summary: string;
+    repo_url: string | null;
+    live_url: string | null;
+    attachment_url: string | null;
+    status: Generated<'SUBMITTED' | 'UNDER_REVIEW' | 'CHANGES_REQUESTED' | 'APPROVED'>;
+    submitted_at: CreatedAt;
+  };
+  'learn.project_review': {
+    id: Generated<string>;
+    submission_id: string;
+    reviewer_id: string;
+    reviewer_role: Generated<'INSTRUCTOR' | 'MENTOR' | 'ADMIN'>;
+    decision: 'APPROVED' | 'CHANGES_REQUESTED';
+    score: number | null;
+    feedback: string;
+    reviewed_at: CreatedAt;
+  };
+  'learn.assessment': {
+    id: Generated<string>;
+    course_id: string | null;
+    organisation_id: string | null;
+    created_by: string | null;
+    title: string;
+    description: string;
+    assessment_type: Generated<'QUIZ' | 'TIMED_EXAM' | 'MOCK_EXAM' | 'ASSIGNMENT' | 'PRACTICAL'>;
+    difficulty: Generated<'BEGINNER' | 'INTERMEDIATE' | 'ADVANCED'>;
+    duration_minutes: Generated<number>;
+    passing_score_percent: Generated<number>;
+    negative_marking_percent: Generated<string>;
+    attempt_limit: Generated<number>;
+    shuffle_questions: Generated<boolean>;
+    publish_results_immediately: Generated<boolean>;
+    status: Generated<'DRAFT' | 'PUBLISHED' | 'ARCHIVED'>;
+    is_demo: Generated<boolean>;
+    created_at: CreatedAt;
+    updated_at: Generated<Date>;
+  };
+  'learn.question': {
+    id: Generated<string>;
+    assessment_id: string | null;
+    created_by: string | null;
+    category: Generated<string>;
+    question_type:
+      'MCQ' | 'MULTI_SELECT' | 'TRUE_FALSE' | 'SHORT_ANSWER' | 'LONG_ANSWER' | 'CODING_PROMPT';
+    difficulty: Generated<'BEGINNER' | 'INTERMEDIATE' | 'ADVANCED'>;
+    prompt: string;
+    explanation: string | null;
+    marks: Generated<string>;
+    sort_order: Generated<number>;
+    created_at: CreatedAt;
+  };
+  'learn.question_option': {
+    id: Generated<string>;
+    question_id: string;
+    option_text: string;
+    is_correct: Generated<boolean>;
+    sort_order: Generated<number>;
+  };
+  'learn.assessment_attempt': {
+    id: Generated<string>;
+    assessment_id: string;
+    user_id: string;
+    attempt_number: number;
+    question_order: Generated<string[]>;
+    status: Generated<'IN_PROGRESS' | 'SUBMITTED' | 'PENDING_MANUAL_REVIEW' | 'GRADED'>;
+    started_at: CreatedAt;
+    expires_at: Date | null;
+    submitted_at: Date | null;
+  };
+  'learn.answer': {
+    id: Generated<string>;
+    attempt_id: string;
+    question_id: string;
+    selected_option_ids: Generated<string[]>;
+    text_answer: string | null;
+    is_correct: boolean | null;
+    marks_awarded: string | null;
+    reviewer_feedback: string | null;
+    graded_by: string | null;
+    graded_at: Date | null;
+  };
+  'learn.assessment_result': {
+    attempt_id: string;
+    total_marks: string;
+    earned_marks: string;
+    percentage: string;
+    passed: boolean;
+    published: Generated<boolean>;
+    finalized_at: CreatedAt;
+  };
+  'learn.certificate_template': {
+    id: Generated<string>;
+    slug: string;
+    name: string;
+    issuing_authority: Generated<string>;
+    disclaimer: Generated<string>;
+    is_default: Generated<boolean>;
+    created_at: CreatedAt;
+  };
+  'learn.certificate': {
+    id: Generated<string>;
+    certificate_code: string;
+    user_id: string;
+    template_id: string | null;
+    certificate_type:
+      'COURSE_COMPLETION' | 'ASSESSMENT_PASS' | 'PROJECT_COMPLETION' | 'PATH_COMPLETION';
+    source_id: string;
+    title: string;
+    criteria_summary: string;
+    issuing_organisation: Generated<string>;
+    status: Generated<'ACTIVE' | 'REVOKED'>;
+    revocation_reason: string | null;
+    revoked_by: string | null;
+    revoked_at: Date | null;
+    issued_at: CreatedAt;
+  };
+  'learn.certificate_verification': {
+    id: Generated<string>;
+    certificate_code: string;
+    certificate_id: string | null;
+    outcome: 'VALID' | 'REVOKED' | 'NOT_FOUND';
+    verified_at: CreatedAt;
+  };
+  'learn.achievement_badge': {
+    id: Generated<string>;
+    slug: string;
+    name: string;
+    description: string;
+    icon_name: Generated<string>;
+    criteria_rule: string;
+  };
+  'learn.user_achievement': {
+    id: Generated<string>;
+    user_id: string;
+    badge_id: string;
+    source_reference: string | null;
+    awarded_at: CreatedAt;
+  };
+  'learn.mentor_profile': {
+    user_id: string;
+    headline: string;
+    bio: string | null;
+    expertise: Generated<string[]>;
+    qualifications: string | null;
+    experience_years: Generated<number>;
+    languages: Generated<string[]>;
+    session_modes: Generated<string[]>;
+    verification_status: Generated<'VERIFICATION_PENDING' | 'VERIFIED' | 'REJECTED' | 'SUSPENDED'>;
+    verified_by: string | null;
+    verified_at: Date | null;
+    verification_notes: string | null;
+    updated_at: Generated<Date>;
+  };
+  'learn.mentor_availability': {
+    id: Generated<string>;
+    mentor_id: string;
+    starts_at: Date;
+    ends_at: Date;
+    session_mode: Generated<'ONLINE' | 'IN_PERSON'>;
+    meeting_note: string | null;
+    is_booked: Generated<boolean>;
+  };
+  'learn.mentor_booking': {
+    id: Generated<string>;
+    slot_id: string | null;
+    mentor_id: string;
+    learner_id: string;
+    topic: string;
+    learner_notes: string | null;
+    scheduled_start: Date;
+    scheduled_end: Date;
+    session_mode: Generated<'ONLINE' | 'IN_PERSON'>;
+    meeting_link: string | null;
+    status: Generated<'REQUESTED' | 'CONFIRMED' | 'COMPLETED' | 'CANCELLED' | 'DECLINED'>;
+    mentor_notes: string | null;
+    created_at: CreatedAt;
+    updated_at: Generated<Date>;
+  };
+  'learn.mentor_feedback': {
+    id: Generated<string>;
+    booking_id: string;
+    author_id: string;
+    author_role: 'LEARNER' | 'MENTOR';
+    rating: number;
+    comment: string | null;
+    created_at: CreatedAt;
+  };
+  'learn.study_note': {
+    id: Generated<string>;
+    user_id: string;
+    course_id: string | null;
+    topic: string;
+    title: string;
+    body: string;
+    created_at: CreatedAt;
+    updated_at: Generated<Date>;
+  };
+  'learn.revision_card': {
+    id: Generated<string>;
+    user_id: string;
+    topic: Generated<string>;
+    front_text: string;
+    back_text: string;
+    ease_factor: Generated<string>;
+    interval_days: Generated<number>;
+    repetitions: Generated<number>;
+    due_at: Generated<Date>;
+    last_reviewed_at: Date | null;
+    last_quality: number | null;
+    created_at: CreatedAt;
+  };
+  'learn.revision_streak': {
+    user_id: string;
+    current_streak_days: Generated<number>;
+    longest_streak_days: Generated<number>;
+    total_reviews: Generated<number>;
+    last_study_date: string | null;
+  };
+  'learn.org_department': {
+    id: Generated<string>;
+    organisation_id: string;
+    name: string;
+    code: string | null;
+    description: string | null;
+    created_at: CreatedAt;
+  };
+  'learn.org_batch': {
+    id: Generated<string>;
+    organisation_id: string;
+    department_id: string | null;
+    name: string;
+    instructor_id: string | null;
+    start_date: string | null;
+    end_date: string | null;
+    status: Generated<'ACTIVE' | 'COMPLETED' | 'ARCHIVED'>;
+    created_at: CreatedAt;
+  };
+  'learn.org_batch_member': {
+    batch_id: string;
+    user_id: string;
+    joined_at: CreatedAt;
+  };
+  'learn.org_course_assignment': {
+    id: Generated<string>;
+    organisation_id: string;
+    batch_id: string;
+    course_id: string;
+    assigned_by: string | null;
+    due_date: string | null;
+    assigned_at: CreatedAt;
+  };
+  'learn.career_bridge_setting': {
+    user_id: string;
+    share_courses: Generated<boolean>;
+    share_projects: Generated<boolean>;
+    share_assessments: Generated<boolean>;
+    share_certificates: Generated<boolean>;
+    share_badges: Generated<boolean>;
+    public_portfolio_enabled: Generated<boolean>;
+    updated_at: Generated<Date>;
+  };
+  'learn.lab_exercise': {
+    id: Generated<string>;
+    course_id: string | null;
+    created_by: string | null;
+    slug: string;
+    title: string;
+    language: 'HTML' | 'CSS' | 'JAVASCRIPT' | 'PYTHON' | 'SQL';
+    difficulty: Generated<'BEGINNER' | 'INTERMEDIATE' | 'ADVANCED'>;
+    instructions: string;
+    starter_code: Generated<string>;
+    sample_input: string | null;
+    expected_output: string | null;
+    test_cases: Generated<Record<string, unknown>[]>;
+    execution_mode: Generated<'BROWSER_SANDBOX' | 'CONTAINER_SANDBOX_REQUIRED'>;
+    status: Generated<'DRAFT' | 'PUBLISHED' | 'ARCHIVED'>;
+    is_demo: Generated<boolean>;
+    created_at: CreatedAt;
+  };
+  'learn.lab_submission': {
+    id: Generated<string>;
+    exercise_id: string;
+    user_id: string;
+    code: string;
+    status: Generated<'SAVED' | 'COMPLETED' | 'PENDING_SANDBOX'>;
+    self_check_notes: string | null;
+    submitted_at: CreatedAt;
+  };
+  'learn.lab_execution_record': {
+    id: Generated<string>;
+    submission_id: string | null;
+    exercise_id: string;
+    user_id: string;
+    execution_mode: string;
+    outcome: 'CLIENT_PREVIEWED' | 'SANDBOX_UNCONFIGURED' | 'BLOCKED';
+    detail: string | null;
+    created_at: CreatedAt;
+  };
+  'learn.live_session': {
+    id: Generated<string>;
+    host_id: string;
+    course_id: string | null;
+    title: string;
+    description: string;
+    session_type: Generated<'CLASS' | 'WEBINAR' | 'WORKSHOP' | 'DOUBT_CLEARING'>;
+    language_code: Generated<'en' | 'te' | 'hi'>;
+    starts_at: Date;
+    ends_at: Date;
+    capacity: Generated<number>;
+    meeting_url: string | null;
+    recording_url: string | null;
+    materials_url: string | null;
+    status: Generated<'SCHEDULED' | 'LIVE' | 'COMPLETED' | 'CANCELLED'>;
+    is_demo: Generated<boolean>;
+    created_at: CreatedAt;
+  };
+  'learn.session_registration': {
+    id: Generated<string>;
+    session_id: string;
+    user_id: string;
+    registered_at: CreatedAt;
+  };
+  'learn.session_attendance': {
+    id: Generated<string>;
+    session_id: string;
+    user_id: string;
+    status: Generated<'PRESENT' | 'ABSENT' | 'LATE'>;
+    recorded_by: string | null;
+    recorded_at: Generated<Date>;
+  };
+  'learn.community': {
+    id: Generated<string>;
+    slug: string;
+    name: string;
+    description: string;
+    community_type: Generated<'SUBJECT' | 'COURSE' | 'STUDY_GROUP'>;
+    course_id: string | null;
+    category_id: number | null;
+    created_by: string | null;
+    is_active: Generated<boolean>;
+    is_demo: Generated<boolean>;
+    created_at: CreatedAt;
+  };
+  'learn.discussion': {
+    id: Generated<string>;
+    community_id: string;
+    author_id: string;
+    post_type: Generated<'DISCUSSION' | 'QUESTION' | 'ANNOUNCEMENT' | 'RESOURCE'>;
+    title: string;
+    body: string;
+    resource_url: string | null;
+    is_pinned: Generated<boolean>;
+    is_hidden: Generated<boolean>;
+    created_at: CreatedAt;
+    updated_at: Generated<Date>;
+  };
+  'learn.discussion_reply': {
+    id: Generated<string>;
+    discussion_id: string;
+    author_id: string;
+    body: string;
+    is_instructor_answer: Generated<boolean>;
+    is_hidden: Generated<boolean>;
+    created_at: CreatedAt;
+  };
+  'learn.discussion_reaction': {
+    discussion_id: string;
+    user_id: string;
+    reaction: Generated<'LIKE' | 'HELPFUL'>;
+    created_at: CreatedAt;
+  };
+  'learn.community_report': {
+    id: Generated<string>;
+    reporter_id: string | null;
+    target_type: 'DISCUSSION' | 'REPLY';
+    target_id: string;
+    reason: string;
+    status: Generated<'OPEN' | 'REVIEWED' | 'HIDDEN' | 'DISMISSED'>;
+    reviewed_by: string | null;
+    resolution_notes: string | null;
+    created_at: CreatedAt;
+    reviewed_at: Date | null;
+  };
+  // --- U CHAT schema (isolated, strictly zero-AI) ---
+  'chat.user_presence': {
+    user_id: string;
+    status: Generated<'ONLINE' | 'AWAY' | 'OFFLINE'>;
+    last_seen_at: Generated<Date>;
+    updated_at: Generated<Date>;
+  };
+  'chat.user_privacy_setting': {
+    user_id: string;
+    show_online: Generated<boolean>;
+    show_last_seen: Generated<boolean>;
+    send_read_receipts: Generated<boolean>;
+    send_typing_indicators: Generated<boolean>;
+    allow_message_requests: Generated<boolean>;
+    allow_group_invites: Generated<boolean>;
+    updated_at: Generated<Date>;
+  };
+  'chat.user_notification_setting': {
+    user_id: string;
+    direct_messages: Generated<boolean>;
+    mentions: Generated<boolean>;
+    group_invites: Generated<boolean>;
+    workroom_updates: Generated<boolean>;
+    channel_posts: Generated<boolean>;
+    action_requests: Generated<boolean>;
+    meeting_reminders: Generated<boolean>;
+    updated_at: Generated<Date>;
+  };
+  'chat.user_block': {
+    blocker_id: string;
+    blocked_id: string;
+    reason: string | null;
+    created_at: CreatedAt;
+  };
+  'chat.conversation': {
+    id: Generated<string>;
+    kind: 'DIRECT' | 'GROUP' | 'WORKROOM' | 'CHANNEL';
+    workroom_type:
+      'PROJECT' | 'FREELANCE' | 'LEARNING' | 'HIRING' | 'ORGANISATION' | 'PROFESSIONAL' | null;
+    channel_visibility: 'PUBLIC' | 'PRIVATE' | 'INVITE_ONLY' | null;
+    title: string | null;
+    description: string | null;
+    priority_category: Generated<'PERSONAL' | 'PROFESSIONAL' | 'WORKROOM' | 'CHANNEL'>;
+    context_module: 'U_LEARN' | 'U_CAREER' | 'U_FREELANCING' | 'U_CONNECT' | 'ORGANISATION' | null;
+    context_type: string | null;
+    context_id: string | null;
+    context_title: string | null;
+    context_status: string | null;
+    context_url: string | null;
+    is_archived: Generated<boolean>;
+    is_demo: Generated<boolean>;
+    created_by: string | null;
+    last_message_at: Generated<Date>;
+    created_at: CreatedAt;
+    updated_at: Generated<Date>;
+  };
+  'chat.conversation_member': {
+    conversation_id: string;
+    user_id: string;
+    member_role: Generated<'OWNER' | 'ADMIN' | 'MODERATOR' | 'MEMBER'>;
+    request_status: Generated<'PENDING' | 'ACCEPTED' | 'DECLINED'>;
+    can_post: Generated<boolean>;
+    is_muted: Generated<boolean>;
+    is_archived: Generated<boolean>;
+    is_pinned: Generated<boolean>;
+    is_starred: Generated<boolean>;
+    is_important: Generated<boolean>;
+    last_read_message_id: string | null;
+    last_read_at: Date | null;
+    joined_at: CreatedAt;
+    removed_at: Date | null;
+  };
+  'chat.message': {
+    id: Generated<string>;
+    conversation_id: string;
+    sender_id: string | null;
+    client_id: string;
+    message_type: Generated<'TEXT' | 'FILE' | 'ACTION' | 'ANNOUNCEMENT' | 'POLL' | 'SYSTEM'>;
+    body: string;
+    reply_to_id: string | null;
+    forwarded_from_id: string | null;
+    forwarded_label: string | null;
+    mentioned_user_ids: Generated<string[]>;
+    edited_at: Date | null;
+    deleted_at: Date | null;
+    created_at: CreatedAt;
+  };
+  'chat.message_reaction': {
+    message_id: string;
+    user_id: string;
+    emoji: string;
+    created_at: CreatedAt;
+  };
+  'chat.message_pin': {
+    conversation_id: string;
+    message_id: string;
+    pinned_by: string | null;
+    pinned_at: CreatedAt;
+  };
+  'chat.saved_message': {
+    user_id: string;
+    message_id: string;
+    note: string | null;
+    saved_at: CreatedAt;
+  };
+  'chat.attachment': {
+    id: Generated<string>;
+    conversation_id: string;
+    message_id: string | null;
+    uploader_id: string | null;
+    original_name: string;
+    storage_name: string;
+    mime_type: string;
+    size_bytes: number;
+    deleted_at: Date | null;
+    created_at: CreatedAt;
+  };
+  'chat.workroom_task': {
+    id: Generated<string>;
+    conversation_id: string;
+    title: string;
+    description: string | null;
+    assignee_id: string | null;
+    created_by: string | null;
+    status: Generated<'OPEN' | 'IN_PROGRESS' | 'COMPLETED' | 'CANCELLED'>;
+    due_date: string | null;
+    created_at: CreatedAt;
+    updated_at: Generated<Date>;
+  };
+  'chat.workroom_activity': {
+    id: Generated<string>;
+    conversation_id: string;
+    actor_id: string | null;
+    event_type: string;
+    summary: string;
+    created_at: CreatedAt;
+  };
+  'chat.channel_poll': {
+    id: Generated<string>;
+    conversation_id: string;
+    message_id: string | null;
+    created_by: string | null;
+    question: string;
+    options: string[];
+    is_closed: Generated<boolean>;
+    created_at: CreatedAt;
+  };
+  'chat.channel_poll_vote': {
+    poll_id: string;
+    user_id: string;
+    option_index: number;
+    voted_at: Generated<Date>;
+  };
+  'chat.action_message': {
+    id: Generated<string>;
+    conversation_id: string;
+    message_id: string | null;
+    creator_id: string | null;
+    action_type:
+      | 'TASK'
+      | 'MEETING_INVITE'
+      | 'APPOINTMENT'
+      | 'APPROVAL'
+      | 'POLL'
+      | 'DEADLINE'
+      | 'EVENT'
+      | 'DOC_REVIEW'
+      | 'MILESTONE';
+    title: string;
+    details: string | null;
+    due_at: Date | null;
+    status: Generated<'PENDING' | 'ACCEPTED' | 'REJECTED' | 'COMPLETED' | 'CANCELLED' | 'EXPIRED'>;
+    created_at: CreatedAt;
+    updated_at: Generated<Date>;
+  };
+  'chat.action_response': {
+    action_id: string;
+    user_id: string;
+    response: 'ACCEPTED' | 'REJECTED' | 'COMPLETED';
+    note: string | null;
+    responded_at: Generated<Date>;
+  };
+  'chat.meeting': {
+    id: Generated<string>;
+    conversation_id: string | null;
+    host_id: string;
+    title: string;
+    description: string | null;
+    starts_at: Date;
+    ends_at: Date;
+    timezone: Generated<string>;
+    meeting_url: string | null;
+    status: Generated<'SCHEDULED' | 'LIVE' | 'COMPLETED' | 'CANCELLED'>;
+    is_demo: Generated<boolean>;
+    created_at: CreatedAt;
+    updated_at: Generated<Date>;
+  };
+  'chat.meeting_participant': {
+    meeting_id: string;
+    user_id: string;
+    rsvp_status: Generated<'INVITED' | 'ACCEPTED' | 'DECLINED'>;
+    responded_at: Date | null;
+  };
+  'chat.call_session': {
+    id: Generated<string>;
+    conversation_id: string;
+    initiator_id: string;
+    call_type: Generated<'AUDIO' | 'VIDEO'>;
+    status: Generated<'RINGING' | 'ACTIVE' | 'ENDED' | 'DECLINED' | 'MISSED'>;
+    started_at: CreatedAt;
+    ended_at: Date | null;
+  };
+  'chat.call_participant': {
+    call_id: string;
+    user_id: string;
+    state: Generated<'INVITED' | 'JOINED' | 'DECLINED' | 'LEFT'>;
+    updated_at: Generated<Date>;
+  };
+  'chat.report': {
+    id: Generated<string>;
+    reporter_id: string | null;
+    target_type: 'MESSAGE' | 'USER' | 'GROUP' | 'CHANNEL' | 'WORKROOM';
+    target_id: string;
+    reason: string;
+    reported_excerpt: string | null;
+    status: Generated<'OPEN' | 'IN_REVIEW' | 'ACTION_TAKEN' | 'DISMISSED'>;
+    assigned_moderator_id: string | null;
+    resolution_notes: string | null;
+    created_at: CreatedAt;
+    resolved_at: Date | null;
+  };
+  'chat.moderation_action': {
+    id: Generated<string>;
+    report_id: string | null;
+    moderator_id: string | null;
+    action:
+      | 'DISMISSED'
+      | 'MESSAGE_HIDDEN'
+      | 'MEMBER_RESTRICTED'
+      | 'CONVERSATION_ARCHIVED'
+      | 'WARNING_ISSUED';
+    notes: string;
+    created_at: CreatedAt;
+  };
 }
 
 export type VisibilityScope =

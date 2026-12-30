@@ -104,7 +104,7 @@ export const MODULES: ModuleMeta[] = [
     accent: 'sky',
     icon: LearnIcon,
     featureCount: 6,
-    buildOrder: 'Planned (Step 12)',
+    buildOrder: 'Phase 1–3 Live (U LEARN)',
     plannedFeatures: [
       'Browse and search learning resources by category and level',
       'Resource detail pages with creator attribution',
@@ -154,7 +154,7 @@ export const MODULES: ModuleMeta[] = [
     accent: 'indigo',
     icon: ChatIcon,
     featureCount: 6,
-    buildOrder: 'Planned (Step 14)',
+    buildOrder: 'Live (U CHAT)',
     plannedFeatures: [
       'Two-pane desktop conversation list and message view',
       'Separate mobile list and thread screens with Back navigation',
