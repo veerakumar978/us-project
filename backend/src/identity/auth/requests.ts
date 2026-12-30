@@ -19,6 +19,13 @@ export const registration = z.strictObject({
 });
 export type Registration = z.output<typeof registration>;
 
+/** Says nothing about password rules: any failure gets the same general answer. */
+export const signIn = z.strictObject({
+  email,
+  password: z.string('Enter your password.').min(1, 'Enter your password.').max(1000),
+});
+export type SignIn = z.output<typeof signIn>;
+
 export const verification = z.strictObject({
   code: z
     .string('Enter the 6-digit code.')

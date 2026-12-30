@@ -16,7 +16,7 @@ import {
 import { SessionActorResolver } from '../access/session-actor.js';
 import { AccountService } from '../account/account.service.js';
 import { AuthService } from './auth.service.js';
-import { registration, type Registration, verification } from './requests.js';
+import { registration, type Registration, signIn, type SignIn, verification } from './requests.js';
 
 const traceOf = (response: Response) => String(response.locals.traceId);
 
@@ -51,6 +51,26 @@ export class AuthController {
   ) {
     const { userId, code } = await this.auth.register(request, body, traceOf(response));
     return { user: await this.accounts.summary(userId), verification: code };
+  }
+
+  @Post('login')
+  @HttpCode(200)
+  @Public()
+  async login(
+    @Req() request: Request,
+    @Res({ passthrough: true }) response: Response,
+    @Body(new ZodPipe(signIn)) body: SignIn,
+  ) {
+    const userId = await this.auth.signIn(request, body, traceOf(response));
+    return { user: await this.accounts.summary(userId) };
+  }
+
+  @Post('logout')
+  @HttpCode(204)
+  @SignedIn()
+  async logout(@Req() request: Request, @Res({ passthrough: true }) response: Response) {
+    await this.auth.signOut(request, actorOf(request)!.userId, traceOf(response));
+    response.clearCookie('__Host-sid', { path: '/', secure: true });
   }
 
   @Post('verify')

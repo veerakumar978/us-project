@@ -1,6 +1,8 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { Request } from 'express';
 import {
+  APP_CONFIG,
+  type AppConfig,
   AppError,
   AttemptLimiter,
   DATABASE,
@@ -9,8 +11,9 @@ import {
   type Sessions,
   SESSIONS,
 } from '../../platform/index.js';
-import { hashPassword, weakness } from './passwords.js';
-import type { Registration } from './requests.js';
+import { isUsable } from '../access/usable-account.js';
+import { checkPassword, hashPassword, weakness } from './passwords.js';
+import type { Registration, SignIn } from './requests.js';
 import { DemoVerification } from './verification.js';
 
 @Injectable()
@@ -20,6 +23,7 @@ export class AuthService {
     @Inject(SESSIONS) private readonly sessions: Sessions,
     @Inject(AttemptLimiter) private readonly limiter: AttemptLimiter,
     @Inject(DemoVerification) private readonly verification: DemoVerification,
+    @Inject(APP_CONFIG) private readonly config: AppConfig,
   ) {}
 
   /** Creates one unverified account and signs the person in with limited access. */
@@ -64,6 +68,48 @@ export class AuthService {
     });
     await this.sessions.begin(request, created.userId);
     return created;
+  }
+
+  async signIn(request: Request, { email, password }: SignIn, traceId: string): Promise<string> {
+    const ip = request.ip ?? '';
+    const forgetAttempt = await this.limiter.take([
+      { key: ['sign-in', email, ip], most: 5, minutes: 15 },
+      { key: ['sign-in-email', email], most: 20, minutes: 15 },
+      { key: ['sign-in-address', ip], most: 50, minutes: 15 },
+    ]);
+    const account = await this.database
+      .selectFrom('identity.users as u')
+      .innerJoin('identity.credential as c', 'c.user_id', 'u.id')
+      .select(['u.id', 'u.status', 'u.is_demo', 'u.verification_method', 'c.password_hash'])
+      .where('u.email', '=', email)
+      .executeTakeFirst();
+    const correct = await checkPassword(account?.password_hash, password);
+    if (!account || !correct) {
+      await recordAudit(this.database, {
+        action: 'SIGN_IN_FAILED',
+        actorId: account?.id ?? null,
+        traceId,
+      });
+      throw new AppError(401, 'SIGN_IN_FAILED', 'The email or password is not correct.');
+    }
+    await forgetAttempt();
+    if (!isUsable(this.config, account)) {
+      await recordAudit(this.database, {
+        action: 'SIGN_IN_REFUSED',
+        actorId: account.id,
+        detail: account.status,
+        traceId,
+      });
+      throw new AppError(403, 'ACCOUNT_UNAVAILABLE', 'This account is not available.');
+    }
+    await recordAudit(this.database, { action: 'SIGNED_IN', actorId: account.id, traceId });
+    await this.sessions.begin(request, account.id);
+    return account.id;
+  }
+
+  async signOut(request: Request, userId: string, traceId: string) {
+    await this.sessions.end(request);
+    await recordAudit(this.database, { action: 'SIGNED_OUT', actorId: userId, traceId });
   }
 
   async verify(request: Request, userId: string, code: string, traceId: string) {
