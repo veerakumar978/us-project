@@ -36,16 +36,23 @@ const TYPES: { id: PostType; label: string; icon: typeof PenLine; placeholder: s
 
 export function PostComposer({
   circleId,
+  initialTitle = '',
+  initialUrl = '',
   onCreated,
 }: {
   circleId?: string;
+  initialTitle?: string;
+  initialUrl?: string;
   onCreated: () => void;
 }) {
   const account = useAccount();
-  const [postType, setPostType] = useState<PostType>('UPDATE');
-  const [body, setBody] = useState('');
-  const [linkUrl, setLinkUrl] = useState('');
-  const [linkTitle, setLinkTitle] = useState('');
+  const hasShare = Boolean(initialTitle || initialUrl);
+  const [postType, setPostType] = useState<PostType>(hasShare ? 'RESOURCE_SHARE' : 'UPDATE');
+  const [body, setBody] = useState(
+    initialTitle ? `Check out this resource from U Learn: ${initialTitle}` : '',
+  );
+  const [linkUrl, setLinkUrl] = useState(initialUrl);
+  const [linkTitle, setLinkTitle] = useState(initialTitle);
   const [projectId, setProjectId] = useState('');
   const [error, setError] = useState<string | null>(null);
 

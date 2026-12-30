@@ -261,13 +261,15 @@ export async function seedCareerDemo(database: string): Promise<void> {
       [MAYA_ID, PRIYA_ID],
     );
 
+const SAM_ID = '00000000-0000-4000-8000-000000000005';
     await client.query(
       `insert into career.candidate_discoverability (user_id, is_discoverable, consent_recorded_at, consent_version, allowed_fields)
        values
          ($1, true, now(), 'v1-poc', '{"headline":true,"location":true,"skills":true,"experience":true,"education":true,"evidence":true,"certifications":true,"goals":true}'::jsonb),
-         ($2, true, now(), 'v1-poc', '{"headline":true,"location":true,"skills":true,"experience":true,"education":true,"evidence":false,"certifications":false,"goals":true}'::jsonb)
-       on conflict (user_id) do nothing`,
-      [MAYA_ID, PRIYA_ID],
+         ($2, true, now(), 'v1-poc', '{"headline":true,"location":true,"skills":true,"experience":true,"education":true,"evidence":true,"certifications":false,"goals":true}'::jsonb),
+         ($3, true, now(), 'v1-poc', '{"headline":true,"location":true,"skills":true,"experience":true,"education":true,"evidence":true,"certifications":false,"goals":true}'::jsonb)
+       on conflict (user_id) do update set allowed_fields = excluded.allowed_fields`,
+      [MAYA_ID, PRIYA_ID, SAM_ID],
     );
 
     const mayaSkills = await client.query(
@@ -310,6 +312,94 @@ export async function seedCareerDemo(database: string): Promise<void> {
        on conflict (user_id, skill_id) do nothing`,
       [PRIYA_ID, ['SQL', 'Excel', 'Data analysis', 'Teaching']],
     );
+
+    const priyaSkills = await client.query(
+      `select cs.id, s.name from career.candidate_skill cs
+       join identity.skill s on s.id = cs.skill_id
+       where cs.user_id = $1 and s.name = any($2::text[])`,
+      [PRIYA_ID, ['SQL', 'Excel', 'Data analysis']],
+    );
+
+    let priyaProjId: string | null = null;
+    const priyaProjExisting = await client.query(
+      `select id from career.project_evidence where user_id = $1 and title = 'School Attendance & Grades SQL Dashboard (Demo)' limit 1`,
+      [PRIYA_ID],
+    );
+    if (priyaProjExisting.rows.length > 0) {
+      priyaProjId = priyaProjExisting.rows[0].id;
+    } else {
+      const priyaProjIns = await client.query(
+        `insert into career.project_evidence (user_id, title, summary, contribution, live_url, source_module)
+         values ($1, 'School Attendance & Grades SQL Dashboard (Demo)', 'Cleaned 1,200+ classroom rows in Excel and wrote SQL aggregations to flag at-risk cohorts.',
+                 'Built schema, SQL CTEs, pivot charts and stakeholder summary deck.', 'https://example.com/priya-sql-dashboard', 'U_CAREER')
+         returning id`,
+        [PRIYA_ID],
+      );
+      priyaProjId = priyaProjIns.rows[0].id;
+    }
+
+    for (const s of priyaSkills.rows) {
+      await client.query(
+        `insert into career.skill_evidence (user_id, candidate_skill_id, project_evidence_id, evidence_type, title, evidence_url, contribution_note, review_status)
+         select $1, $2, $3, 'PORTFOLIO', $4, 'https://example.com/priya-sql-dashboard', 'Verified query notebook & Excel workbook sample.', 'EVIDENCE_LINKED'
+         where not exists (select 1 from career.skill_evidence where candidate_skill_id = $2)`,
+        [PRIYA_ID, s.id, priyaProjId, `${s.name} Practical Case Study (Demo)`],
+      );
+      await client.query(
+        `update career.candidate_skill set evidence_status = 'EVIDENCE_LINKED' where id = $1`,
+        [s.id],
+      );
+    }
+
+    // Seed Sam Okafor Career DNA & linked evidence so matching shows Supported skills
+    await client.query(
+      `insert into career.career_profile (user_id, target_role, years_experience, availability_status, preferred_arrangement, portfolio_url, github_url)
+       values ($1, 'Business & Data Consultant', 5, 'OPEN_TO_OPPORTUNITIES', 'REMOTE', 'https://example.com/sam-portfolio', null)
+       on conflict (user_id) do nothing`,
+      [SAM_ID],
+    );
+    await client.query(
+      `insert into career.candidate_skill (user_id, skill_id, proficiency_level, years_experience, evidence_status, is_primary)
+       select $1, id, 'INTERMEDIATE', 3, 'SELF_REPORTED', true from identity.skill
+       where name = any($2::text[])
+       on conflict (user_id, skill_id) do nothing`,
+      [SAM_ID, ['SQL', 'Excel', 'Data analysis', 'Project management', 'Business analysis']],
+    );
+    const samSkills = await client.query(
+      `select cs.id, s.name from career.candidate_skill cs
+       join identity.skill s on s.id = cs.skill_id
+       where cs.user_id = $1 and s.name = any($2::text[])`,
+      [SAM_ID, ['SQL', 'Excel', 'Data analysis']],
+    );
+    let samProjId: string | null = null;
+    const samProjExisting = await client.query(
+      `select id from career.project_evidence where user_id = $1 and title = 'SMB Operations Analytics Workbook (Demo)' limit 1`,
+      [SAM_ID],
+    );
+    if (samProjExisting.rows.length > 0) {
+      samProjId = samProjExisting.rows[0].id;
+    } else {
+      const samProjIns = await client.query(
+        `insert into career.project_evidence (user_id, title, summary, contribution, live_url, source_module)
+         values ($1, 'SMB Operations Analytics Workbook (Demo)', 'Built KPI SQL views and Excel margin models for three regional consulting clients.',
+                 'Owned SQL reporting, data QA and executive KPI dashboards.', 'https://example.com/sam-ops-analytics', 'U_CAREER')
+         returning id`,
+        [SAM_ID],
+      );
+      samProjId = samProjIns.rows[0].id;
+    }
+    for (const s of samSkills.rows) {
+      await client.query(
+        `insert into career.skill_evidence (user_id, candidate_skill_id, project_evidence_id, evidence_type, title, evidence_url, contribution_note, review_status)
+         select $1, $2, $3, 'PORTFOLIO', $4, 'https://example.com/sam-ops-analytics', 'Client reporting workbook (anonymized demo).', 'EVIDENCE_LINKED'
+         where not exists (select 1 from career.skill_evidence where candidate_skill_id = $2)`,
+        [SAM_ID, s.id, samProjId, `${s.name} Operations Case Study (Demo)`],
+      );
+      await client.query(
+        `update career.candidate_skill set evidence_status = 'EVIDENCE_LINKED' where id = $1`,
+        [s.id],
+      );
+    }
 
     await client.query('commit');
   } catch (error) {

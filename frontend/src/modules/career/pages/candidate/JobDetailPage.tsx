@@ -193,6 +193,11 @@ export function JobDetailPage() {
                 )}
               </ul>
               <div className={ui.row}>
+                <ButtonLink
+                  to={`/chat?context=JOB&title=${encodeURIComponent(d.title)}`}
+                >
+                  Message recruiter in U Chat
+                </ButtonLink>
                 <Button variant="secondary" onClick={() => setReportOpen((v) => !v)}>
                   Report listing
                 </Button>

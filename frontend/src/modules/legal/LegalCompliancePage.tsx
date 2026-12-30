@@ -178,8 +178,9 @@ export function LegalCompliancePage({ initialTab = 'terms' }: { initialTab?: Tab
               simple as signing up — no dark patterns or hidden retention steps.
             </li>
             <li>
-              <strong>COPPA Age Notice:</strong> This POC is intended for users age 13 and older;
-              accounts under 13 are not permitted.
+              <strong>Age Requirement (18+):</strong> This platform is intended for users age 18 and
+              older (18+); accounts for users under 18 are not permitted until the client decides
+              otherwise.
             </li>
           </ul>
         </section>

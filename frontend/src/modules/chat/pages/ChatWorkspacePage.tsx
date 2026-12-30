@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { type ChangeEvent, type FormEvent, useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import {
   createActionMessage,
   createChatSpace,
@@ -44,6 +44,9 @@ type TabKey = 'inbox' | 'home' | 'channels' | 'meetings' | 'vault' | 'saved' | '
 export function UChatPage() {
   const account = useAccount();
   const qc = useQueryClient();
+  const [searchParams] = useSearchParams();
+  const ctxType = searchParams.get('context');
+  const ctxTitle = searchParams.get('title');
   const isMod =
     account.permissions.includes('CHAT_MODERATE') || account.permissions.includes('CHAT_ADMIN');
 
@@ -56,9 +59,7 @@ export function UChatPage() {
   const [newTaskTitle, setNewTaskTitle] = useState('');
   const [newActionTitle, setNewActionTitle] = useState('');
   const [notice, setNotice] = useState<string | null>(null);
-  const [liveStatus, setLiveStatus] = useState(() =>
-    typeof EventSource === 'undefined' ? 'Polling' : 'Connecting…',
-  );
+  const [liveStatus, setLiveStatus] = useState('Live (Sync)');
   const [typingUser, setTypingUser] = useState<string | null>(null);
 
   const home = useQuery({ queryKey: ['chat', 'home'], queryFn: getChatHome });
@@ -84,12 +85,40 @@ export function UChatPage() {
     enabled: Boolean(activeId),
   });
 
-  // Live authenticated SSE realtime stream (stable connection across conversation switches)
+  // Live authenticated SSE realtime stream with automatic fast fallback to polling on buffered proxies
   useEffect(() => {
-    if (typeof EventSource === 'undefined') return;
+    if (typeof EventSource === 'undefined') {
+      return;
+    }
     let typingTimer: number | undefined;
+    let pollTimer: number | undefined;
+    let sseConnected = false;
+    const startPolling = () => {
+      if (pollTimer) return;
+      setLiveStatus('Live (Sync)');
+      pollTimer = window.setInterval(() => {
+        if (document.visibilityState === 'visible') {
+          void qc.invalidateQueries({ queryKey: ['chat', 'convs'] });
+          if (activeIdRef.current) {
+            void qc.invalidateQueries({ queryKey: ['chat', 'msgs', activeIdRef.current] });
+          }
+        }
+      }, 6000);
+    };
+    const fallbackTimer = window.setTimeout(() => {
+      if (!sseConnected) startPolling();
+    }, 3500);
+
     const es = new EventSource('/api/v1/chat/events', { withCredentials: true });
-    es.addEventListener('connected', () => setLiveStatus('Live (SSE)'));
+    es.addEventListener('connected', () => {
+      sseConnected = true;
+      window.clearTimeout(fallbackTimer);
+      if (pollTimer) {
+        window.clearInterval(pollTimer);
+        pollTimer = undefined;
+      }
+      setLiveStatus('Live (SSE)');
+    });
     es.addEventListener('message.created', () => {
       void qc.invalidateQueries({ queryKey: ['chat', 'msgs'] });
       void qc.invalidateQueries({ queryKey: ['chat', 'convs'] });
@@ -122,8 +151,10 @@ export function UChatPage() {
     es.addEventListener('call.invite', () =>
       setNotice('Incoming call signal received in Calls & Meetings.'),
     );
-    es.onerror = () => setLiveStatus('Reconnecting…');
+    es.onerror = () => startPolling();
     return () => {
+      window.clearTimeout(fallbackTimer);
+      if (pollTimer) window.clearInterval(pollTimer);
       if (typingTimer) window.clearTimeout(typingTimer);
       es.close();
     };
@@ -258,6 +289,30 @@ export function UChatPage() {
             </button>
           ))}
         </div>
+
+        {(ctxType || ctxTitle) && (
+          <div className={styles.box}>
+            <div className={styles.row} style={{ justifyContent: 'space-between' }}>
+              <span>
+                <strong>Linked from {ctxType ?? 'workspace'}:</strong>{' '}
+                {ctxTitle ?? 'Select a conversation below or start a new chat in the directory.'}
+              </span>
+              <Button
+                variant="secondary"
+                onClick={() => {
+                  setDraft(
+                    ctxTitle
+                      ? `Hi! Reaching out about: ${ctxTitle}.`
+                      : `Hi! Reaching out regarding this ${ctxType?.toLowerCase() ?? 'item'}.`,
+                  );
+                  setTab('inbox');
+                }}
+              >
+                Prefill message
+              </Button>
+            </div>
+          </div>
+        )}
 
         {notice && (
           <div className={styles.box}>

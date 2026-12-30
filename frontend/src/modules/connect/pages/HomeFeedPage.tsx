@@ -1,7 +1,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { HelpCircle, Sparkles, Trophy, Users } from 'lucide-react';
 import { useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import { EmptyState } from '../../../design-system/EmptyState';
 import { Message } from '../../../design-system/Message';
 import { Skeleton } from '../../../design-system/Skeleton';
@@ -15,6 +15,9 @@ type FeedTab = 'for-you' | 'following' | 'latest' | 'u-help';
 
 export function HomeFeedPage() {
   const client = useQueryClient();
+  const [searchParams] = useSearchParams();
+  const shareTitle = searchParams.get('shareTitle') ?? '';
+  const shareUrl = searchParams.get('shareUrl') ?? '';
   const [tab, setTab] = useState<FeedTab>('for-you');
 
   const queryParams =
@@ -128,7 +131,12 @@ export function HomeFeedPage() {
       subtitle="Share updates, ask for help, and build in public."
       aside={aside}
     >
-      <PostComposer onCreated={refresh} />
+      <PostComposer
+        key={`${shareTitle}|${shareUrl}`}
+        initialTitle={shareTitle}
+        initialUrl={shareUrl}
+        onCreated={refresh}
+      />
 
       <div className={ui.tabs} role="tablist" aria-label="Feed filter">
         {(

@@ -57,7 +57,7 @@ export function ChatPreviewLink({ chat }: { chat: ChatContextLink }) {
   return (
     <Link
       to={chat.to}
-      className={`${styles.pill} ${styles.pillSimulated}`}
+      className={`${styles.pill} ${styles.pillTeal}`}
       style={{ textDecoration: 'none' }}
     >
       <MessageSquare size={13} aria-hidden="true" />

@@ -157,35 +157,33 @@ export function DashboardPage() {
           <div>
             <h2 id="modules-heading">Your five workspaces</h2>
             <p className={styles.sectionSub}>
-              Navigation and page frames are ready. Live module features arrive next, one by one.
+              Every workspace shares your single profile, skills, and sign-in session.
             </p>
           </div>
-          <span className={styles.countChip}>5 modules</span>
+          <span className={styles.countChip}>5 live modules</span>
         </div>
 
         <ul className={styles.bento}>
-          {MODULES.map(
-            ({ id, name, path, description, icon: Icon, accent, buildOrder, featureCount }) => (
-              <li key={id} className={styles.moduleItem}>
-                <Link to={path} className={styles.moduleCard}>
-                  <div className={styles.moduleTop}>
-                    <span className={`${styles.moduleIcon} ${styles[accent]}`}>
-                      <Icon width={20} height={20} />
-                    </span>
-                    <span className={styles.moduleBadge}>{buildOrder}</span>
-                  </div>
-                  <div className={styles.moduleCopy}>
-                    <h3>{name}</h3>
-                    <p>{description}</p>
-                  </div>
-                  <div className={styles.moduleFoot}>
-                    <span>{featureCount} planned features</span>
-                    <ArrowRightIcon width={15} height={15} className={styles.moduleArrow} />
-                  </div>
-                </Link>
-              </li>
-            ),
-          )}
+          {MODULES.map(({ id, name, path, description, icon: Icon, accent, buildOrder }) => (
+            <li key={id} className={styles.moduleItem}>
+              <Link to={path} className={styles.moduleCard}>
+                <div className={styles.moduleTop}>
+                  <span className={`${styles.moduleIcon} ${styles[accent]}`}>
+                    <Icon width={20} height={20} />
+                  </span>
+                  <span className={styles.moduleBadge}>{buildOrder}</span>
+                </div>
+                <div className={styles.moduleCopy}>
+                  <h3>{name}</h3>
+                  <p>{description}</p>
+                </div>
+                <div className={styles.moduleFoot}>
+                  <span>Open workspace</span>
+                  <ArrowRightIcon width={15} height={15} className={styles.moduleArrow} />
+                </div>
+              </Link>
+            </li>
+          ))}
         </ul>
       </section>
 
@@ -228,10 +226,10 @@ export function DashboardPage() {
             headingLevel="h3"
             icon={<ClockIcon width={19} height={19} />}
             title="No module activity yet"
-            description="Your recent posts, freelance proposals, job applications, and chats will appear here once each module is connected."
+            description="Jump into U Connect, Freelancing, Jobs, or U Chat to pick up conversations, posts, and proposals from here."
             action={
               <ButtonLink variant="secondary" to="/connect">
-                Preview U Connect
+                Open U Connect
               </ButtonLink>
             }
           />
@@ -245,7 +243,7 @@ export function DashboardPage() {
             description="Bookmark courses in U Learn or roles in Jobs to keep them easy to reach from your dashboard."
             action={
               <ButtonLink variant="secondary" to="/learn">
-                Preview U Learn
+                Open U Learn
               </ButtonLink>
             }
           />

@@ -52,7 +52,7 @@ export const MODULES: ModuleMeta[] = [
     accent: 'teal',
     icon: ConnectIcon,
     featureCount: 8,
-    buildOrder: 'Active (Step 10)',
+    buildOrder: 'Live',
     plannedFeatures: [
       'Chronological activity feed with shared learning links',
       'Create posts (plain text + safe external links)',
@@ -77,7 +77,7 @@ export const MODULES: ModuleMeta[] = [
     accent: 'navy',
     icon: BriefcaseIcon,
     featureCount: 11,
-    buildOrder: 'Active (Step 11)',
+    buildOrder: 'Live',
     showWorkspaceBadge: true,
     plannedFeatures: [
       'Client workspace to create, edit, and manage projects',
@@ -104,7 +104,7 @@ export const MODULES: ModuleMeta[] = [
     accent: 'sky',
     icon: LearnIcon,
     featureCount: 6,
-    buildOrder: 'Phase 1–3 Live (U LEARN)',
+    buildOrder: 'Live',
     plannedFeatures: [
       'Browse and search learning resources by category and level',
       'Resource detail pages with creator attribution',
@@ -128,7 +128,7 @@ export const MODULES: ModuleMeta[] = [
     accent: 'emerald',
     icon: JobsIcon,
     featureCount: 10,
-    buildOrder: 'Live (U CAREER)',
+    buildOrder: 'Live',
     showWorkspaceBadge: true,
     plannedFeatures: [
       'Search jobs by role, skills, and location with removable filter chips',
@@ -154,7 +154,7 @@ export const MODULES: ModuleMeta[] = [
     accent: 'indigo',
     icon: ChatIcon,
     featureCount: 6,
-    buildOrder: 'Live (U CHAT)',
+    buildOrder: 'Live',
     plannedFeatures: [
       'Two-pane desktop conversation list and message view',
       'Separate mobile list and thread screens with Back navigation',

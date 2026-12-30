@@ -17,10 +17,16 @@ export const paymentStatusOf = (): PaymentStatusView => ({
 });
 
 export interface ChatContextLink {
-  available: false;
-  simulated: true;
+  available: boolean;
+  simulated: boolean;
   contextType:
-    'PROFILE' | 'SERVICE' | 'PROJECT' | 'PROPOSAL' | 'HIRING_REQUEST' | 'QUOTATION' | 'ENGAGEMENT';
+    | 'PROFILE'
+    | 'SERVICE'
+    | 'PROJECT'
+    | 'PROPOSAL'
+    | 'HIRING_REQUEST'
+    | 'QUOTATION'
+    | 'ENGAGEMENT';
   contextId: string;
   to: string;
   label: string;
@@ -30,10 +36,10 @@ export const chatPreviewLink = (
   contextType: ChatContextLink['contextType'],
   contextId: string,
 ): ChatContextLink => ({
-  available: false,
-  simulated: true,
+  available: true,
+  simulated: false,
   contextType,
   contextId,
-  to: '/chat',
-  label: 'Preview U Chat (arrives in Step 14)',
+  to: `/chat?context=${encodeURIComponent(contextType)}&id=${encodeURIComponent(contextId)}`,
+  label: 'Message in U Chat',
 });

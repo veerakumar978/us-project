@@ -118,23 +118,18 @@ export function LearnHomePage() {
                   <p className={ui.muted}>
                     {c.instructor.displayName} · {labelize(c.difficulty)} · {c.estimatedMinutes} min
                   </p>
+                  <div className={ui.row}>
+                    <Link
+                      className={ui.badge}
+                      to={`/connect?shareTitle=${encodeURIComponent(c.title)}&shareUrl=${encodeURIComponent(`${window.location.origin}/learn/courses/${c.id}`)}`}
+                      style={{ textDecoration: 'none' }}
+                    >
+                      Share to U Connect
+                    </Link>
+                  </div>
                 </div>
               ))}
             </div>
-          </section>
-
-          <section className={ui.card}>
-            <h2>Integration Boundaries</h2>
-            <ul className={ui.stack}>
-              {d.integrations.map((item) => (
-                <li key={item.name} className={ui.row} style={{ justifyContent: 'space-between' }}>
-                  <span>
-                    <strong>{item.name}</strong> — <span className={ui.muted}>{item.note}</span>
-                  </span>
-                  <span className={`${ui.badge} ${ui.badgeWarn}`}>{labelize(item.mode)}</span>
-                </li>
-              ))}
-            </ul>
           </section>
         </>
       )}
@@ -368,15 +363,23 @@ export function LearnCourseDetailPage() {
                   Instructor: {labelize(c.instructor.verificationStatus)}
                 </span>
               </div>
-              {!c.enrolment ? (
-                <Button onClick={() => enrolMut.mutate()} disabled={enrolMut.isPending}>
-                  {t.enrolNow}
-                </Button>
-              ) : (
-                <span className={`${ui.badge} ${ui.badgeOk}`}>
-                  {labelize(c.enrolment.status)} · {c.enrolment.progressPercent}%
-                </span>
-              )}
+              <div className={ui.row}>
+                <ButtonLink
+                  variant="secondary"
+                  to={`/connect?shareTitle=${encodeURIComponent(c.title)}&shareUrl=${encodeURIComponent(`${window.location.origin}/learn/courses/${c.id}`)}`}
+                >
+                  Share to U Connect
+                </ButtonLink>
+                {!c.enrolment ? (
+                  <Button onClick={() => enrolMut.mutate()} disabled={enrolMut.isPending}>
+                    {t.enrolNow}
+                  </Button>
+                ) : (
+                  <span className={`${ui.badge} ${ui.badgeOk}`}>
+                    {labelize(c.enrolment.status)} · {c.enrolment.progressPercent}%
+                  </span>
+                )}
+              </div>
             </div>
             <p style={{ margin: 0 }}>{c.description}</p>
             {c.enrolment && (
