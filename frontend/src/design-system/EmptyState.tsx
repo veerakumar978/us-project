@@ -7,17 +7,20 @@ export function EmptyState({
   title,
   description,
   action,
+  headingLevel = 'h2',
 }: {
   icon?: ReactNode;
   title: string;
   description: string;
   action?: ReactNode;
+  headingLevel?: 'h2' | 'h3';
 }) {
+  const Heading = headingLevel;
   return (
     <div className={styles.empty}>
       {icon && <span className={styles.icon}>{icon}</span>}
       <div className={styles.copy}>
-        <h3>{title}</h3>
+        <Heading className={styles.title}>{title}</Heading>
         <p>{description}</p>
       </div>
       {action && <div className={styles.action}>{action}</div>}

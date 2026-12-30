@@ -1,4 +1,18 @@
-import type { RouteObject } from 'react-router';
+import { Navigate, type RouteObject } from 'react-router';
+import {
+  ChallengeDetailPage,
+  ChallengesPage,
+  CircleDetailPage,
+  CirclesPage,
+  CollabDetailPage,
+  CollaborationPage,
+  ConnectProfilePage,
+  HomeFeedPage,
+  NetworkPage,
+  OpportunitiesPage,
+  PostDetailPage,
+  SavedPage,
+} from '../modules/connect';
 import { DashboardPage } from '../modules/dashboard/DashboardPage';
 import { LandingPage } from '../modules/home/LandingPage';
 import { SystemStatusPage } from '../modules/home/SystemStatusPage';
@@ -43,31 +57,27 @@ export const routes: RouteObject[] = [
           { path: 'people/:id', element: <PersonPage /> },
           { path: 'account', element: <AccountPage /> },
 
-          /* U Connect shell routes (Step 10) */
-          {
-            path: 'connect',
-            element: <ModulePreviewPage moduleId="connect" sectionTitle="Feed" />,
-          },
+          /* U Connect (Step 10 — 8 sections + detail pages) */
+          { path: 'connect', element: <HomeFeedPage /> },
+          { path: 'connect/posts/:id', element: <PostDetailPage /> },
+          { path: 'connect/network', element: <NetworkPage /> },
           {
             path: 'connect/discover',
-            element: (
-              <ModulePreviewPage
-                moduleId="connect"
-                sectionTitle="Discover people"
-                sectionNote="Find professionals, freelancers, clients, and learners using the shared profile model."
-              />
-            ),
+            element: <Navigate to="/connect/network?tab=discover" replace />,
           },
           {
             path: 'connect/connections',
-            element: (
-              <ModulePreviewPage
-                moduleId="connect"
-                sectionTitle="Connections"
-                sectionNote="Review mutual connections and incoming connection requests."
-              />
-            ),
+            element: <Navigate to="/connect/network?tab=connections" replace />,
           },
+          { path: 'connect/challenges', element: <ChallengesPage /> },
+          { path: 'connect/challenges/:id', element: <ChallengeDetailPage /> },
+          { path: 'connect/collaboration', element: <CollaborationPage /> },
+          { path: 'connect/collaboration/:id', element: <CollabDetailPage /> },
+          { path: 'connect/circles', element: <CirclesPage /> },
+          { path: 'connect/circles/:id', element: <CircleDetailPage /> },
+          { path: 'connect/opportunities', element: <OpportunitiesPage /> },
+          { path: 'connect/profile', element: <ConnectProfilePage /> },
+          { path: 'connect/saved', element: <SavedPage /> },
 
           /* U Freelancing shell routes (Step 11) */
           {

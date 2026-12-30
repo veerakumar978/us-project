@@ -23,7 +23,7 @@
   gap: 0.25rem;
 }
 
-.copy h3 {
+.title {
   font: var(--text-button);
   color: var(--color-secondary);
 }

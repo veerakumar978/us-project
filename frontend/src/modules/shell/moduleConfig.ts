@@ -46,13 +46,13 @@ export const MODULES: ModuleMeta[] = [
     name: 'U Connect',
     shortName: 'Connect',
     path: '/connect',
-    tagline: 'Professional network & knowledge feed',
-    description: 'Build a professional network and share what you know.',
+    tagline: 'Connect. Create. Prove. Grow.',
+    description: 'Build a professional network, prove skills, help others, and collaborate.',
     category: 'Social & Feed',
     accent: 'teal',
     icon: ConnectIcon,
     featureCount: 8,
-    buildOrder: 'Next up (Step 10)',
+    buildOrder: 'Active (Step 10)',
     plannedFeatures: [
       'Chronological activity feed with shared learning links',
       'Create posts (plain text + safe external links)',
@@ -177,9 +177,14 @@ export function getModuleNav(moduleId: ModuleId, workspace: Workspace): NavItem[
   switch (moduleId) {
     case 'connect':
       return [
-        { label: 'Feed', to: '/connect', end: true },
-        { label: 'Discover people', to: '/connect/discover' },
-        { label: 'Connections', to: '/connect/connections' },
+        { label: 'Home Feed', to: '/connect', end: true },
+        { label: 'My Network', to: '/connect/network' },
+        { label: 'Challenges', to: '/connect/challenges' },
+        { label: 'Collaboration', to: '/connect/collaboration' },
+        { label: 'U Circles', to: '/connect/circles' },
+        { label: 'Opportunities', to: '/connect/opportunities' },
+        { label: 'My Profile', to: '/connect/profile' },
+        { label: 'Saved', to: '/connect/saved' },
       ];
     case 'freelancing':
       if (workspace === 'CLIENT') {
@@ -331,17 +336,17 @@ export function getQuickActions(workspace: Workspace, roles: { code: RoleCode }[
   return [
     {
       title: 'Open U Connect',
-      description: 'Preview the activity feed, people discovery, and connections.',
+      description: 'Share updates, prove skills, help others, and discover collaborators.',
       to: '/connect',
       icon: ConnectIcon,
-      status: 'Preview',
+      status: 'Ready now',
     },
     {
-      title: 'Discover people',
-      description: 'See where professionals and collaborators will appear.',
-      to: '/connect/discover',
+      title: 'My Network',
+      description: 'Discover people, manage connections, and follow authors.',
+      to: '/connect/network',
       icon: UsersIcon,
-      status: 'Preview',
+      status: 'Ready now',
     },
     {
       title: 'Edit profile',

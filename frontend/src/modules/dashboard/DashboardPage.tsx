@@ -224,6 +224,7 @@ export function DashboardPage() {
       <div className={styles.bottomGrid}>
         <Panel title="Continue where you left off">
           <EmptyState
+            headingLevel="h3"
             icon={<ClockIcon width={19} height={19} />}
             title="No module activity yet"
             description="Your recent posts, freelance proposals, job applications, and chats will appear here once each module is connected."
@@ -237,6 +238,7 @@ export function DashboardPage() {
 
         <Panel title="Saved jobs & resources">
           <EmptyState
+            headingLevel="h3"
             icon={<BookmarkIcon width={19} height={19} />}
             title="Nothing saved yet"
             description="Bookmark courses in U Learn or roles in Jobs to keep them easy to reach from your dashboard."

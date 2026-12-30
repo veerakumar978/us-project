@@ -1,0 +1,102 @@
+.composer {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid rgba(18, 35, 61, 0.1);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 12px 28px -22px rgba(16, 33, 58, 0.3);
+}
+
+.typeTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.typeTab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.15rem;
+  padding: 0 var(--space-3);
+  border: 1px solid rgba(18, 35, 61, 0.12);
+  border-radius: var(--radius-pill);
+  background: rgba(244, 249, 251, 0.8);
+  color: var(--color-secondary);
+  font: 600 0.8125rem/1 var(--font-family);
+  cursor: pointer;
+}
+
+.activeTab {
+  background: linear-gradient(135deg, #0a8393 0%, var(--color-primary) 100%);
+  border-color: transparent;
+  color: #fff;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.textarea {
+  width: 100%;
+  min-height: 5.5rem;
+  padding: var(--space-3);
+  border: 1px solid rgba(18, 35, 61, 0.18);
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--color-text);
+  font: var(--text-body);
+  resize: vertical;
+}
+
+.textarea:focus,
+.linkInputs input:focus,
+.rowField select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-tint);
+}
+
+.rowField {
+  display: grid;
+  gap: 0.25rem;
+  color: var(--color-text-secondary);
+  font: var(--text-small);
+  font-weight: 600;
+}
+
+.rowField select,
+.linkInputs input {
+  width: 100%;
+  min-height: 2.45rem;
+  padding: 0 var(--space-3);
+  border: 1px solid rgba(18, 35, 61, 0.18);
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--color-text);
+  font: var(--text-small);
+}
+
+.linkInputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--space-2);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+.audience {
+  color: var(--color-text-secondary);
+  font: 400 0.8125rem/1.3 var(--font-family);
+}
