@@ -27,6 +27,7 @@ This continues the Phase 1 registers. Classes are the same: CONFIRMED, ASSUMPTIO
 | P2-21 | Accounts with simulated verification stop working when demo mode is off | RECOMMENDATION | They must never count as verified people |
 | P2-22 | Lists of 50 skills and 20 interests | ASSUMPTION | Sample lists; the client may supply their own |
 | P2-23 | Native controls instead of React Aria | RECOMMENDATION | Checkboxes, buttons and dialogs built into the browser were enough, with less code |
+| P2-24 | Step 8 accepted & luminous glassmorphism UI applied | CONFIRMED by Nova5 | Merged `feature/step-8-identity` into `main` on December 30, 2026; verified with 89 backend, 34 frontend, and 8 Edge E2E tests |
 
 ## Possible rework
 
