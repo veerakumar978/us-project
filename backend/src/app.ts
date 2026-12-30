@@ -6,12 +6,25 @@ import express, { type NextFunction, type Request, type Response } from 'express
 import helmet from 'helmet';
 import { type AppConfig, CSRF, type Csrf, type Sessions, SESSIONS } from './platform/index.js';
 
+/**
+ * Express 5 treats string "1" as an IP literal, so convert numeric/boolean env values properly.
+ * On Render behind Cloudflare + Render's edge proxy, trust the immediate hop when unset.
+ */
+function parseTrustProxy(value: string): boolean | number | string {
+  const trimmed = value.trim().toLowerCase();
+  if (trimmed === 'true') return true;
+  if (trimmed === 'false') return false;
+  if (/^\d+$/.test(trimmed)) return Number(trimmed);
+  if (process.env.RENDER === 'true' && trimmed === 'uniquelocal') return 1;
+  return value;
+}
+
 /** Settings shared by the real server and the tests, so that tests check what really runs. */
 export function configureApp(nest: INestApplication, config: AppConfig): void {
   const app = nest as NestExpressApplication;
   const csrf = app.get<Csrf>(CSRF);
   const sessions = app.get<Sessions>(SESSIONS);
-  app.set('trust proxy', config.TRUST_PROXY);
+  app.set('trust proxy', parseTrustProxy(config.TRUST_PROXY));
   app.set('query parser', 'simple');
   app.disable('x-powered-by');
 

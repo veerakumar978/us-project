@@ -25,8 +25,6 @@
   border-radius: var(--radius-panel);
   background: rgba(255, 255, 255, 0.74);
   box-shadow: var(--shadow-glass);
-  outline: 1px solid var(--glass-border-outer);
-  outline-offset: -1px;
 }
 
 .brand {

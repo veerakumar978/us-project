@@ -38,8 +38,6 @@
   border-radius: var(--radius-panel);
   background: var(--glass-bg);
   box-shadow: var(--shadow-glass);
-  outline: 1px solid var(--glass-border-outer);
-  outline-offset: -1px;
   transition: box-shadow var(--transition-med);
 }
 

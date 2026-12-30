@@ -40,8 +40,6 @@
   background: rgba(255, 255, 255, 0.94);
   backdrop-filter: var(--glass-blur);
   box-shadow: 0 24px 48px -18px rgba(20, 36, 72, 0.34);
-  outline: 1px solid var(--glass-border-outer);
-  outline-offset: -1px;
   animation: glassRise 180ms var(--ease-glass);
 }
 

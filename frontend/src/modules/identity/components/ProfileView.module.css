@@ -13,8 +13,6 @@
   border-radius: var(--radius-hero);
   background: var(--glass-bg);
   box-shadow: var(--shadow-glass);
-  outline: 1px solid var(--glass-border-outer);
-  outline-offset: -1px;
 }
 
 .cover {

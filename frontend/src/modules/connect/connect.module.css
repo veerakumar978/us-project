@@ -1,16 +1,23 @@
 .tabs {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  padding: 0.3rem;
+  flex-wrap: nowrap;
+  gap: 0.25rem;
+  padding: 0.28rem;
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.88);
   width: fit-content;
   max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
 }
 
 .tab {
+  flex: none;
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
@@ -21,6 +28,7 @@
   background: transparent;
   color: var(--color-secondary);
   font: 600 0.875rem/1 var(--font-family);
+  white-space: nowrap;
   cursor: pointer;
   transition:
     background-color var(--transition-fast),
@@ -215,8 +223,6 @@
   border-radius: 18px;
   background: rgba(255, 255, 255, 0.88);
   box-shadow: var(--shadow-glass);
-  outline: 1px solid var(--glass-border-outer);
-  outline-offset: -1px;
 }
 
 .asideCard h2 {

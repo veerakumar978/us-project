@@ -21,8 +21,6 @@
   box-shadow:
     0 26px 56px -28px rgba(20, 36, 72, 0.16),
     inset 0 1px 0 rgba(255, 255, 255, 0.96);
-  outline: 1px solid rgba(20, 36, 72, 0.06);
-  outline-offset: -1px;
   overflow: hidden;
 }
 
@@ -113,8 +111,6 @@
   box-shadow:
     0 24px 50px -24px rgba(20, 36, 72, 0.2),
     inset 0 1px 0 rgba(255, 255, 255, 1);
-  outline: 1px solid rgba(20, 36, 72, 0.06);
-  outline-offset: -1px;
 }
 
 .hubHead {
@@ -331,8 +327,6 @@
   font: 600 0.84rem/1.2 var(--font-family);
   text-decoration: none;
   box-shadow: 0 8px 18px -12px rgba(20, 36, 72, 0.18);
-  outline: 1px solid rgba(20, 36, 72, 0.06);
-  outline-offset: -1px;
   transition:
     transform var(--transition-fast),
     background-color var(--transition-fast),
@@ -378,8 +372,6 @@
   box-shadow:
     0 14px 30px -20px rgba(20, 36, 72, 0.16),
     inset 0 1px 0 rgba(255, 255, 255, 0.96);
-  outline: 1px solid rgba(20, 36, 72, 0.06);
-  outline-offset: -1px;
   color: inherit;
   text-decoration: none;
   transition:
