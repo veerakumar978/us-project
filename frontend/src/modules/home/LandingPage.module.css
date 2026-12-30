@@ -1,0 +1,12 @@
+.modules {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.modules dt {
+  font: var(--text-button);
+}
+
+.modules dd {
+  color: var(--color-text-secondary);
+}

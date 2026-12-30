@@ -1,0 +1,43 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+}
+
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 5rem;
+  height: 5rem;
+  border-radius: 50%;
+  background: var(--color-secondary);
+  color: var(--color-on-dark);
+  font: var(--text-heading-1);
+}
+
+.identity {
+  display: grid;
+  flex: 1 1 14rem;
+  justify-items: start;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.identity h1,
+.text {
+  overflow-wrap: anywhere;
+}
+
+.place {
+  color: var(--color-text-secondary);
+}
+
+.text {
+  white-space: pre-line;
+}
+
+.missing {
+  color: var(--color-text-secondary);
+}

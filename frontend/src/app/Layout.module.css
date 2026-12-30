@@ -19,17 +19,64 @@
 }
 
 .bar {
-  padding: var(--space-4) 0;
+  padding: var(--space-2) 0;
   background: var(--color-secondary);
   color: var(--color-on-dark);
 }
 
-.name {
-  display: block;
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
   max-width: var(--width-page);
   margin: 0 auto;
   padding: 0 var(--space-4);
+}
+
+.name {
+  color: inherit;
   font: var(--text-button);
+  text-decoration: none;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-6);
+}
+
+.links a,
+.links button {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: var(--text-body);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.links a:hover,
+.links button:hover,
+.links a[aria-current] {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.bar :focus-visible {
+  outline-color: var(--color-on-dark);
+}
+
+.problem {
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-error-tint);
+  color: var(--color-error);
+  text-align: center;
 }
 
 .main {

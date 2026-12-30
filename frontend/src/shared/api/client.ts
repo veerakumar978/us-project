@@ -70,11 +70,45 @@ function toHttpError(response: Response, body: unknown): ApiError {
   });
 }
 
+let csrfToken: string | undefined;
+let tokenRequest: Promise<void> | undefined;
+
+/** The server ties this token to the session, so it is replaced after sign-in and sign-out. */
+export function setCsrfToken(token: string | undefined) {
+  csrfToken = token;
+}
+
+/** Requests made together share one token request. Separate ones would cancel each other out. */
+function loadCsrfToken(): Promise<void> {
+  tokenRequest ??= send<{ csrfToken?: string }>('/auth/session')
+    .then((session) => setCsrfToken(session.csrfToken))
+    .finally(() => {
+      tokenRequest = undefined;
+    });
+  return tokenRequest;
+}
+
+/** Sends a request. Changes carry the anti-forgery token that the server requires. */
 export async function apiRequest<T>(path: string, options: RequestOptions = {}): Promise<T> {
+  if ((options.method ?? 'GET') === 'GET') return send<T>(path, options);
+  if (!csrfToken) await loadCsrfToken();
+  try {
+    return await send<T>(path, options);
+  } catch (error) {
+    // Refused before anything was changed, so repeating it once with a new token is safe.
+    if (!(error instanceof ApiError) || error.code !== 'CSRF_INVALID') throw error;
+    await loadCsrfToken();
+    return send<T>(path, options);
+  }
+}
+
+async function send<T>(path: string, options: RequestOptions = {}): Promise<T> {
   const timeout = AbortSignal.timeout(TIMEOUT_MS);
   const signal = options.signal ? AbortSignal.any([options.signal, timeout]) : timeout;
   const headers: Record<string, string> = { Accept: 'application/json' };
   if (options.body !== undefined) headers['Content-Type'] = 'application/json';
+
+  if (csrfToken && (options.method ?? 'GET') !== 'GET') headers['X-CSRF-Token'] = csrfToken;
 
   let response: Response;
   let body: unknown;

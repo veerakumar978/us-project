@@ -29,3 +29,12 @@
   background: var(--color-error-tint);
   color: var(--color-error);
 }
+
+.list {
+  margin: 0;
+  padding-left: var(--space-6);
+}
+
+.message a {
+  color: inherit;
+}

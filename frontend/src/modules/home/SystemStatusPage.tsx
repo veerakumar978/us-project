@@ -4,7 +4,7 @@ import { Message } from '../../design-system/Message';
 import { getHealth, type Health } from '../../shared/api/health';
 import styles from './SystemStatusPage.module.css';
 
-/** Step 7 start page. It proves that browser, API and database are connected. */
+/** For the project team. It proves that browser, API and database are connected. */
 export function SystemStatusPage() {
   const health = useQuery({
     queryKey: ['health'],
@@ -16,7 +16,7 @@ export function SystemStatusPage() {
     <div className={styles.page}>
       <title>System status</title>
       <h1>System status</h1>
-      <p>The platform foundation is being built. Registration and sign-in come next.</p>
+      <p>Shows whether the parts of the platform can reach each other.</p>
       {health.isPending && <Message tone="info" title="Checking the connection…" />}
       {health.isError && (
         <Message tone="error" title="The service is not available">

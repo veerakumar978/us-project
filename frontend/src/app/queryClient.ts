@@ -1,8 +1,12 @@
-import { QueryClient } from '@tanstack/react-query';
+import { MutationCache, QueryCache, QueryClient } from '@tanstack/react-query';
+import { noticeEndedSession } from '../modules/identity/session/session';
 import { ApiError } from '../shared/api/client';
 
-export const createQueryClient = () =>
-  new QueryClient({
+export function createQueryClient(): QueryClient {
+  const onError = (error: unknown) => noticeEndedSession(client, error);
+  const client: QueryClient = new QueryClient({
+    queryCache: new QueryCache({ onError }),
+    mutationCache: new MutationCache({ onError }),
     defaultOptions: {
       queries: {
         // One retry for connection problems only. Repeating a refused request does not help.
@@ -12,3 +16,5 @@ export const createQueryClient = () =>
       mutations: { retry: false },
     },
   });
+  return client;
+}

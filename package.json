@@ -17,6 +17,7 @@
     "backend:check": "npm --prefix backend run check",
     "frontend": "npm --prefix frontend run dev",
     "frontend:check": "npm --prefix frontend run check",
+    "e2e": "npm --prefix frontend run e2e",
     "smoke": "node scripts/smoke.mjs"
   }
 }
